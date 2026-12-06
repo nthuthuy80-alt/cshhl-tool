@@ -59,6 +59,7 @@ input:disabled,select:disabled,button:disabled{opacity:.45;cursor:not-allowed}
   <div class="tools"><button type="button" id="demo">Nạp ví dụ minh họa</button><button type="button" id="clr">Xóa toàn bộ</button><button type="button" class="pri" id="cpy">Sao chép kết quả</button><button type="button" class="pri" id="phieuBtn">Xuất hồ sơ (BM-PCRT-01)</button><button type="button" id="exp">Lưu dữ liệu</button><button type="button" id="imp">Nhập dữ liệu</button><span id="iomsg" class="hint" style="align-self:center"></span></div>
   <div id="impbox" hidden style="margin-top:10px;max-width:900px"><label for="impf"><b>Chọn file dữ liệu đã lưu từ công cụ</b> – dữ liệu hiện tại sẽ bị thay thế.</label><input type="file" id="impf" accept=".json,.txt,application/json,text/plain" style="margin-top:6px"><details style="margin-top:8px"><summary class="hint" style="cursor:pointer">Hoặc dán nội dung hồ sơ</summary><textarea id="impta" rows="5" style="width:100%;font:13px/1.4 monospace;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit"></textarea><button type="button" class="pri" id="impok">Nạp nội dung đã dán</button></details><div class="tools"><button type="button" id="impx">Đóng</button><span id="impmsg" class="hint"></span></div></div>
 </header>
+<nav class="tabs" role="tablist" aria-label="Chế độ xem"><button type="button" role="tab" id="tabF" aria-selected="true">Xác định CSHHL</button><button type="button" role="tab" id="tabS" aria-selected="false">Sơ đồ sở hữu</button></nav>
 <main class="wrap">
 <div id="form">
 <section class="sec" id="sA"><h2>A. Thông tin chung</h2>
@@ -107,6 +108,12 @@ input:disabled,select:disabled,button:disabled{opacity:.45;cursor:not-allowed}
 </div>
 
 <style>
+.tabs{display:flex;gap:4px;padding:0 max(4vw,16px);border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 16px;font-weight:bold;color:var(--sub)}
+.tabs button[aria-selected=true]{color:var(--key);border-bottom-color:var(--key)}
+#sodo{padding:16px max(4vw,16px) 40px;max-width:1600px}
+.sdbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+#sdv{overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff;text-align:center}#sdv svg{display:inline-block;max-width:none}
 .res{position:sticky;top:12px;align-self:start;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 @media(max-width:900px){.res{position:static}}
 .rh{background:var(--key);color:#fff;padding:12px 16px}.rh b{font-size:18px}
@@ -124,6 +131,12 @@ input:disabled,select:disabled,button:disabled{opacity:.45;cursor:not-allowed}
   <div class="foot">Căn cứ: K7 Đ3, K2 Đ10, Đ12, K2 Đ21 Luật PCRT 14/2022/QH15 (sửa đổi bởi Luật 23/2026/QH16); K2, 3, 4 Đ7 NĐ 19/2023/NĐ-CP (sửa đổi bởi NĐ 427/2026/NĐ-CP); Đ22.1.2 Quy định PCRT VCBS — theo Hướng dẫn xác định CSHHL KH tổ chức. Thứ tự tiêu chí: (d) → quỹ/ủy thác → (a) → (b) → (c).</div>
 </aside>
 </main>
+<section id="sodo" hidden aria-label="Sơ đồ sở hữu">
+  <div class="sdbar"><button type="button" class="pri" id="sdpng">Tải ảnh PNG</button><span class="hint">Sơ đồ vẽ tự động từ Phần D (D1, D2), E và kết quả CSHHL hiện tại.</span><span id="sdmsg" class="hint"></span></div>
+  <p class="hint" id="sdst"></p>
+  <div id="sdv"></div>
+  <div id="sdnote"></div>
+</section>
 <style>
 #phieu{padding:0 max(4vw,16px) 40px;max-width:1100px}
 .phbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:0;background:var(--bg);padding:12px 0;border-bottom:3px solid var(--key);z-index:2}
@@ -341,6 +354,7 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
  {const by={};S.r.d1.forEach(r=>{if(nm(r.owner))(by[1]=by[1]||new Set()).add(nm(r.owner))});S.r.d2.forEach(r=>{if(nm(r.owner)){const l=r.lv||2;(by[l]=by[l]||new Set()).add(nm(r.owner))}});
   const st=[...layers().values()].filter(o=>stopOf(o.n).ok).map(o=>o.n),ls=Object.keys(by).sort((a,b)=>a-b);
   $('eown').textContent=ls.length?'Chủ sở hữu cần xét ở E3–E5 (từ D1, D2): '+ls.map(l=>[...by[l]].join(', ')+' (tầng '+l+')').join('; ')+'.'+(st.length?' Không gồm cổ đông của tổ chức đã dừng truy: '+st.join(', ')+'.':''):''}
+ if($('sodo')&&!$('sodo').hidden)drawSD();
  try{localStorage.setItem('cshhl-v1',JSON.stringify(S))}catch(e){}
 }
 
@@ -510,6 +524,101 @@ $('phieu').addEventListener('change',e=>{if(e.target.id==='pftv'){PF().tv=e.targ
 $('phdoc').onclick=async()=>{const b=$('phdoc'),msg=$('phmsg');msg.textContent='';try{const m=renderPhieu(),blob=await phieuDocx(m),d=new Date(),ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
  const fn=(ymd+' BM-PCRT-01 '+(nm(S.v.a1)||'khach hang')).normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,150)+'.docx';
  if(!DL){dlA(fn,blob);b.textContent='Đã tải file';setTimeout(()=>b.textContent='Tải Word (.docx)',2000);return}await DL.save({filename:fn,data:blob});b.textContent='Đã lưu file';setTimeout(()=>b.textContent='Tải Word (.docx)',2000)}catch(e){msg.textContent=e&&e.code==='declined'?'Đã hủy lưu.':e&&e.message==='nolib'?'Chưa tải được thư viện tạo file Word, thử lại sau giây lát.':'Không tạo được file.';}};
+
+// ===== Tab: Sơ đồ sở hữu =====
+const crS=c=>/\(d\)/.test(c)?'(d)':/\(a\)/.test(c)?'(a)':/\(b\)/.test(c)?'(b)':/\(c\)/.test(c)?'(c)':/Quỹ/.test(c)?'Quỹ NN':/Ủy thác/.test(c)?'Ủy thác':/C3/.test(c)?'C3':'';
+function wrapT(s,max,lines){const w=String(s).split(' '),out=[];let cur='';for(const x of w){if(!cur)cur=x;else if((cur+' '+x).length<=max)cur+=' '+x;else{out.push(cur);cur=x}}if(cur)out.push(cur);const cut=out.length>lines;if(cut)out.length=lines;return out.map((l,i)=>l.length>max||(cut&&i===lines-1)?l.slice(0,max-1)+'…':l)}
+function drawSD(){
+ const el=$('sdv');if(!el)return;const O=own(),res=OUT?.res||[],G=OUT?.G||[],KH='__KH__',v=S.v;
+ const N=new Map(),E=[],seq=[];
+ const node=(k,o)=>{let x=N.get(k);if(!x){x={k,...o};N.set(k,x);seq.push(k)}else if(o.t==='Tổ chức')x.t='Tổ chức';return x};
+ node(KH,{n:nm(v.a1)||'Khách hàng',t:'KH'});
+ const nk=(r,to)=>r.type==='Nhóm cổ đông khác'?'oth|'+to+'|'+key(r.owner):key(r.owner);
+ S.r.d1.forEach(r=>{if(!nm(r.owner))return;const k=nk(r,KH);node(k,{n:nm(r.owner),t:r.type,nat:r.nat});const a=num(r.vdl)??0,b=num(r.bq);E.push({f:k,to:KH,v:a,b:b==null?a:b,d1:1})});
+ S.r.d2.forEach(r=>{if(!nm(r.owner)||!nm(r.owned))return;const to=key(r.owned),k=nk(r,to);node(k,{n:nm(r.owner),t:r.type,nat:r.nat});const p=num(r.pct)??0;E.push({f:k,to,v:p,b:p})});
+ // duyệt từ KH: tìm vòng tròn, xếp tầng theo đường dài nhất
+ const up={};E.forEach(e=>(up[e.to]=up[e.to]||[]).push(e));
+ const onS=new Set(),done=new Set(),post=[];
+ const dfs=k=>{onS.add(k);for(const e of up[k]||[]){if(onS.has(e.f)){e.back=1;continue}if(!done.has(e.f))dfs(e.f)}onS.delete(k);done.add(k);post.push(k)};dfs(KH);
+ const lv=new Map([[KH,0]]);post.slice().reverse().forEach(k=>{const l=lv.get(k)??0;(up[k]||[]).forEach(e=>{if(!e.back&&(lv.get(e.f)??-1)<l+1)lv.set(e.f,l+1)})});
+ const visE=E.filter(e=>done.has(e.f)&&done.has(e.to));
+ // CSHHL
+ const resK=new Map(res.map(r=>[key(r.n),[...new Set(r.c.map(crS).filter(Boolean))]]));
+ const grp=new Map();G.forEach((g,i)=>g.mem.forEach(m=>grp.set(key(m),{i:i+1,hit:g.v>=25||g.b>=25})));
+ const ext=res.filter(r=>{const x=N.get(key(r.n));return !(x&&done.has(x.k)&&x.t==='Cá nhân')}).map(r=>'ext|'+key(r.n));
+ res.forEach(r=>{const k='ext|'+key(r.n);if(ext.includes(k))N.set(k,{k,n:r.n,t:'ext'})});
+ const maxL=Math.max(0,...[...done].map(k=>lv.get(k)??0));
+ const Ls=[];for(let l=0;l<=maxL;l++)Ls.push([]);seq.filter(k=>done.has(k)).forEach(k=>Ls[lv.get(k)??0].push(k));
+ // cạnh vượt nhiều tầng → điểm trung gian (dummy) để không cắt qua ô khác
+ const labT=e=>(e.back?'Vòng tròn · ':'')+(e.d1&&Math.abs(e.b-e.v)>1e-9?`VĐL ${pf(e.v)} · BQ ${pf(e.b)}`:pf(e.v)),dw={};
+ const seg=[];visE.forEach((e,ei)=>{e.lab=labT(e);if(e.back)return;const lf=lv.get(e.f),lt=lv.get(e.to);let prev=e.to;e.pts=[e.to];for(let l=lt+1;l<lf;l++){const d='dum|'+ei+'|'+l;Ls[l].push(d);seg.push({f:d,to:prev});e.pts.push(d);if(l===lf-1)dw[d]=e.lab.length*6.4+16;prev=d}seg.push({f:e.f,to:prev});e.pts.push(e.f)});
+ const pos=new Map(),idx=()=>Ls.forEach(L=>L.forEach((k,i)=>pos.set(k,(i+.5)/L.length)));idx();
+ const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+ for(let it=0;it<6;it++){
+  for(let l=1;l<=maxL;l++){const b=new Map(Ls[l].map(k=>{const t=seg.filter(e=>e.f===k).map(e=>pos.get(e.to));return [k,t.length?avg(t):pos.get(k)]}));Ls[l].sort((a,c)=>b.get(a)-b.get(c));idx()}
+  for(let l=maxL-1;l>=1;l--){const b=new Map(Ls[l].map(k=>{const t=seg.filter(e=>e.to===k).map(e=>pos.get(e.f));return [k,t.length?avg(t):pos.get(k)]}));Ls[l].sort((a,c)=>b.get(a)-b.get(c));idx()}}
+ const W=210,H=96,gx=26,gy=92,pad=24,top=78,DW=18,rows=ext.length?[ext].concat(Ls):Ls;
+ const wOf=k=>k.startsWith('dum|')?(dw[k]||DW):W,wid=r=>r.reduce((a,k)=>a+wOf(k),0)+Math.max(0,r.length-1)*gx,TW=Math.max(760,...rows.map(wid))+pad*2;
+ const P=new Map();rows.forEach((r,ri)=>{let x=(TW-wid(r))/2;r.forEach(k=>{P.set(k,{x,y:top+ri*(H+gy),cx:x+wOf(k)/2});x+=wOf(k)+gx})});
+ const legY=top+rows.length*(H+gy)-gy+34,TH=legY+86;
+ const C={key:'#0F5132',kb:'#e7f1ec',ink:'#212529',sub:'#495057',ln:'#868E96',bad:'#B02A2A',gr:'#F1F3F5'};
+ let s='';
+ // điểm nối dàn đều trên cạnh dưới (bị sở hữu) và cạnh trên (người sở hữu)
+ const spread=(list,side)=>{const n=list.length,st=Math.min(22,(W-30)/Math.max(1,n));list.forEach((e,i)=>e[side]=(i-(n-1)/2)*st)};
+ const inE={},outE={};visE.forEach(e=>{(inE[e.to]=inE[e.to]||[]).push(e);(outE[e.f]=outE[e.f]||[]).push(e)});
+ const nb=(e,end)=>e.back?(end?e.f:e.to):e.pts[end?1:e.pts.length-2];
+ Object.values(inE).forEach(l=>{l.sort((a,b)=>P.get(nb(a,1)).cx-P.get(nb(b,1)).cx);spread(l,'ti')});Object.values(outE).forEach(l=>{l.sort((a,b)=>P.get(nb(a,0)).cx-P.get(nb(b,0)).cx);spread(l,'fo')});
+ const bz=(p0,p1,p2,p3,t)=>{const u=1-t;return [u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]]};
+ const pill=(x,y,t,col)=>{const w=t.length*6.4+12;return `<rect x="${x-w/2}" y="${y-9}" width="${w}" height="18" rx="9" fill="#fff" stroke="${col}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11.5" font-weight="bold" fill="${col}">${esc(t)}</text>`};
+ const cv=(a,b)=>{const dy=Math.max(30,(a[1]-b[1])*.45);return {c:` C${a[0]},${a[1]-dy} ${b[0]},${b[1]+dy} ${b[0]},${b[1]}`,p:[a,[a[0],a[1]-dy],[b[0],b[1]+dy],b]}};
+ let labs='';
+ visE.forEach(e=>{const a=P.get(e.f),b=P.get(e.to);let d,lp;
+  if(e.back){const p0=[a.x+W,a.y+H*.35],p3=[b.x+W,b.y+H*.65],dx=Math.max(a.x,b.x)+W+70;d=`M${p0[0]},${p0[1]} C${dx},${p0[1]} ${dx},${p3[1]} ${p3[0]},${p3[1]}`;lp=bz(p0,[dx,p0[1]],[dx,p3[1]],p3,.5)}
+  else{const ds=e.pts.slice(1,-1).reverse().map(k=>P.get(k));let cur=[a.cx+e.fo,a.y];d=`M${cur[0]},${cur[1]}`;
+   ds.forEach((q,i)=>{const c=cv(cur,[q.cx,q.y+H]);if(!i)lp=[q.cx,q.y+H/2];d+=c.c+` L${q.cx},${q.y}`;cur=[q.cx,q.y]});
+   const c=cv(cur,[b.cx+e.ti,b.y+H]);if(!ds.length)lp=bz(...c.p,.24);d+=c.c}
+  const col=e.back?C.bad:C.ln;s+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="1.6" ${e.back?'stroke-dasharray="5 4"':''} marker-end="url(#ar${e.back?'b':''})"/>`;
+  labs+=pill(lp[0],lp[1],e.lab,e.back?C.bad:C.sub)});
+ ext.forEach((k,i)=>{const a=P.get(k),b=P.get(KH),n=ext.length,st=Math.min(22,(W-30)/n),p0=[a.cx,a.y+H],p3=[b.cx+(i-(n-1)/2)*st,b.y],dy=(p3[1]-p0[1])*.45;
+  s+=`<path d="M${p0[0]},${p0[1]} C${p0[0]},${p0[1]+dy} ${p3[0]},${p3[1]-dy} ${p3[0]},${p3[1]}" fill="none" stroke="${C.key}" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ark)"/>`;
+  const lp=bz(p0,[p0[0],p0[1]+dy],[p3[0],p3[1]-dy],p3,.3);labs+=pill(lp[0],lp[1],(resK.get(k.slice(4))||[]).join(', ')||'CSHHL',C.key)});
+ // ô
+ const unr=new Map(O.unres.map(u=>[key(u.n),u])),indM=new Map(O.ind.map(i=>[key(i.n),i])),staM=new Map(O.sta.map(x=>[key(x.n),x]));
+ P.forEach((p,k)=>{const o=N.get(k);if(!o||k.startsWith('dum|'))return;let fill='#fff',stroke=C.ln,sw=1.3,dash='',tc=C.ink,sub='',l3='',tag='',tagc=C.key;
+  const natT=o.nat&&o.nat!=='Việt Nam'?' · '+o.nat:o.nat?' · VN':'';
+  if(o.t==='KH'){fill=C.key;stroke=C.key;tc='#fff';sub='KHÁCH HÀNG'+(v.a2?' · '+v.a2:'');l3=v.a3?'Thành lập theo PL '+v.a3:'';tag=OUT?.done?`${res.length} CSHHL`:'Đang xác định'}
+  else if(o.t==='ext'){fill=C.kb;stroke=C.key;sw=2.4;sub='Cá nhân · ngoài cơ cấu sở hữu';tag='CSHHL '+(resK.get(k.slice(4))||[]).join(', ')}
+  else if(o.t==='Cá nhân'){const i=indM.get(k),cr=resK.get(k),g=grp.get(k);sub='Cá nhân'+natT;l3=i?`Tổng: VĐL ${pf(i.v)} · BQ ${pf(i.b)}`:'';
+   const tg=[];if(cr){fill=C.kb;stroke=C.key;sw=2.4;tg.push('CSHHL '+cr.join(', '))}if(g)tg.push('Nhóm LQ '+g.i);tag=tg.join(' · ')}
+  else if(o.t==='Tổ chức'){const e=EFF[k];sub='Tổ chức'+natT;l3=e?`Gián tiếp KH: VĐL ${pf(e.v)} · BQ ${pf(e.b)}`:'';
+   if(unr.has(k)){const sp=stopOf(o.n);if(sp.ok){tag='Dừng truy';tagc=C.sub;dash='4 3'}else if(stopRaw(o.n).na){tag='Không có TT chủ sở hữu – tham vấn';tagc=C.bad;stroke=C.bad;dash='5 3'}else{tag='Chưa truy đến cá nhân';tagc=C.bad;stroke=C.bad;dash='5 3'}}}
+  else if(o.t==='Nhà nước'){const x=staM.get(k);fill=C.gr;sub='Nhà nước';l3=x?`VĐL ${pf(x.v)} · BQ ${pf(x.b)} tại KH`:'';tag='Không xét tầng tiếp';tagc=C.sub}
+  else{fill=C.gr;dash='4 3';sub='Nhóm cổ đông khác';tag='Không xét tầng tiếp';tagc=C.sub}
+  const nl=wrapT(o.n,27,2);let y=p.y+19,t='';nl.forEach(l=>{t+=`<text x="${p.x+10}" y="${y}" font-size="13" font-weight="bold" fill="${tc}">${esc(l)}</text>`;y+=16});
+  t+=`<text x="${p.x+10}" y="${y}" font-size="11.5" fill="${o.t==='KH'?'#d8ebe1':C.sub}">${esc(wrapT(sub,33,1)[0])}</text>`;y+=15;
+  if(l3){t+=`<text x="${p.x+10}" y="${y}" font-size="11.5" fill="${o.t==='KH'?'#fff':C.ink}">${esc(wrapT(l3,33,1)[0])}</text>`}
+  if(tag)t+=`<text x="${p.x+10}" y="${p.y+H-9}" font-size="11.5" font-weight="bold" fill="${o.t==='KH'?'#fff':tagc}">${o.t!=='KH'&&/CSHHL/.test(tag)?'★ ':''}${esc(wrapT(tag,31,1)[0])}</text>`;
+  s+=`<g><title>${esc(o.n)}</title><rect x="${p.x}" y="${p.y}" width="${W}" height="${H}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${dash?`stroke-dasharray="${dash}"`:''}/>${t}</g>`});
+ // chú giải
+ const lg=[[C.key,C.key,'','Khách hàng'],[C.kb,C.key,'','CSHHL'],['#fff',C.ln,'','Cá nhân / Tổ chức'],[C.gr,C.ln,'4 3','Nhà nước / Nhóm CĐ khác'],['#fff',C.bad,'5 3','Chưa truy đến cá nhân']];
+ let lx=pad,lgS=`<text x="${pad}" y="${legY}" font-size="12" font-weight="bold" fill="${C.ink}">Chú giải</text>`;
+ lg.forEach(([f,st,d,tx])=>{lgS+=`<rect x="${lx}" y="${legY+10}" width="22" height="14" rx="3" fill="${f}" stroke="${st}" ${d?`stroke-dasharray="${d}"`:''}/><text x="${lx+28}" y="${legY+21}" font-size="11.5" fill="${C.sub}">${tx}</text>`;lx+=44+tx.length*6.6});
+ lgS+=`<text x="${pad}" y="${legY+46}" font-size="11.5" fill="${C.sub}">Mũi tên: chủ sở hữu → tổ chức được sở hữu; nhãn trên mũi tên = tỷ lệ sở hữu trực tiếp. Trong ô: tổng tỷ lệ trực tiếp + gián tiếp tại KH.</text><text x="${pad}" y="${legY+64}" font-size="11.5" fill="${C.sub}">${ext.length?'Nét đứt xanh: CSHHL theo tiêu chí không qua sở hữu (kiểm soát/quản lý/công bố). ':''}${visE.some(e=>e.back)?'Nét đứt đỏ: sở hữu vòng tròn.':''}</text>`;
+ const title=`<text x="${pad}" y="30" font-size="18" font-weight="bold" fill="${C.ink}">Sơ đồ cơ cấu sở hữu – ${esc(nm(v.a1)||'Khách hàng')}</text><text x="${pad}" y="52" font-size="12.5" fill="${C.sub}">${esc((OUT?.done?'Kết quả: ':'Bước tiếp theo: ')+(OUT?.st||''))}${res.length?esc(' · CSHHL: '+res.map(r=>r.n).join(', ')):''}</text>`;
+ const defs=`<defs>${[['ar',C.ln],['arb',C.bad],['ark',C.key]].map(([i,c])=>`<marker id="${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`).join('')}</defs>`;
+ const has=S.r.d1.some(r=>nm(r.owner))||ext.length;
+ el.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${TW}" height="${TH}" viewBox="0 0 ${TW} ${TH}" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Sơ đồ cơ cấu sở hữu"><rect width="${TW}" height="${TH}" fill="#fff"/>${defs}${title}${s}${labs}${lgS}</svg>`;
+ $('sdst').textContent=has?'':'Chưa có dữ liệu cơ cấu sở hữu – kê cổ đông/thành viên tại Phần D (tab Xác định CSHHL).';
+ const gH=G.length?`<h2 style="margin-top:16px">Nhóm cá nhân liên quan (E1, E2)</h2><table class="calc stack"><thead><tr><th>Nhóm</th><th>Thành viên</th><th>Tổng % VĐL</th><th>Tổng % BQ</th><th>≥ 25%?</th></tr></thead><tbody>${G.map((g,i)=>{const h=g.v>=25||g.b>=25;return `<tr><td>Nhóm LQ ${i+1}</td><td>${esc(g.mem.join(', '))}</td><td class="n">${pf(g.v)}</td><td class="n">${pf(g.b)}</td><td class="${h?'hit':''}">${h?'Có':'Không'}</td></tr>`}).join('')}</tbody></table>`:'';
+ const cy=visE.some(e=>e.back)?'<p class="hint" style="color:var(--bad)">Có sở hữu vòng tròn (nét đứt đỏ) – cần làm rõ cấu trúc.</p>':'';
+ $('sdnote').innerHTML=cy+gH}
+const tab=s=>{$('tabF').setAttribute('aria-selected',String(!s));$('tabS').setAttribute('aria-selected',String(!!s));document.querySelector('main.wrap').hidden=!!s;$('sodo').hidden=!s;if(s){$('phieu').hidden=true;run()}};
+$('tabF').onclick=()=>tab(0);$('tabS').onclick=()=>tab(1);
+$('sdpng').onclick=()=>{const sv=$('sdv').querySelector('svg'),msg=$('sdmsg');msg.textContent='';if(!sv)return;const w=+sv.getAttribute('width'),h=+sv.getAttribute('height'),img=new Image();
+ img.onload=()=>{try{const c=document.createElement('canvas'),k=2;c.width=w*k;c.height=h*k;const x=c.getContext('2d');x.scale(k,k);x.drawImage(img,0,0,w,h);
+  c.toBlob(async b=>{try{const d=new Date(),ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'),fn=(ymd+' So do so huu '+(nm(S.v.a1)||'khach hang')).normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,150)+'.png';
+   if(DL)await DL.save({filename:fn,data:b});else dlA(fn,b);msg.textContent='Đã tải ảnh';setTimeout(()=>msg.textContent='',2000)}catch(e){msg.textContent='Không tải được ảnh.'}},'image/png')}catch(e){msg.textContent='Không tạo được ảnh.'}};
+ img.onerror=()=>{msg.textContent='Không tạo được ảnh.'};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(sv))};
 
 all();
 }
