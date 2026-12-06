@@ -64,6 +64,7 @@ input:disabled,select:disabled,button:disabled{opacity:.45;cursor:not-allowed}
 <section class="sec" id="sA"><h2>A. Thông tin chung</h2>
   <div class="g2c"><div><label for="a1">A1. Tên khách hàng</label><input id="a1" data-k="a1"></div>
   <div><label for="a2">A2. Hình thức pháp lý</label><select id="a2" data-k="a2"><option value="">— chọn —</option><option>Công ty cổ phần</option><option>Công ty TNHH</option><option>Quỹ</option><option>Khác</option></select></div></div>
+  <div class="q"><p><span class="lab">A3</span>KH thành lập theo pháp luật</p><div class="yn" data-q="a3" data-o="Việt Nam|Nước ngoài"></div></div>
 </section>
 <section class="sec" id="sB" data-show="b"><h2>B. Niêm yết và công bố thông tin</h2>
   <div class="q"><p><span class="lab">B1</span>Khách hàng có đang niêm yết cổ phiếu trên TTCK trong nước hoặc nước ngoài?</p><div class="yn" data-q="b1"></div>
@@ -72,7 +73,8 @@ input:disabled,select:disabled,button:disabled{opacity:.45;cursor:not-allowed}
     <div data-show="b2y"><label class="hint">Nơi công bố (đường dẫn/tên tài liệu, kỳ công bố)</label><input data-k="b2src"><p class="hint">Các cá nhân CSHHL đã công bố:</p><div id="tb-b2"></div></div></div>
 </section>
 <section class="sec" id="sC" data-show="c"><h2>C. Loại hình và mục đích sử dụng tài khoản</h2>
-  <div class="q"><p><span class="lab">C1</span>KH có phải quỹ thành lập theo pháp luật nước ngoài?</p><div class="yn" data-q="c1"></div></div>
+  <div class="q" data-show="c1q"><p><span class="lab">C1</span>KH có phải quỹ thành lập theo pháp luật nước ngoài?</p><div class="yn" data-q="c1"></div></div>
+  <p class="hint" data-show="c1a"><span class="lab">C1</span>Tự động "Không" – KH là doanh nghiệp (A2) thành lập theo pháp luật Việt Nam (A3), không phải quỹ nước ngoài.</p>
   <div class="q" data-show="g1"><p><span class="lab">G1</span>Quỹ nước ngoài – kê các vai trò</p><div id="tb-g1"></div><p class="hint">Người thụ hưởng xác định theo tiêu chí/nhóm → mô tả:</p><input data-k="g1crit"></div>
   <div class="q" data-show="c2"><p><span class="lab">C2</span>KH có tham gia ủy thác hoặc thỏa thuận tương tự ủy thác (trust; quản lý/đứng tên tài sản cho người khác)?</p><div class="yn" data-q="c2"></div></div>
   <div class="q" data-show="g2"><p><span class="lab">G2</span>Ủy thác/thỏa thuận tương tự</p>
@@ -226,7 +228,12 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
  const flow=()=>{
   lg('A1',nm(v.a1));
   if(!v.a2)return 'Chọn hình thức pháp lý tại A2';const cp=v.a2==='Công ty cổ phần';
+  if(!v.a3)return 'Chọn KH thành lập theo pháp luật Việt Nam hay nước ngoài tại A3';
+  const c1auto=(cp||v.a2==='Công ty TNHH')&&v.a3==='Việt Nam';
+  if(c1auto){if(v.c1!=='n'){v.c1='n'}v.c1auto=1}else if(v.c1auto){delete v.c1;delete v.c1auto}
   lg('A2',v.a2,cp?'→ Phần B':'Không phải CTCP → bỏ qua Phần B, chuyển C1');
+  lg('A3',v.a3,v.a3==='Nước ngoài'?'Tổ chức nước ngoài → gửi BP.PCRT (Mục II.3)':c1auto?'DN Việt Nam → C1 tự động "Không"':'→ trả lời C1');
+  if(v.a3==='Nước ngoài')W('KH là tổ chức nước ngoài: thu thập Mẫu 02-PCRT và tài liệu thành lập, gửi BP.PCRT hướng dẫn tiếp trước khi thiết lập quan hệ (Hướng dẫn, Mục II.3).',1);
   if(cp){show.b=1;if(!v.b1)return 'Trả lời câu B1';}
   if(cp&&v.b1==='n')lg('B1','Không','Không niêm yết → bỏ qua B2, chuyển C1');
   if(cp&&v.b1==='y'){show.b1y=1;if(!v.b1loc)return 'Chọn nơi niêm yết: Việt Nam/Nước ngoài';show.b2=1;
@@ -238,8 +245,8 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
     if(!res.length)return 'Kê tên cá nhân CSHHL đã công bố tại B2';lg('B2','Có – '+(nm(v.b2src)||'chưa ghi nơi công bố'),'CSHHL là các cá nhân đã công bố → KẾT THÚC');done=true;return 'Kết thúc tại B2 – tiêu chí (d)'}
    lg('B2','Không','Chưa công bố/không tra cứu được → xác định như KH không niêm yết, chuyển C1');
    W('KH niêm yết nhưng chưa công bố/không tra cứu được CSHHL → xác định như KH không niêm yết (Mục II.2).')}
-  show.c=1;if(!v.c1)return 'Trả lời câu C1';
-  let sp='';if(v.c1==='y'){show.g1=1;sp='g1';lg('C1','Có','Quỹ nước ngoài → điền G1, sau đó C3')}else{lg('C1','Không','Không phải quỹ nước ngoài → C2');show.c2=1;if(!v.c2)return 'Trả lời câu C2';if(v.c2==='y'){show.g2=1;sp='g2';lg('C2','Có','Có ủy thác → điền G2, sau đó C3')}else lg('C2','Không','Không có ủy thác → C3')}
+  show.c=1;if(c1auto)show.c1a=1;else show.c1q=1;if(!v.c1)return 'Trả lời câu C1';
+  let sp='';if(v.c1==='y'){show.g1=1;sp='g1';lg('C1','Có','Quỹ nước ngoài → điền G1, sau đó C3')}else{lg('C1',c1auto?'Không (tự động theo A2, A3)':'Không','Không phải quỹ nước ngoài → C2');show.c2=1;if(!v.c2)return 'Trả lời câu C2';if(v.c2==='y'){show.g2=1;sp='g2';lg('C2','Có','Có ủy thác → điền G2, sau đó C3')}else lg('C2','Không','Không có ủy thác → C3')}
   if(sp){const lb=sp==='g1'?'Quỹ nước ngoài – vai trò tại G1 (K3 Đ7 NĐ 19/2023)':'Ủy thác/thỏa thuận tương tự – vai trò tại G2 (K4 Đ7 NĐ 19/2023)';
    S.r[sp].forEach(r=>{if(!nm(r.name))return;if(r.type==='Cá nhân')add(r.name,lb,r.role);else W(`Vai trò "${r.role}" do tổ chức "${nm(r.name)}" nắm giữ → cần truy đến cá nhân kiểm soát tổ chức này.`,1)});
    lg(sp.toUpperCase(),S.r[sp].filter(r=>nm(r.name)).map(r=>r.role+': '+nm(r.name)+' ('+r.type+')').join('; '),'Cá nhân giữ vai trò là CSHHL');
@@ -422,7 +429,7 @@ $('exp').onclick=async()=>{const b=$('exp'),fn=('Du lieu CSHHL '+(nm(S.v.a1)||'k
  if(!DL){try{dlA(fn,new Blob([data],{type:'application/json'}));b.textContent='Đã lưu file';setTimeout(()=>b.textContent='Lưu dữ liệu',2000);return}catch(e){}}
  if(DL){try{await DL.save({filename:fn,data});b.textContent='Đã lưu file';setTimeout(()=>b.textContent='Lưu dữ liệu',2000);return}catch(e){if(e&&e.code==='declined'){b.textContent='Đã hủy';setTimeout(()=>b.textContent='Lưu dữ liệu',1500);return}}}
  try{await navigator.clipboard.writeText(JSON.stringify(S));b.textContent='Đã sao chép hồ sơ'}catch(e){$('impbox').hidden=false;$('impta').value=JSON.stringify(S);b.textContent='Chép nội dung bên dưới'}setTimeout(()=>b.textContent='Lưu dữ liệu',2000)};
-$('demo').onclick=()=>{S=blank();Object.assign(S.v,{a1:'Công ty CP Minh Phát (ví dụ)',a2:'Công ty cổ phần',b1:'n',c1:'n',c2:'n',c3:'n',d4:'n',e1:'y',e2:'n',e3:'n',e4:'n',e5:'n'});
+$('demo').onclick=()=>{S=blank();Object.assign(S.v,{a1:'Công ty CP Minh Phát (ví dụ)',a2:'Công ty cổ phần',a3:'Việt Nam',b1:'n',c1:'n',c2:'n',c3:'n',d4:'n',e1:'y',e2:'n',e3:'n',e4:'n',e5:'n'});
  S.r.d1=[{owner:'Nguyễn Văn An',type:'Cá nhân',vdl:'20'},{owner:'Công ty TNHH Hòa Bình',type:'Tổ chức',vdl:'40'},{owner:'Trần Thị Bình',type:'Cá nhân',vdl:'15'},{owner:'Trần Thị Dung',type:'Cá nhân',vdl:'15'},{owner:'Lê Văn Cường',type:'Cá nhân',vdl:'10'}];
  S.r.d2=[{owned:'Công ty TNHH Hòa Bình',owner:'Nguyễn Văn An',type:'Cá nhân',pct:'50'},{owned:'Công ty TNHH Hòa Bình',owner:'Công ty CP Sông Hồng',type:'Tổ chức',pct:'50'},{owned:'Công ty CP Sông Hồng',owner:'Hoàng Văn Em',type:'Cá nhân',pct:'80'},{owned:'Công ty CP Sông Hồng',owner:'Đỗ Thị Giang',type:'Cá nhân',pct:'20'}];
  S.r.e1=[{p1:'Trần Thị Bình',p2:'Trần Thị Dung',rel:'Chị em ruột'}];all()};
@@ -449,7 +456,7 @@ function phieuModel(){const o=OUT||{},v=S.v,pv=PF(),res=o.res||[],O=o.O||own(),L
  const trg=[];if(N>=3)trg.push('cấu trúc sở hữu '+N+' tầng');if(S.r.d1.concat(S.r.d2).some(r=>nm(r.owner)&&r.type!=='Nhóm cổ đông khác'&&r.nat==='Nước ngoài')||v.b1loc==='Nước ngoài')trg.push('có yếu tố nước ngoài');if(v.c1==='y')trg.push('quỹ nước ngoài');if(v.c2==='y')trg.push('tham gia thỏa thuận pháp lý (ủy thác)');
  const tv=!!pv.tv;const tham=(trg.length?'Thuộc diện theo Điều 10 B4: '+trg.join(', ')+'.\n':'')+`${X(!trg.length&&!tv)} Không thuộc diện\n${X(tv)} Đã tham vấn, ý kiến: ${nm(pv.yk)||'…'}`;
  const okR=o.done&&res.length&&!o.consult;const kl=`${X(okR)} Xác định được\n${X(o.done&&!okR)} Không xác định được/có nghi ngờ → EDD, BM-PCRT-07`+(o.done?'':'\n(Chưa hoàn tất các bước xác định: '+(o.st||'')+')');
- const rows=[['Tên KH/Mã KH/Loại hình tổ chức',`${nm(v.a1)||'…'} / Mã KH: ${nm(pv.ma)||'…'} / ${v.a2||'…'}`],
+ const rows=[['Tên KH/Mã KH/Loại hình tổ chức',`${nm(v.a1)||'…'} / Mã KH: ${nm(pv.ma)||'…'} / ${v.a2||'…'}${v.a3?' – thành lập theo pháp luật '+v.a3:''}`],
   ['Sơ đồ sở hữu đến cá nhân cuối cùng (đính kèm)',`☒ Có, số tầng: ${N} (Phụ lục kèm theo)`],
   ['Tiêu chí áp dụng',`${X(cA)} (a) Sở hữu ≥ 25% (trực tiếp/gián tiếp/nhóm liên quan)\n${X(cB)} (b) Kiểm soát qua quyền khác\n${X(cC)} (c) Quản lý cấp cao có quyền hạn lớn nhất\n${X(cD)} (d) Doanh nghiệp niêm yết đã công bố`],
   ['Lý do chuyển từ tiêu chí trước sang tiêu chí áp dụng',ly],
