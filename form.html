@@ -39,12 +39,13 @@ td.n input{text-align:right}
 #msg{font-size:14px}
 @media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--sub)}}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body>
 <header class="top">
   <h1>Phiếu thông tin xác định CSHHL – khách hàng tổ chức</h1>
-  <p class="bluf">Dành cho nhân viên chăm sóc KH. Điền theo hồ sơ KH cung cấp (ĐKKD, Điều lệ, sổ cổ đông/danh sách thành viên). Phiếu chỉ ghi nhận thông tin, <b>không kết luận CSHHL</b>. Dữ liệu chỉ lưu trên máy này, không gửi đi đâu. Điền xong, bấm <b>Tải file dữ liệu</b> rồi gửi file qua email nội bộ cho bộ phận xác định CSHHL.</p>
-  <div class="tools"><button type="button" id="open">Mở file đã lưu</button><button type="button" id="clr">Xóa phiếu</button><input type="file" id="openf" accept=".json,application/json" hidden><span id="omsg" class="hint" style="margin:0"></span></div>
+  <p class="bluf">Dành cho nhân viên chăm sóc KH. Điền theo hồ sơ KH cung cấp (ĐKKD, Điều lệ, sổ cổ đông/danh sách thành viên). Phiếu chỉ ghi nhận thông tin, <b>không kết luận CSHHL</b>. Dữ liệu chỉ lưu trên máy này, không gửi đi đâu. Điền xong, bấm <b>Tải file dữ liệu</b> (file Excel), rồi bấm <b>Gửi cho P.QTRR</b> và tải file đó lên Microsoft Forms.</p>
+  <div class="tools"><button type="button" id="open">Mở file đã lưu</button><button type="button" id="clr">Xóa phiếu</button><input type="file" id="openf" accept=".xlsx,.json,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden><span id="omsg" class="hint" style="margin:0"></span></div>
 </header>
 <main id="app"></main>
 <script>
@@ -56,7 +57,7 @@ const pf=n=>(Math.round(n*100)/100).toLocaleString('vi-VN')+'%';
 const TYS=['Cá nhân','Tổ chức','Nhà nước','Nhóm cổ đông khác'],NAT=['Việt Nam','Nước ngoài'],MAXL=5;
 const F1P=['Chủ tịch HĐQT/HĐTV','Thành viên HĐQT/HĐTV','Giám đốc/Tổng giám đốc','Người đại diện theo pháp luật','Người đại diện theo ủy quyền'];
 const RELS=['Vợ/chồng','Cha/mẹ – con','Anh/chị/em ruột','Anh/chị/em vợ hoặc chồng','Ông/bà – cháu','Cha/mẹ vợ hoặc chồng – con rể/con dâu'];
-const SK='cshhl-form-v1';
+const SK='cshhl-form-v1',MSF='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=NMFJyblt10ajdyYothHbgjwDBXe1WSpNjZGA959BbCtURFZETkxOUkVVRkRNSkZTODFBVlpXNEYyVC4u';
 const row=()=>({owner:'',type:'Cá nhân',nat:'Việt Nam',vdl:'',bq:''}),orow=()=>({owner:'',type:'Cá nhân',nat:'Việt Nam',pct:''});
 const blank=()=>({meta:{nv:'',dv:'',src:'',note:''},v:{},d1:[row(),row()],own:{},e1:[{p1:'',p2:'',rel:''}],c3:[{name:'',rel:''}],f1:F1P.map(p=>({pos:p,name:''}))});
 let F=blank();try{const s=JSON.parse(localStorage.getItem(SK)||'null');if(s&&s.v&&s.d1)F={...blank(),...s}}catch(e){}
@@ -135,11 +136,38 @@ function issues(){const v=F.v,E=[],W=[],showC1=v.a2==='Quỹ'||v.a3==='Nước n
  return {E,W}}
 function check(){const {E,W}=issues(),el=$('ck');if(!el)return;
  el.innerHTML=`<h2>7. Kiểm tra và tải file</h2>${E.length?`<div class="chk err"><b>Cần bổ sung trước khi tải file (${E.length})</b><ul>${E.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${W.length?`<div class="chk wn"><b>Lưu ý (${W.length}) – vẫn tải được file</b><ul>${W.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${!E.length&&!W.length?'<div class="chk ok"><b>Phiếu đã đủ thông tin.</b></div>':''}
- <div class="tools"><button type="button" class="pri" id="dl" ${E.length?'disabled style="opacity:.5;cursor:not-allowed"':''}>Tải file dữ liệu</button><span id="msg" class="hint" style="margin:0"></span></div>
- <p class="hint">File tải về có dạng <b>yyyymmdd Phieu CSHHL &lt;Tên KH&gt;.json</b>. Bộ phận xác định mở công cụ <a href="./">Xác định CSHHL tổ chức</a> → <b>Nhập dữ liệu</b> → chọn file này.</p>`;
- $('dl').onclick=()=>{if(issues().E.length)return;const o=build(),d=new Date(),ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
-  const fn=(ymd+' Phieu CSHHL '+(nm(F.v.a1)||'khach hang')).normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,150)+'.json';
-  const b=new Blob([JSON.stringify(o,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('msg').textContent='Đã tải: '+fn}}
+ <div class="tools"><button type="button" class="pri" id="dl" ${E.length?'disabled style="opacity:.5;cursor:not-allowed"':''}>1. Tải file dữ liệu</button><a class="pri" id="send" href="${MSF}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:6px;text-decoration:none">2. Gửi cho P.QTRR</a><span id="msg" class="hint" style="margin:0"></span></div>
+ <p class="hint">Bước 1 tải về file <b>yyyymmdd Phieu CSHHL &lt;Tên KH&gt;.xlsx</b> (mở bằng Excel để xem lại được). Bước 2 mở Microsoft Forms nội bộ: ghi tên KH và tải file Excel vừa lưu lên. Nếu sửa phiếu thì gửi lại file mới.</p>`;
+ $('dl').onclick=async()=>{if(issues().E.length)return;const o=build(),d=new Date(),ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  const base=(ymd+' Phieu CSHHL '+(nm(F.v.a1)||'khach hang')).normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,150);
+  let b,fn;try{if(!window.JSZip)throw 0;b=await xlsx(o);fn=base+'.xlsx'}catch(e){b=new Blob([JSON.stringify(o,null,1)],{type:'application/json'});fn=base+'.json'}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  $('msg').textContent=fn.endsWith('.xlsx')?'Đã tải: '+fn+' – bấm "2. Gửi cho P.QTRR" để nộp file.':'Không tạo được file Excel (mạng chặn thư viện) – đã tải file .json, gửi file này qua email nội bộ.'}}
+// file Excel: sheet "Phieu" để đọc, sheet "data" (ẩn) chứa dữ liệu cho công cụ
+const xe=s=>[...String(s??'')].filter(ch=>{const c=ch.charCodeAt(0);return c>31||c===9||c===10||c===13}).join('').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const colL=i=>String.fromCharCode(65+i);
+const sheetX=(rows,cols,bold)=>{let x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
+ if(cols)x+='<cols>'+cols.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')+'</cols>';
+ x+='<sheetData>'+rows.map((r,ri)=>`<row r="${ri+1}">`+r.map((c,ci)=>c===''||c==null?'':`<c r="${colL(ci)}${ri+1}" t="inlineStr"${bold&&bold.has(ri)?' s="1"':''}><is><t xml:space="preserve">${xe(c)}</t></is></c>`).join('')+'</row>').join('')+'</sheetData></worksheet>';return x};
+async function xlsx(o){const v=o.v,R=[],B=new Set(),H=t=>{B.add(R.length);R.push([t])},yn=x=>x==='y'?'Có':x==='n'?'Không':x||'';
+ H('PHIẾU THÔNG TIN XÁC ĐỊNH CSHHL – KHÁCH HÀNG TỔ CHỨC');R.push(['Người lập',o.meta.nguoiLap],['Đơn vị',o.meta.donVi],['Ngày lập',o.meta.ngayLap],['Hồ sơ đã dùng',o.meta.hoSo],[]);
+ H('Thông tin khách hàng');R.push(['Tên KH',v.a1],['Hình thức pháp lý',v.a2],['Thành lập theo pháp luật',v.a3],['Niêm yết',yn(v.b1)+(v.b1==='y'?' – '+[v.b1loc,v.b1san,v.b1ma].filter(Boolean).join(', '):'')]);
+ if('c1' in v)R.push(['Quỹ thành lập theo PL nước ngoài',yn(v.c1)]);R.push(['Nhận ủy thác/trust',yn(v.c2)],['TK dùng cho lợi ích/thay mặt cá nhân khác',yn(v.c3)]);
+ if(v.c3==='y')o.r.c3.forEach(r=>R.push(['   – '+r.name,r.rel]));R.push(['Vốn nhà nước','d4' in v?yn(v.d4)+(v.d4==='y'?[v.d4pct&&' – '+v.d4pct+'%',v.d4rep&&' – đại diện: '+v.d4rep].filter(Boolean).join(''):''):'Có (chủ sở hữu loại Nhà nước trong cơ cấu)'],[]);
+ H('Người quản lý, người đại diện');o.r.f1.forEach(r=>R.push([r.pos,r.name]));R.push([]);
+ H('Cơ cấu sở hữu');B.add(R.length);R.push(['Tầng','Tổ chức được sở hữu','Chủ sở hữu','Loại','Quốc tịch/nơi ĐK','% VĐL / % sở hữu','% biểu quyết']);
+ o.r.d1.filter(r=>r.owner).forEach(r=>R.push(['1',v.a1,r.owner,r.type,r.nat,r.vdl,r.bq]));o.r.d2.filter(r=>r.owner).forEach(r=>R.push([String(r.lv),r.owned,r.owner,r.type,r.nat,r.pct,'']));R.push([]);
+ H('Quan hệ gia đình giữa các cá nhân sở hữu');R.push(['Có quan hệ',yn(v.e1)]);if(v.e1==='y')o.r.e1.forEach(r=>R.push([r.p1,r.p2,r.rel]));R.push([]);
+ H('Ghi chú');R.push([o.meta.ghiChu||'']);
+ const js=JSON.stringify(o),D=[];for(let i=0;i<js.length;i+=30000)D.push([js.slice(i,i+30000)]);
+ const z=new JSZip();
+ z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>');
+ z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+ z.file('xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Phieu" sheetId="1" r:id="rId1"/><sheet name="data" sheetId="2" state="hidden" r:id="rId2"/></sheets></workbook>');
+ z.file('xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+ z.file('xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf fontId="0"/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>');
+ z.file('xl/worksheets/sheet1.xml',sheetX(R,[34,30,30,14,16,16,14],B));z.file('xl/worksheets/sheet2.xml',sheetX(D));
+ return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
 // dữ liệu theo đúng cấu trúc của công cụ (v, r) + bản phiếu gốc (form) để mở lại chỉnh sửa
 function build(){const v=F.v,o={v:{a1:nm(v.a1),a2:v.a2||'',a3:v.a3||'',b1:v.b1||'',c2:v.c2||''},r:{}};
  if(v.b1==='y'){o.v.b1loc=v.b1loc||'';o.v.b1san=nm(v.b1san);o.v.b1ma=nm(v.b1ma)}
@@ -171,10 +199,11 @@ function rerender(){setTimeout(()=>{const a=document.activeElement,p=a?.dataset?
  render();if(!p)return;const n=isR?app.querySelector(`[data-p="${CSS.escape(p)}"][value="${CSS.escape(val)}"]`):app.querySelector(`[data-p="${CSS.escape(p)}"]`);if(n){n.focus();if(s0!=null)try{n.setSelectionRange(s0,s0)}catch(e){}}},0)}
 // mở file / xóa phiếu
 $('open').onclick=()=>{$('openf').value='';$('openf').click()};
-$('openf').onchange=e=>{const f=e.target.files?.[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(String(t).replace(/^﻿/,''));if(!o.form||!o.form.v)throw 0;F={...blank(),...o.form};save();render();$('omsg').textContent='Đã mở phiếu: '+(nm(F.v.a1)||'(chưa có tên KH)')}).catch(()=>{$('omsg').textContent='File không phải phiếu do trang này tạo ra.'})};
+$('openf').onchange=e=>{const f=e.target.files?.[0];if(!f)return;(/\.xlsx$/i.test(f.name)?readX(f):f.text()).then(t=>{const o=JSON.parse(String(t).replace(/^﻿/,''));if(!o.form||!o.form.v)throw 0;F={...blank(),...o.form};save();render();$('omsg').textContent='Đã mở phiếu: '+(nm(F.v.a1)||'(chưa có tên KH)')}).catch(()=>{$('omsg').textContent='File không phải phiếu do trang này tạo ra.'})};
 $('clr').onclick=()=>{if(!confirm('Xóa toàn bộ nội dung phiếu đang điền?'))return;F=blank();save();render();$('omsg').textContent=''};
 render();
 }
 </script>
+<script src="xlsx-read.js"></script>
 </body>
 </html>

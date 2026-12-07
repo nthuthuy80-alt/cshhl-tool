@@ -57,7 +57,7 @@ input:disabled,select:disabled,button:disabled{opacity:.45;cursor:not-allowed}
   <h1>Xác định CSHHL khách hàng tổ chức</h1>
   <p class="bluf">Điền lần lượt Phần A → G; công cụ tự rẽ nhánh, tự tính tỷ lệ sở hữu trực tiếp + gián tiếp theo từng tầng, gộp nhóm liên quan và trả kết quả CSHHL kèm tiêu chí áp dụng.</p>
   <div class="tools"><button type="button" id="demo">Nạp ví dụ minh họa</button><button type="button" id="clr">Xóa toàn bộ</button><button type="button" class="pri" id="cpy">Sao chép kết quả</button><button type="button" class="pri" id="phieuBtn">Xuất hồ sơ (BM-PCRT-01)</button><button type="button" id="exp">Lưu dữ liệu</button><button type="button" id="imp">Nhập dữ liệu</button><a href="form.html" target="_blank" rel="noopener" style="align-self:center;color:var(--key)">Phiếu thu thập thông tin (cho CSKH)</a><span id="iomsg" class="hint" style="align-self:center"></span></div>
-  <div id="impbox" hidden style="margin-top:10px;max-width:900px"><label for="impf"><b>Chọn file dữ liệu đã lưu từ công cụ</b> – dữ liệu hiện tại sẽ bị thay thế.</label><input type="file" id="impf" accept=".json,.txt,application/json,text/plain" style="margin-top:6px"><details style="margin-top:8px"><summary class="hint" style="cursor:pointer">Hoặc dán nội dung hồ sơ</summary><textarea id="impta" rows="5" style="width:100%;font:13px/1.4 monospace;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit"></textarea><button type="button" class="pri" id="impok">Nạp nội dung đã dán</button></details><div class="tools"><button type="button" id="impx">Đóng</button><span id="impmsg" class="hint"></span></div></div>
+  <div id="impbox" hidden style="margin-top:10px;max-width:900px"><label for="impf"><b>Chọn file dữ liệu đã lưu từ công cụ</b> – dữ liệu hiện tại sẽ bị thay thế.</label><input type="file" id="impf" accept=".xlsx,.json,.txt,application/json,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="margin-top:6px"><details style="margin-top:8px"><summary class="hint" style="cursor:pointer">Hoặc dán nội dung hồ sơ</summary><textarea id="impta" rows="5" style="width:100%;font:13px/1.4 monospace;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit"></textarea><button type="button" class="pri" id="impok">Nạp nội dung đã dán</button></details><div class="tools"><button type="button" id="impx">Đóng</button><span id="impmsg" class="hint"></span></div></div>
 </header>
 <nav class="tabs" role="tablist" aria-label="Chế độ xem"><button type="button" role="tab" id="tabF" aria-selected="true">Xác định CSHHL</button><button type="button" role="tab" id="tabS" aria-selected="false">Sơ đồ sở hữu</button></nav>
 <main class="wrap">
@@ -437,7 +437,7 @@ $('clr').onclick=()=>{S=blank();all()};
 $('imp').onclick=()=>{$('iomsg').textContent='';$('impf').value='';$('impf').click()};$('impx').onclick=()=>{$('impbox').hidden=true};
 const loadTxt=txt=>{try{const o=JSON.parse(String(txt).replace(/^\uFEFF/,'').trim());if(!o||typeof o.v!=='object'||typeof o.r!=='object')throw 0;const b=blank();S={v:o.v,r:{...b.r,...o.r}};S.r.f1=S.r.f1.filter(r=>!/kế toán/i.test(r.pos||''));normNat();all();$('impbox').hidden=true;$('impta').value='';$('impf').value='';$('iomsg').style.color='';$('iomsg').textContent='Đã nhập dữ liệu: '+(nm(S.v.a1)||'(chưa có tên KH)');return true}catch(e){for(const m of [$('impmsg'),$('iomsg')]){m.textContent='File không phải dữ liệu hợp lệ của công cụ.';m.style.color='var(--bad)'}return false}};
 $('impok').onclick=()=>loadTxt($('impta').value);
-$('impf').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;f.text().then(loadTxt).catch(()=>{$('impmsg').textContent='Không đọc được file.';$('impmsg').style.color='var(--bad)'})};
+$('impf').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;(/\.xlsx$/i.test(f.name)?readX(f):f.text()).then(loadTxt).catch(()=>{$('impmsg').textContent='Không đọc được file.';$('impmsg').style.color='var(--bad)'})};
 let DL=null;try{window.claude?.use?.('downloads').then(x=>{DL=x}).catch(()=>{})}catch(e){}
 $('exp').onclick=async()=>{const b=$('exp'),fn=('Du lieu CSHHL '+(nm(S.v.a1)||'khach hang')+' '+(d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'))(new Date())).normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,120)+'.json',data=JSON.stringify(S,null,1);
  if(!DL){try{dlA(fn,new Blob([data],{type:'application/json'}));b.textContent='Đã lưu file';setTimeout(()=>b.textContent='Lưu dữ liệu',2000);return}catch(e){}}
@@ -625,5 +625,6 @@ $('sdpng').onclick=()=>{const sv=$('sdv').querySelector('svg'),msg=$('sdmsg');ms
 all();
 }
 </script>
+<script src="xlsx-read.js"></script>
 </body>
 </html>
