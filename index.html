@@ -437,7 +437,7 @@ $('clr').onclick=()=>{S=blank();all()};
 $('imp').onclick=()=>{$('iomsg').textContent='';$('impf').value='';$('impf').click()};$('impx').onclick=()=>{$('impbox').hidden=true};
 const loadTxt=txt=>{try{const o=JSON.parse(String(txt).replace(/^\uFEFF/,'').trim());if(!o||typeof o.v!=='object'||typeof o.r!=='object')throw 0;const b=blank();S={v:o.v,r:{...b.r,...o.r}};S.r.f1=S.r.f1.filter(r=>!/kế toán/i.test(r.pos||''));normNat();all();$('impbox').hidden=true;$('impta').value='';$('impf').value='';$('iomsg').style.color='';$('iomsg').textContent='Đã nhập dữ liệu: '+(nm(S.v.a1)||'(chưa có tên KH)');return true}catch(e){for(const m of [$('impmsg'),$('iomsg')]){m.textContent='File không phải dữ liệu hợp lệ của công cụ.';m.style.color='var(--bad)'}return false}};
 $('impok').onclick=()=>loadTxt($('impta').value);
-$('impf').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;(/\.xlsx$/i.test(f.name)?readX(f):f.text()).then(loadTxt).catch(()=>{$('impmsg').textContent='Không đọc được file.';$('impmsg').style.color='var(--bad)'})};
+$('impf').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;(/\.xlsx$/i.test(f.name)?impXlsx(f):f.text().then(loadTxt)).catch(()=>{$('impmsg').textContent='Không đọc được file.';$('impmsg').style.color='var(--bad)'})};
 let DL=null;try{window.claude?.use?.('downloads').then(x=>{DL=x}).catch(()=>{})}catch(e){}
 $('exp').onclick=async()=>{const b=$('exp'),fn=('Du lieu CSHHL '+(nm(S.v.a1)||'khach hang')+' '+(d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'))(new Date())).normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,120)+'.json',data=JSON.stringify(S,null,1);
  if(!DL){try{dlA(fn,new Blob([data],{type:'application/json'}));b.textContent='Đã lưu file';setTimeout(()=>b.textContent='Lưu dữ liệu',2000);return}catch(e){}}
@@ -621,6 +621,48 @@ $('sdpng').onclick=()=>{const sv=$('sdv').querySelector('svg'),msg=$('sdmsg');ms
   c.toBlob(async b=>{try{const d=new Date(),ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'),fn=(ymd+' So do so huu '+(nm(S.v.a1)||'khach hang')).normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,150)+'.png';
    if(DL)await DL.save({filename:fn,data:b});else dlA(fn,b);msg.textContent='Đã tải ảnh';setTimeout(()=>msg.textContent='',2000)}catch(e){msg.textContent='Không tải được ảnh.'}},'image/png')}catch(e){msg.textContent='Không tạo được ảnh.'}};
  img.onerror=()=>{msg.textContent='Không tạo được ảnh.'};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(sv))};
+
+// ===== Nạp phản hồi Microsoft Forms "Phiếu thông tin xác định CSHHL" (cột có mã [A1], [D1]…) =====
+function msfParse(rows){const H=(rows[0]||[]).map(h=>String(h||'')),idx={},meta={};
+ H.forEach((h,i)=>{const m=h.trim().match(/^\[([A-Z0-9]+x?)\]/);if(m)idx[m[1]]=i;else if(/^(tên|name)$/i.test(h.trim()))meta.name=i;else if(/^email/i.test(h.trim()))meta.mail=i;else if(/hoàn thành|completion/i.test(h))meta.time=i;else if(/^id$/i.test(h.trim()))meta.id=i});
+ if(!('A1' in idx)||!('D1' in idx))return null;
+ const xd=x=>{const n=Number(x);if(x!==''&&Number.isFinite(n)&&n>20000){const d=new Date(Math.round((n-25569)*86400000));const p=v=>String(v).padStart(2,'0');return `${p(d.getUTCDate())}/${p(d.getUTCMonth()+1)}/${d.getUTCFullYear()} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`}return x||''};
+ return rows.slice(1).filter(r=>r&&r.some(x=>String(x??'').trim())).map(r=>{const g=k=>String(r[idx[k]]??'').trim();const o={};Object.keys(idx).forEach(k=>o[k]=g(k));
+  return {a:o,id:meta.id!=null?r[meta.id]:'',who:meta.name!=null?r[meta.name]:'',mail:meta.mail!=null?r[meta.mail]:'',time:meta.time!=null?xd(r[meta.time]):''}})}
+function msfBuild(a){const W=[],ynv=x=>/^có/i.test(x)?'y':/^không/i.test(x)?'n':'';
+ const lines=s=>String(s||'').split(/\r?\n/).map(l=>l.replace(/^\s*(?:[-•*+]|\d+[.)])\s+/,'').trim()).filter(Boolean);
+ const cols=l=>l.split(/\s*[;|\t]\s*/).map(x=>x.trim());
+ const typ=(s,lab)=>{const k=String(s||'').toLowerCase().trim();if(/^c[aá]\s*nh[aâ]n/.test(k))return 'Cá nhân';if(/^t[ổo]\s*ch[ứu]c|^dn|^doanh nghi|^c[ôo]ng ty/.test(k))return 'Tổ chức';if(/nh[aà]\s*n[uư][ớơo]c/.test(k))return 'Nhà nước';if(/nh[oó]m|kh[aá]c|nh[ỏo]\s*l[ẻe]/.test(k))return 'Nhóm cổ đông khác';W.push(`${lab}: loại "${s||'(trống)'}" không rõ – tạm ghi Cá nhân, cần kiểm tra`);return 'Cá nhân'};
+ const nat=s=>!String(s||'').trim()||/vi[eệ]t|^vn$/i.test(String(s).trim())?'Việt Nam':'Nước ngoài';
+ const pct=(s,lab)=>{const t=String(s||'').replace(/%|\s/g,'').replace(',','.');if(t==='')return '';const n=Number(t);if(!Number.isFinite(n)||n<0||n>100)W.push(`${lab}: tỷ lệ "${s}" không hợp lệ`);return String(s).replace(/%|\s/g,'')};
+ const v={a1:a.A1||'',a2:a.A2||'',a3:a.A3||'',b1:ynv(a.B1),c2:ynv(a.C2),c3:ynv(a.C3),d4:ynv(a.D4),e1:ynv(a.E1)},r={};
+ if(v.b1==='y'&&a.B1x){const c=cols(a.B1x);v.b1loc=nat(c[0]);v.b1san=c[1]||'';v.b1ma=c[2]||''}
+ if(a.C1)v.c1=ynv(a.C1);
+ r.c3=v.c3==='y'?lines(a.C3x).map(l=>{const c=cols(l);return {name:c[0]||'',rel:c[1]||''}}):[{}];if(v.c3==='y'&&!r.c3.length){W.push('[C3]: chọn "Có" nhưng chưa kê cá nhân ở [C3x]');r.c3=[{}]}
+ const F1P=['Chủ tịch HĐQT/HĐTV','Thành viên HĐQT/HĐTV','Giám đốc/Tổng giám đốc','Người đại diện theo pháp luật','Người đại diện theo ủy quyền'],fn=F1P.map(()=>[]);
+ lines(a.F1).forEach(l=>{const m=l.match(/^([^:]+):\s*(.+)$/);if(!m){W.push(`[F1]: dòng "${l}" thiếu dấu ":" giữa chức danh và họ tên`);return}const k=m[1].toLowerCase();
+  const i=/ch[uủ]\s*t[iị]ch/.test(k)?0:/th[aà]nh\s*vi[eê]n/.test(k)?1:/gi[aá]m\s*[dđ][oố]c|tg[dđ]|^g[dđ]/.test(k)?2:/ph[aá]p\s*lu[aậ]t/.test(k)?3:/[uủ]y\s*quy[eề]n/.test(k)?4:-1;if(i<0){W.push(`[F1]: chức danh "${m[1]}" không thuộc danh mục`);return}fn[i].push(m[2].trim())});
+ r.f1=F1P.map((p,i)=>({pos:p,name:fn[i].join('; '),sr:'Không'}));
+ r.d1=lines(a.D1).map((l,i)=>{const c=cols(l),lab=`[D1] dòng ${i+1}`;if(c.length<4)W.push(`${lab}: cần ít nhất 4 cột (Tên; Loại; Quốc tịch; % VĐL)`);return {owner:c[0]||'',type:typ(c[1],lab),nat:nat(c[2]),vdl:pct(c[3],lab),bq:pct(c[4],lab)}});
+ if(!r.d1.length){W.push('[D1]: chưa kê cổ đông/thành viên');r.d1=[{type:'Cá nhân',nat:'Việt Nam'}]}
+ const d2=lines(a.D2).map((l,i)=>{const c=cols(l),lab=`[D2] dòng ${i+1}`;if(c.length<5)W.push(`${lab}: cần 5 cột (Tổ chức được sở hữu; Tên chủ sở hữu; Loại; Quốc tịch; %)`);return {owned:c[0]||'',owner:c[1]||'',type:typ(c[2],lab),nat:nat(c[3]),pct:pct(c[4],lab)}});
+ const lvl=new Map();r.d1.forEach(x=>{if(x.type==='Tổ chức'&&x.owner)lvl.set(key(x.owner),1)});
+ for(let it=0;it<8;it++)d2.forEach(x=>{const l=lvl.get(key(x.owned));if(l!=null){x.lv=l+1;if(x.type==='Tổ chức'&&!lvl.has(key(x.owner)))lvl.set(key(x.owner),l+1)}});
+ d2.forEach(x=>{if(x.lv==null){x.lv=2;W.push(`[D2]: "${x.owned}" không khớp tên tổ chức nào ở [D1]/[D2] – kiểm tra chính tả`)}});
+ [...lvl.keys()].forEach(k=>{if(!d2.some(x=>key(x.owned)===k)){const n=r.d1.concat(d2).find(x=>key(x.owner)===k);W.push(`Chưa kê chủ sở hữu của tổ chức "${n?.owner||k}" ở [D2]`)}});
+ r.d2=d2.length?d2:[{type:'Cá nhân',nat:'Việt Nam'}];
+ if(v.d4==='y'&&a.D4x){const c=cols(a.D4x);v.d4pct=(c[0]||'').replace(/%/g,'').trim();v.d4rep=c[1]||'';v.d4man=''}
+ r.e1=v.e1==='y'?lines(a.E1x).map(l=>{const c=cols(l);return {p1:c[0]||'',p2:c[1]||'',rel:c[2]||''}}):[{}];if(v.e1==='y'&&!r.e1.length){W.push('[E1]: chọn "Có" nhưng chưa kê cặp quan hệ ở [E1x]');r.e1=[{}]}
+ return {o:{v,r},W}}
+function msfLoad(x){const {o,W}=msfBuild(x.a);if(!loadTxt(JSON.stringify(o)))return;
+ const note=[x.a.G0&&'Đơn vị: '+x.a.G0,x.a.G1&&'Ghi chú: '+x.a.G1].filter(Boolean).join(' · ');
+ $('iomsg').style.color=W.length?'var(--bad)':'';$('iomsg').textContent=`Đã nạp phản hồi Forms: ${nm(x.a.A1)}${x.who?' – người gửi '+x.who:''}${x.time?' – '+x.time:''}${note?' · '+note:''}${W.length?' · Cần kiểm tra ('+W.length+'): '+W.join('; '):''}`}
+function msfPick(list){const box=$('impbox');box.hidden=false;let el=$('msfl');if(!el){el=document.createElement('div');el.id='msfl';el.style.marginTop='10px';box.prepend(el)}
+ el.innerHTML=`<p><b>File phản hồi Microsoft Forms có ${list.length} phiếu – chọn phiếu cần nạp:</b></p><table class="calc stack"><thead><tr><th>#</th><th>Tên khách hàng</th><th>Người gửi</th><th>Thời gian gửi</th><th></th></tr></thead><tbody>${list.map((x,i)=>`<tr><td>${esc(x.id||i+1)}</td><td>${esc(x.a.A1)}</td><td>${esc(x.who||x.mail)}</td><td>${esc(x.time)}</td><td><button type="button" class="pri" data-msf="${i}">Nạp</button></td></tr>`).join('')}</tbody></table>`;
+ el.onclick=e=>{const b=e.target.closest('[data-msf]');if(!b)return;msfLoad(list[+b.dataset.msf]);el.remove();box.hidden=true}}
+async function impXlsx(f){try{return loadTxt(await readX(f))}catch(e){if(e&&e.message==='nozip')throw e}
+ const list=msfParse(await readSheetRows(f));if(!list)throw new Error('fmt');if(!list.length){$('iomsg').textContent='File Forms chưa có phản hồi nào.';return}
+ if(list.length===1)msfLoad(list[0]);else msfPick(list.slice().reverse())}
 
 all();
 }
