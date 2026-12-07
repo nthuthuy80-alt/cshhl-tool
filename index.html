@@ -329,6 +329,7 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
   if(res.length){done=true;return 'Kết thúc tại Phần F – tiêu chí (a)/(b)'}
   show.f4=1;{const fo=f4Opts();if(fo.length&&fo.every(o=>o.sr))W('Mọi cá nhân quản lý cấp cao ở F1 đều là đại diện vốn nhà nước → tham vấn BP.PCRT.',1)}
   if(v.f4na){lg('F4','Không xác định được','Tham vấn BP.PCRT');W('Không xác định được người có quyền hạn cao nhất (ngoài người đại diện vốn nhà nước) → tham vấn BP.PCRT.',1);consult.push('F4');done=true;return 'Không xác định được CSHHL – tham vấn BP.PCRT'}
+  if((O.sta.length||v.d4==='y')&&!nm(v.d4rep)&&!S.r.f1.some(r=>r.sr==='Có')){W('KH có vốn nhà nước nhưng chưa ghi người đại diện phần vốn nhà nước (D4 hoặc cột "Đại diện vốn NN?" ở F1) → không loại trừ được khi chọn F4.',1);return 'Ghi người đại diện phần vốn nhà nước tại D4 (hoặc đánh dấu ở F1) trước khi xác định F4'}
   if(!nm(v.f4n))return 'Ghi người có quyền hạn cao nhất tại F4';
   const srs=S.r.f1.filter(r=>r.sr==='Có').flatMap(r=>String(r.name||'').split(';').map(key).filter(Boolean));if(v.d4==='y'&&nm(v.d4rep))String(v.d4rep).split(';').map(key).filter(Boolean).forEach(x=>srs.push(x));
   const fk=key(v.f4n);if(srs.some(x=>x===fk||x.includes(fk))){lg('F4',nm(v.f4n),'Là người đại diện vốn nhà nước → không chọn; cần cá nhân khác');W(`"${nm(v.f4n)}" là người đại diện vốn nhà nước → KHÔNG được chọn làm CSHHL theo tiêu chí (c); chọn cá nhân quản lý cấp cao khác; nếu không có, chọn "Không xác định được – tham vấn BP.PCRT".`,1);return 'F4: chọn cá nhân khác (không phải đại diện vốn NN)'}
