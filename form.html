@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Nguyen Thu Thuy">
+<title>Phiếu thông tin xác định CSHHL – KH tổ chức</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121614);--card:light-dark(#F8F9FA,#1b201d);--line:light-dark(#DEE2E6,#2c332f);--ink:light-dark(#212529,#e9ecef);--sub:light-dark(#495057,#adb5bd);--key:light-dark(#0F5132,#5fbf8f);--keybg:light-dark(#e7f1ec,#16301f);--bad:light-dark(#B02A2A,#ef7f7f);--warn:light-dark(#8a5a00,#e0b050);--warnbg:light-dark(#fff8e6,#2a2414)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+h1{font-size:28px;line-height:1.15;margin:0 0 6px}h2{font-size:18px;margin:0 0 4px}h3{font-size:15px;margin:14px 0 6px}
+input,select,button,textarea{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--key);outline-offset:1px}
+button{cursor:pointer;min-height:40px;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:var(--card)}
+.pri{background:var(--key);color:#fff;border-color:var(--key)}
+.lnk{border:0;background:none;color:var(--key);padding:4px 0;min-height:0;text-decoration:underline}
+.del{border:0;background:none;color:var(--bad);min-height:0;padding:4px 6px;font-size:20px;line-height:1}
+.top{padding:24px max(4vw,16px) 14px;border-bottom:3px solid var(--key)}
+.bluf{color:var(--sub);margin:0;max-width:920px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+main{padding:18px max(4vw,16px) 60px;max-width:1100px}
+.card{border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px;background:var(--bg)}
+.hint{color:var(--sub);font-size:13px;margin:2px 0 8px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+label.f{display:block;font-size:13px;color:var(--sub);margin-bottom:3px}
+.req::after{content:" *";color:var(--bad)}
+.q{margin:12px 0}.q>p{margin:0 0 6px}
+.yn{display:flex;gap:18px;flex-wrap:wrap}.yn label{display:flex;gap:6px;align-items:center;cursor:pointer}.yn input{width:auto}
+table{border-collapse:collapse;width:100%}th,td{padding:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--sub);font-weight:normal;background:var(--card)}
+td.n input{text-align:right}
+.org{border-left:4px solid var(--key);background:var(--card);border-radius:6px;padding:10px 12px;margin:12px 0}
+.org h3{margin:0 0 2px}
+.sum{font-size:13px;margin-top:6px}.sum.bad{color:var(--warn)}
+.chk{border-radius:8px;padding:12px 14px;margin:10px 0}.chk.err{background:light-dark(#fbeaea,#2d1616);color:var(--bad)}.chk.wn{background:var(--warnbg);color:var(--warn)}.chk.ok{background:var(--keybg);color:var(--key)}
+.chk ul{margin:4px 0 0;padding-left:20px}
+#msg{font-size:14px}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--sub)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Phiếu thông tin xác định CSHHL – khách hàng tổ chức</h1>
+  <p class="bluf">Dành cho nhân viên chăm sóc KH. Điền theo hồ sơ KH cung cấp (ĐKKD, Điều lệ, sổ cổ đông/danh sách thành viên). Phiếu chỉ ghi nhận thông tin, <b>không kết luận CSHHL</b>. Dữ liệu chỉ lưu trên máy này, không gửi đi đâu. Điền xong, bấm <b>Tải file dữ liệu</b> rồi gửi file qua email nội bộ cho bộ phận xác định CSHHL.</p>
+  <div class="tools"><button type="button" id="open">Mở file đã lưu</button><button type="button" id="clr">Xóa phiếu</button><input type="file" id="openf" accept=".json,application/json" hidden><span id="omsg" class="hint" style="margin:0"></span></div>
+</header>
+<main id="app"></main>
+<script>
+{
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const nm=s=>String(s??'').replace(/\s+/g,' ').trim(),key=s=>nm(s).toLowerCase();
+const num=s=>{const t=String(s??'').replace(/\s|%/g,'').replace(',','.');if(t==='')return null;const n=Number(t);return Number.isFinite(n)?n:NaN};
+const pf=n=>(Math.round(n*100)/100).toLocaleString('vi-VN')+'%';
+const TYS=['Cá nhân','Tổ chức','Nhà nước','Nhóm cổ đông khác'],NAT=['Việt Nam','Nước ngoài'],MAXL=5;
+const F1P=['Chủ tịch HĐQT/HĐTV','Thành viên HĐQT/HĐTV','Giám đốc/Tổng giám đốc','Người đại diện theo pháp luật','Người đại diện theo ủy quyền'];
+const RELS=['Vợ/chồng','Cha/mẹ – con','Anh/chị/em ruột','Anh/chị/em vợ hoặc chồng','Ông/bà – cháu','Cha/mẹ vợ hoặc chồng – con rể/con dâu'];
+const SK='cshhl-form-v1';
+const row=()=>({owner:'',type:'Cá nhân',nat:'Việt Nam',vdl:'',bq:''}),orow=()=>({owner:'',type:'Cá nhân',nat:'Việt Nam',pct:''});
+const blank=()=>({meta:{nv:'',dv:'',src:'',note:''},v:{},d1:[row(),row()],own:{},e1:[{p1:'',p2:'',rel:''}],c3:[{name:'',rel:''}],f1:F1P.map(p=>({pos:p,name:''}))});
+let F=blank();try{const s=JSON.parse(localStorage.getItem(SK)||'null');if(s&&s.v&&s.d1)F={...blank(),...s}}catch(e){}
+const hasSta=()=>F.d1.some(r=>r.type==='Nhà nước'&&nm(r.owner))||Object.values(F.own).some(o=>o.rows.some(r=>r.type==='Nhà nước'&&nm(r.owner)));
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(F))}catch(e){}};
+const yn=(q,o=[['y','Có'],['n','Không']])=>`<div class="yn" role="radiogroup">${o.map(([v,l])=>`<label><input type="radio" name="${q}" value="${v}" data-p="v.${q}" ${F.v[q]===v?'checked':''}>${l}</label>`).join('')}</div>`;
+const opt=(list,v)=>list.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('');
+// danh sách tổ chức cần kê chủ sở hữu, theo tầng
+function orgs(){const out=[],seen=new Set(),q=F.d1.filter(r=>r.type==='Tổ chức'&&nm(r.owner)).map(r=>({n:nm(r.owner),l:1}));
+ while(q.length){const o=q.shift(),k=key(o.n);if(seen.has(k))continue;seen.add(k);out.push(o);if(o.l>=MAXL-1)continue;
+  (F.own[k]?.rows||[]).forEach(r=>{if(r.type==='Tổ chức'&&nm(r.owner))q.push({n:nm(r.owner),l:o.l+1})})}return out}
+function persons(){const s=new Map();F.d1.forEach(r=>{if(r.type==='Cá nhân'&&nm(r.owner))s.set(key(r.owner),nm(r.owner))});orgs().forEach(o=>(F.own[key(o.n)]?.rows||[]).forEach(r=>{if(r.type==='Cá nhân'&&nm(r.owner))s.set(key(r.owner),nm(r.owner))}));return [...s.values()]}
+const sumTxt=(a,lab)=>{const t=a.reduce((s,x)=>s+(Number.isFinite(x)?x:0),0),ok=Math.abs(t-100)<0.01;return `<p class="sum ${ok||!a.length?'':'bad'}">${lab}: <b>${pf(t)}</b>${ok||!a.length?'':' – chưa bằng 100%, kiểm tra lại hoặc thêm dòng "Nhóm cổ đông khác" cho phần nhỏ lẻ còn lại'}</p>`};
+function render(){
+ const v=F.v,showC1=v.a2==='Quỹ'||v.a3==='Nước ngoài',O=orgs(),P=persons();
+ let h=`<section class="card"><h2>1. Người lập phiếu</h2>
+  <div class="g2"><div><label class="f req" for="nv">Họ tên nhân viên</label><input id="nv" data-p="meta.nv" value="${esc(F.meta.nv)}"></div>
+  <div><label class="f" for="dv">Đơn vị/chi nhánh</label><input id="dv" data-p="meta.dv" value="${esc(F.meta.dv)}"></div>
+  <div><label class="f" for="src">Hồ sơ đã dùng để điền</label><input id="src" data-p="meta.src" value="${esc(F.meta.src)}" placeholder="VD: ĐKKD lần 5, Điều lệ 2025, sổ cổ đông 30/11/2026"></div></div></section>
+ <section class="card"><h2>2. Thông tin khách hàng</h2>
+  <div class="g2"><div><label class="f req" for="a1">Tên khách hàng (theo ĐKKD)</label><input id="a1" data-p="v.a1" value="${esc(v.a1)}"></div>
+  <div><label class="f req" for="a2">Hình thức pháp lý</label><select id="a2" data-p="v.a2"><option value="">— chọn —</option>${opt(['Công ty cổ phần','Công ty TNHH','Quỹ','Khác'],v.a2)}</select></div></div>
+  <div class="q"><p class="req">KH được thành lập theo pháp luật</p>${yn('a3',[['Việt Nam','Việt Nam'],['Nước ngoài','Nước ngoài']])}</div>
+  <div class="q"><p class="req">KH có đang niêm yết cổ phiếu trên thị trường chứng khoán (trong nước hoặc nước ngoài) không?</p>${yn('b1')}</div>
+  ${v.b1==='y'?`<div class="g2"><div><label class="f req">Nơi niêm yết</label>${yn('b1loc',[['Việt Nam','Việt Nam'],['Nước ngoài','Nước ngoài']])}</div>
+   <div><label class="f" for="b1san">Sàn niêm yết</label><input id="b1san" data-p="v.b1san" value="${esc(v.b1san)}" placeholder="VD: HOSE"></div>
+   <div><label class="f" for="b1ma">Mã chứng khoán</label><input id="b1ma" data-p="v.b1ma" value="${esc(v.b1ma)}"></div></div>`:''}
+  ${showC1?`<div class="q"><p class="req">KH có phải là quỹ thành lập theo pháp luật nước ngoài không?</p>${yn('c1')}</div>`:''}
+  <div class="q"><p class="req">KH có nhận ủy thác, đứng tên hoặc quản lý tài sản cho người khác (trust hoặc thỏa thuận tương tự) không?</p>${yn('c2')}</div>
+  <div class="q"><p class="req">Tài khoản/giao dịch tại VCBS có được sử dụng cho lợi ích hoặc thay mặt cá nhân khác (nhận ủy thác đầu tư, quản lý tài sản hộ) không?</p>${yn('c3')}</div>
+  ${v.c3==='y'?`<table class="stack"><thead><tr><th>Họ tên cá nhân được hưởng lợi/được thay mặt</th><th>Mối quan hệ với KH</th><th style="width:40px"></th></tr></thead><tbody>${F.c3.map((r,i)=>`<tr><td data-l="Họ tên"><input aria-label="Cá nhân ${i+1}" data-p="c3.${i}.name" value="${esc(r.name)}"></td><td data-l="Mối quan hệ"><input data-p="c3.${i}.rel" value="${esc(r.rel)}"></td><td><button type="button" class="del" data-del="c3.${i}" aria-label="Xóa dòng">×</button></td></tr>`).join('')}</tbody></table><button type="button" class="lnk" data-add="c3">+ Thêm cá nhân</button>`:''}</section>
+ <section class="card"><h2>3. Người quản lý, người đại diện</h2><p class="hint">Ghi theo ĐKKD/Điều lệ. Nhiều người cùng chức danh thì ghi cách nhau bằng dấu ";". Không có chức danh nào thì để trống.</p>
+  <table class="stack"><thead><tr><th style="width:38%">Chức danh</th><th>Họ và tên</th></tr></thead><tbody>${F.f1.map((r,i)=>`<tr><td data-l="Chức danh">${esc(r.pos)}</td><td data-l="Họ và tên"><input aria-label="Họ tên – ${esc(r.pos)}" data-p="f1.${i}.name" value="${esc(r.name)}"></td></tr>`).join('')}</tbody></table></section>
+ <section class="card"><h2>4. Cơ cấu sở hữu</h2>${v.b1==='y'?'<p class="hint">KH niêm yết: kê các cổ đông lớn theo công bố thông tin, nếu có.</p>':''}
+  <h3>Tầng 1 – Cổ đông/thành viên trực tiếp của KH</h3>
+  <p class="hint">Ghi đủ cổ đông/thành viên. Cổ đông nhỏ lẻ có thể gộp 1 dòng, loại "Nhóm cổ đông khác". Cột % biểu quyết để trống nếu bằng % vốn điều lệ (VĐL).</p>
+  <table class="stack"><thead><tr><th>Tên cổ đông/thành viên</th><th style="width:16%">Loại</th><th style="width:14%">Quốc tịch/nơi ĐK</th><th style="width:11%">% VĐL</th><th style="width:11%">% biểu quyết</th><th style="width:40px"></th></tr></thead><tbody>
+  ${F.d1.map((r,i)=>`<tr><td data-l="Tên"><input aria-label="Tên cổ đông ${i+1}" data-p="d1.${i}.owner" value="${esc(r.owner)}"></td><td data-l="Loại"><select data-p="d1.${i}.type">${opt(TYS,r.type)}</select></td><td data-l="Quốc tịch"><select data-p="d1.${i}.nat">${opt(NAT,r.nat)}</select></td><td class="n" data-l="% VĐL"><input inputmode="decimal" data-p="d1.${i}.vdl" value="${esc(r.vdl)}"></td><td class="n" data-l="% biểu quyết"><input inputmode="decimal" data-p="d1.${i}.bq" value="${esc(r.bq)}"></td><td><button type="button" class="del" data-del="d1.${i}" aria-label="Xóa dòng">×</button></td></tr>`).join('')}</tbody></table>
+  <button type="button" class="lnk" data-add="d1">+ Thêm cổ đông/thành viên</button>${sumTxt(F.d1.filter(r=>nm(r.owner)).map(r=>num(r.vdl)),'Tổng % VĐL tầng 1')}
+  ${O.length?`<p class="hint" style="margin-top:14px">Với mỗi cổ đông là <b>tổ chức</b>, kê tiếp chủ sở hữu của tổ chức đó cho đến khi gặp cá nhân (tối đa ${MAXL} tầng). Khung kê khai tự hiện khi chọn loại "Tổ chức".</p>`:''}
+  ${O.map(o=>{const k=key(o.n),rs=(F.own[k]=F.own[k]||{name:o.n,rows:[orow()]}).rows;F.own[k].name=o.n;
+   return `<div class="org"><h3>Tầng ${o.l+1} – Chủ sở hữu của ${esc(o.n)}</h3><table class="stack"><thead><tr><th>Tên chủ sở hữu</th><th style="width:16%">Loại</th><th style="width:14%">Quốc tịch/nơi ĐK</th><th style="width:12%">% sở hữu</th><th style="width:40px"></th></tr></thead><tbody>
+   ${rs.map((r,i)=>`<tr><td data-l="Tên"><input aria-label="Chủ sở hữu ${i+1} của ${esc(o.n)}" data-p="own.${k}.${i}.owner" value="${esc(r.owner)}"></td><td data-l="Loại"><select data-p="own.${k}.${i}.type">${opt(TYS,r.type)}</select></td><td data-l="Quốc tịch"><select data-p="own.${k}.${i}.nat">${opt(NAT,r.nat)}</select></td><td class="n" data-l="% sở hữu"><input inputmode="decimal" data-p="own.${k}.${i}.pct" value="${esc(r.pct)}"></td><td><button type="button" class="del" data-del="own.${k}.${i}" aria-label="Xóa dòng">×</button></td></tr>`).join('')}</tbody></table>
+   <button type="button" class="lnk" data-add="own.${k}">+ Thêm chủ sở hữu</button>${sumTxt(rs.filter(r=>nm(r.owner)).map(r=>num(r.pct)),'Tổng')}</div>`}).join('')}
+  ${hasSta()?'<p class="hint" style="margin-top:14px">Có chủ sở hữu loại "Nhà nước": công cụ sẽ tự ghi nhận KH có vốn nhà nước.</p>':`<div class="q" style="margin-top:14px"><p class="req">KH có vốn nhà nước (trực tiếp hoặc qua doanh nghiệp nhà nước) không?</p>${yn('d4')}</div>
+  ${v.d4==='y'?`<div class="g2"><div><label class="f" for="d4pct">Tỷ lệ vốn nhà nước (%)</label><input id="d4pct" inputmode="decimal" data-p="v.d4pct" value="${esc(v.d4pct)}"></div><div><label class="f" for="d4rep">Người đại diện phần vốn nhà nước</label><input id="d4rep" data-p="v.d4rep" value="${esc(v.d4rep)}"></div></div>`:''}`}</section>
+ <section class="card"><h2>5. Quan hệ gia đình giữa các cá nhân sở hữu</h2>
+  ${P.length<2?'<p class="hint">Cần ít nhất 2 cá nhân trong cơ cấu sở hữu mới phải trả lời phần này.</p>':`<div class="q"><p class="req">Trong các cá nhân có tên ở mục 4 (${P.length} người), có những người có quan hệ gia đình với nhau (vợ/chồng, cha mẹ, con, anh chị em ruột, anh chị em vợ/chồng…) không?</p>${yn('e1')}</div>
+  ${v.e1==='y'?`<datalist id="pl">${P.map(p=>`<option value="${esc(p)}">`).join('')}</datalist><datalist id="rl">${RELS.map(r=>`<option value="${esc(r)}">`).join('')}</datalist>
+  <table class="stack"><thead><tr><th>Cá nhân thứ nhất</th><th>Cá nhân thứ hai</th><th>Mối quan hệ</th><th style="width:40px"></th></tr></thead><tbody>
+  ${F.e1.map((r,i)=>`<tr><td data-l="Cá nhân thứ nhất"><input list="pl" data-p="e1.${i}.p1" value="${esc(r.p1)}"></td><td data-l="Cá nhân thứ hai"><input list="pl" data-p="e1.${i}.p2" value="${esc(r.p2)}"></td><td data-l="Mối quan hệ"><input list="rl" data-p="e1.${i}.rel" value="${esc(r.rel)}"></td><td><button type="button" class="del" data-del="e1.${i}" aria-label="Xóa dòng">×</button></td></tr>`).join('')}</tbody></table>
+  <button type="button" class="lnk" data-add="e1">+ Thêm cặp quan hệ</button>`:''}`}</section>
+ <section class="card"><h2>6. Ghi chú</h2><textarea rows="3" data-p="meta.note" aria-label="Ghi chú">${esc(F.meta.note)}</textarea><p class="hint">Thông tin khác cần lưu ý: thỏa thuận ủy quyền biểu quyết, người chi phối thực tế, hồ sơ còn thiếu…</p></section>
+ <section class="card" id="ck"></section>`;
+ $('app').innerHTML=h;check()}
+function issues(){const v=F.v,E=[],W=[],showC1=v.a2==='Quỹ'||v.a3==='Nước ngoài';
+ if(!nm(F.meta.nv))E.push('Mục 1: chưa ghi họ tên nhân viên lập phiếu');
+ if(!nm(v.a1))E.push('Mục 2: chưa ghi tên KH');if(!v.a2)E.push('Mục 2: chưa chọn hình thức pháp lý');if(!v.a3)E.push('Mục 2: chưa chọn KH thành lập theo pháp luật nước nào');
+ if(!v.b1)E.push('Mục 2: chưa trả lời câu niêm yết');if(v.b1==='y'&&!v.b1loc)E.push('Mục 2: chưa chọn nơi niêm yết');
+ if(showC1&&!v.c1)E.push('Mục 2: chưa trả lời câu quỹ nước ngoài');if(!v.c2)E.push('Mục 2: chưa trả lời câu ủy thác');if(!v.c3)E.push('Mục 2: chưa trả lời câu tài khoản dùng cho lợi ích/thay mặt cá nhân khác');if(v.c3==='y'&&!F.c3.some(r=>nm(r.name)))E.push('Mục 2: đã chọn "Có" ở câu tài khoản dùng cho cá nhân khác nhưng chưa ghi họ tên');
+ if(!F.f1.some(r=>nm(r.name)))W.push('Mục 3: chưa ghi người quản lý/đại diện nào');
+ const d1=F.d1.filter(r=>nm(r.owner));
+ if(!d1.length&&v.b1!=='y')E.push('Mục 4: chưa kê cổ đông/thành viên tầng 1');
+ const badN=(x,lab)=>{const n=num(x);return n==null?lab+' chưa ghi %':Number.isNaN(n)||n<0||n>100?lab+' có % không hợp lệ (phải từ 0 đến 100)':''};
+ d1.forEach(r=>{const a=badN(r.vdl,'Mục 4, tầng 1: "'+nm(r.owner)+'"');if(a)E.push(a);const b=num(r.bq);if(b!=null&&(Number.isNaN(b)||b<0||b>100))E.push('Mục 4, tầng 1: "'+nm(r.owner)+'" có % biểu quyết không hợp lệ')});
+ if(d1.length){const t=d1.reduce((s,r)=>s+(num(r.vdl)||0),0);if(Math.abs(t-100)>=0.01)W.push(`Mục 4: tổng % VĐL tầng 1 là ${pf(t)}, chưa bằng 100%`)}
+ orgs().forEach(o=>{const rs=(F.own[key(o.n)]?.rows||[]).filter(r=>nm(r.owner));
+  if(!rs.length){W.push(`Mục 4: chưa kê chủ sở hữu của "${o.n}" (tầng ${o.l+1}) – bộ phận xác định sẽ phải truy tiếp`);return}
+  rs.forEach(r=>{const a=badN(r.pct,`Mục 4: chủ sở hữu "${nm(r.owner)}" của "${o.n}"`);if(a)E.push(a)});
+  const t=rs.reduce((s,r)=>s+(num(r.pct)||0),0);if(Math.abs(t-100)>=0.01)W.push(`Mục 4: tổng sở hữu của "${o.n}" là ${pf(t)}, chưa bằng 100%`);
+  if(o.l>=MAXL-1&&rs.some(r=>r.type==='Tổ chức'))W.push(`Mục 4: "${o.n}" vẫn có chủ sở hữu là tổ chức ở tầng ${MAXL} – ghi rõ ở mục Ghi chú`)});
+ if(!hasSta()&&!v.d4)E.push('Mục 4: chưa trả lời câu vốn nhà nước');
+ const P=persons();if(P.length>=2){if(!v.e1)E.push('Mục 5: chưa trả lời câu quan hệ gia đình');
+  if(v.e1==='y'){const rs=F.e1.filter(r=>nm(r.p1)||nm(r.p2)||nm(r.rel));if(!rs.length)E.push('Mục 5: đã chọn "Có" nhưng chưa kê cặp quan hệ nào');
+   const pk=new Set(P.map(key));rs.forEach((r,i)=>{const l=`Mục 5, dòng ${i+1}`;if(!nm(r.p1)||!nm(r.p2)||!nm(r.rel))E.push(l+': ghi đủ 2 cá nhân và mối quan hệ');else{if(key(r.p1)===key(r.p2))E.push(l+': 2 cá nhân trùng nhau');[r.p1,r.p2].forEach(p=>{if(!pk.has(key(p)))W.push(`${l}: "${nm(p)}" không có trong cơ cấu sở hữu ở mục 4`)})}})}}
+ return {E,W}}
+function check(){const {E,W}=issues(),el=$('ck');if(!el)return;
+ el.innerHTML=`<h2>7. Kiểm tra và tải file</h2>${E.length?`<div class="chk err"><b>Cần bổ sung trước khi tải file (${E.length})</b><ul>${E.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${W.length?`<div class="chk wn"><b>Lưu ý (${W.length}) – vẫn tải được file</b><ul>${W.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${!E.length&&!W.length?'<div class="chk ok"><b>Phiếu đã đủ thông tin.</b></div>':''}
+ <div class="tools"><button type="button" class="pri" id="dl" ${E.length?'disabled style="opacity:.5;cursor:not-allowed"':''}>Tải file dữ liệu</button><span id="msg" class="hint" style="margin:0"></span></div>
+ <p class="hint">File tải về có dạng <b>yyyymmdd Phieu CSHHL &lt;Tên KH&gt;.json</b>. Bộ phận xác định mở công cụ <a href="./">Xác định CSHHL tổ chức</a> → <b>Nhập dữ liệu</b> → chọn file này.</p>`;
+ $('dl').onclick=()=>{if(issues().E.length)return;const o=build(),d=new Date(),ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  const fn=(ymd+' Phieu CSHHL '+(nm(F.v.a1)||'khach hang')).normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,150)+'.json';
+  const b=new Blob([JSON.stringify(o,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('msg').textContent='Đã tải: '+fn}}
+// dữ liệu theo đúng cấu trúc của công cụ (v, r) + bản phiếu gốc (form) để mở lại chỉnh sửa
+function build(){const v=F.v,o={v:{a1:nm(v.a1),a2:v.a2||'',a3:v.a3||'',b1:v.b1||'',c2:v.c2||''},r:{}};
+ if(v.b1==='y'){o.v.b1loc=v.b1loc||'';o.v.b1san=nm(v.b1san);o.v.b1ma=nm(v.b1ma)}
+ if(v.a2==='Quỹ'||v.a3==='Nước ngoài')o.v.c1=v.c1||'';
+ o.v.c3=v.c3||'';o.r.c3=v.c3==='y'?F.c3.filter(r=>nm(r.name)).map(r=>({name:nm(r.name),rel:nm(r.rel)})):[{}];
+ if(!hasSta()){o.v.d4=v.d4||'';if(v.d4==='y'){o.v.d4pct=nm(v.d4pct);o.v.d4rep=nm(v.d4rep);o.v.d4man=''}}
+ o.r.d1=F.d1.filter(r=>nm(r.owner)).map(r=>({owner:nm(r.owner),type:r.type,nat:r.nat,vdl:nm(r.vdl),bq:nm(r.bq)}));if(!o.r.d1.length)o.r.d1=[{type:'Cá nhân',nat:'Việt Nam'}];
+ const d2=[];orgs().forEach(g=>(F.own[key(g.n)]?.rows||[]).filter(r=>nm(r.owner)).forEach(r=>d2.push({owned:g.n,owner:nm(r.owner),type:r.type,nat:r.nat,pct:nm(r.pct),lv:g.l+1})));o.r.d2=d2.length?d2:[{type:'Cá nhân',nat:'Việt Nam'}];
+ const P=persons();if(P.length>=2){o.v.e1=v.e1||'';o.r.e1=v.e1==='y'?F.e1.filter(r=>nm(r.p1)&&nm(r.p2)).map(r=>({p1:nm(r.p1),p2:nm(r.p2),rel:nm(r.rel)})):[{}]}else{o.v.e1='n';o.r.e1=[{}]}
+ o.r.f1=F.f1.map(r=>({pos:r.pos,name:nm(r.name),sr:'Không'}));
+ o.meta={nguoiLap:nm(F.meta.nv),donVi:nm(F.meta.dv),hoSo:nm(F.meta.src),ghiChu:F.meta.note||'',ngayLap:new Date().toLocaleDateString('vi-VN'),nguon:'Phiếu thông tin CSHHL (form.html)'};
+ o.form=F;return o}
+// cập nhật dữ liệu
+const getP=p=>{const a=p.split('.');if(a[0]==='own'){const k=a.slice(1,-2).join('.'),i=+a[a.length-2],f=a[a.length-1];return [F.own[k].rows[i],f]}if(a.length===2)return [F[a[0]],a[1]];return [F[a[0]][+a[1]],a[2]]};
+let prev='';
+const app=$('app');
+app.addEventListener('focusin',e=>{prev=e.target.value});
+app.addEventListener('input',e=>{const p=e.target.dataset.p;if(!p)return;const [o,f]=getP(p);o[f]=e.target.value;save();check()});
+app.addEventListener('change',e=>{const t=e.target,p=t.dataset.p;if(!p)return;const [o,f]=getP(p);o[f]=t.value;
+ if(f==='owner'&&o.type==='Tổ chức'){const ok=key(prev),nk=key(t.value);if(ok&&nk&&ok!==nk&&F.own[ok]&&!F.own[nk]){F.own[nk]=F.own[ok];delete F.own[ok]}}
+ if(f==='type'&&t.value==='Nhà nước'&&o.nat)o.nat='Việt Nam';
+ save();rerender()});
+app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.add){const a=t.dataset.add;if(a==='d1')F.d1.push(row());else if(a==='e1')F.e1.push({p1:'',p2:'',rel:''});else if(a==='c3')F.c3.push({name:'',rel:''});else F.own[a.slice(4)].rows.push(orow());save();render();
+  const ins=[...app.querySelectorAll('input[data-p$=".owner"],input[data-p$=".p1"],input[data-p$=".name"]')].filter(x=>x.dataset.p.startsWith(a+'.'));ins[ins.length-1]?.focus()}
+ if(t.dataset.del){const a=t.dataset.del.split('.'),i=+a.pop();const L=a[0]==='own'?F.own[a.slice(1).join('.')].rows:F[a[0]];L.splice(i,1);if(!L.length)L.push(a[0]==='d1'?row():a[0]==='e1'?{p1:'',p2:'',rel:''}:a[0]==='c3'?{name:'',rel:''}:orow());save();render()}});
+// vẽ lại nhưng giữ nguyên ô đang thao tác
+function rerender(){setTimeout(()=>{const a=document.activeElement,p=a?.dataset?.p,isR=a?.type==='radio',val=a?.value;let s0=null;try{s0=a.selectionStart}catch(e){}
+ render();if(!p)return;const n=isR?app.querySelector(`[data-p="${CSS.escape(p)}"][value="${CSS.escape(val)}"]`):app.querySelector(`[data-p="${CSS.escape(p)}"]`);if(n){n.focus();if(s0!=null)try{n.setSelectionRange(s0,s0)}catch(e){}}},0)}
+// mở file / xóa phiếu
+$('open').onclick=()=>{$('openf').value='';$('openf').click()};
+$('openf').onchange=e=>{const f=e.target.files?.[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(String(t).replace(/^﻿/,''));if(!o.form||!o.form.v)throw 0;F={...blank(),...o.form};save();render();$('omsg').textContent='Đã mở phiếu: '+(nm(F.v.a1)||'(chưa có tên KH)')}).catch(()=>{$('omsg').textContent='File không phải phiếu do trang này tạo ra.'})};
+$('clr').onclick=()=>{if(!confirm('Xóa toàn bộ nội dung phiếu đang điền?'))return;F=blank();save();render();$('omsg').textContent=''};
+render();
+}
+</script>
+</body>
+</html>
