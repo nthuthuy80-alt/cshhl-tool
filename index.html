@@ -181,10 +181,10 @@ const T={
  f1:{fx:1,c:[['pos','Chức danh','r'],['name','Họ và tên','t'],['by','Do ai đề cử/bổ nhiệm','t'],['sr','Đại diện vốn NN?','s',YN]]},
  f2:{fx:1,c:[['issue','Vấn đề','r'],['organ','Cơ quan/người QĐ theo Điều lệ (ghi điều khoản)','t'],['person','Cá nhân chỉ định/phủ quyết/chi phối','t']]}
 };
-const blank=()=>({v:{e3:'n',e4:'n',e5:'n'},r:{b2:[{}],c3:[{}],g1:G1R.map(x=>({role:x,type:'Cá nhân'})),g2:G2R.slice(0,3).map(x=>({role:x,type:'Cá nhân'})),d1:[{type:'Cá nhân',nat:'Việt Nam'},{type:'Cá nhân',nat:'Việt Nam'}],d2:[{type:'Cá nhân',nat:'Việt Nam'}],e1:[{}],e2:[{}],f1:F1P.map(x=>({pos:x,sr:'Không'})),f2:F2I.map(x=>({issue:x}))}});
+const blank=()=>({v:{e2:'n',e3:'n',e4:'n',e5:'n'},r:{b2:[{}],c3:[{}],g1:G1R.map(x=>({role:x,type:'Cá nhân'})),g2:G2R.slice(0,3).map(x=>({role:x,type:'Cá nhân'})),d1:[{type:'Cá nhân',nat:'Việt Nam'},{type:'Cá nhân',nat:'Việt Nam'}],d2:[{type:'Cá nhân',nat:'Việt Nam'}],e1:[{}],e2:[{}],f1:F1P.map(x=>({pos:x,sr:'Không'})),f2:F2I.map(x=>({issue:x}))}});
 let S=blank();
 try{const s=JSON.parse(localStorage.getItem('cshhl-v1')||'null');if(s&&s.v&&s.r)S=s}catch(e){}
- const defE=v=>{for(const q of['e3','e4','e5'])if(!v[q])v[q]='n'};defE(S.v);
+ const defE=v=>{for(const q of['e2','e3','e4','e5'])if(!v[q])v[q]='n'};defE(S.v);
 S.r.f1=(S.r.f1||[]).filter(r=>!/kế toán/i.test(r.pos||''));
 const normNat=()=>(S.r.d1||[]).concat(S.r.d2||[]).forEach(r=>{delete r.note;const n=String(r.nat||'').trim();r.nat=!n||/vi[eệ]t\s*nam|^vn$|vietnam/i.test(n)?'Việt Nam':'Nước ngoài'});normNat();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
