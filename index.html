@@ -203,6 +203,7 @@ function tbl(k){if(k==='d2')return tbD2();const t=T[k],rows=S.r[k],el=$('tb-'+k)
   if(ty==='n')return `<td><span class="pc"><input ${a} value="${v}" data-pct="1" inputmode="decimal" ${k==='d1'&&c==='bq'&&S.v.a2==='Công ty TNHH'?'placeholder="Không áp dụng"':''}><i>%</i></span></td>`;if(c==='nat'&&r.type==='Nhóm cổ đông khác')return `<td><input ${a} value="" disabled placeholder="Không áp dụng"></td>`;return `<td><input ${a} value="${v}" ${ty==='l'?'list="orgs"':ty==='p'?'list="inds"':''}></td>`}).join('')}${t.fx?'':`<td><button type="button" class="x" data-del="${k}:${i}" aria-label="Xóa dòng">✕</button></td>`}</tr>`).join('')}</tbody></table>${t.fx?'':`<button type="button" data-add="${k}">+ Thêm dòng</button>`}`}
 function all(){syncD2();yn();fill();Object.keys(T).forEach(tbl);run()}
 
+const isKH=n=>!!nm(S.v.a1)&&key(n)===key(S.v.a1);
 function own(){
  const by={},kh='__KH__';const add=(o,r)=>{(by[o]=by[o]||[]).push(r)};
  S.r.d1.forEach(r=>{if(nm(r.owner))add(kh,{n:nm(r.owner),t:r.type,v:num(r.vdl)??0,b:num(r.bq)??num(r.vdl)??0})});
@@ -212,7 +213,7 @@ function own(){
   if(o.t==='Cá nhân'){const k=key(o.n);ind[k]=ind[k]||{n:o.n,v:0,b:0,dv:0,db:0,via:[]};ind[k].v+=v;ind[k].b+=b;if(d===1){ind[k].dv+=v;ind[k].db+=b}else ind[k].via.push(path.concat(o.n).join(' → '))}
   else if(o.t==='Nhóm cổ đông khác'){const k=key(o.n);oth[k]=oth[k]||{n:o.n,v:0,b:0};oth[k].v+=v;oth[k].b+=b}
   else if(o.t==='Nhà nước'){const k=key(o.n);sta[k]=sta[k]||{n:o.n,v:0,b:0,via:[]};sta[k].v+=v;sta[k].b+=b;if(d>1)sta[k].via.push(path.concat(o.n).join(' → '))}
-  else{const k=key(o.n);if(path.map(key).includes(k)){cyc.push(o.n);continue}(EFF[k]=EFF[k]||{n:o.n,v:0,b:0}).v+=v;EFF[k].b+=b;
+  else{const k=key(o.n);if(path.map(key).includes(k)||isKH(o.n)){cyc.push(o.n);continue}(EFF[k]=EFF[k]||{n:o.n,v:0,b:0}).v+=v;EFF[k].b+=b;
    if(by[k])walk(k,v,b,d+1,path.concat(o.n));else{depth=Math.max(depth,d+1);unres[k]=unres[k]||{n:o.n,v:0,b:0,d};unres[k].v+=v;unres[k].b+=b}}}};
  walk(kh,100,100,1,[]);
  const orgs=new Set();S.r.d1.concat(S.r.d2).forEach(r=>{if(r.type==='Tổ chức'&&nm(r.owner))orgs.add(nm(r.owner))});
@@ -284,7 +285,7 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
    if(qs==='no')return W(`Gợi ý dừng truy "${u.n}" (tối đa ${pf(mx)} KH) – tích "Dừng truy" tại D2, hoặc kê tiếp tầng sau.`);
    if(qs==='inc')return W(`"${u.n}" (tối đa ${pf(mx)} KH): trả lời câu hỏi dừng truy tại D2, hoặc kê tiếp tầng sau.`);
    W(`"${u.n}": ${qs==='rel'?'là một bên tại E3–E5':'có quan hệ/dấu hiệu tại câu hỏi dừng truy'} → kê tiếp tầng sau.`,1)});
-  O.oth.forEach(x=>{const mx=Math.max(x.v,x.b);W(`Nhóm cổ đông khác "${x.n}": tối đa ${pf(mx)} KH, không xét tầng tiếp.`+(mx>=25?' Từ 25% trở lên → phải làm rõ thành phần nhóm.':''),mx>=25)});
+  const lst=v.a2==='Công ty cổ phần'&&v.b1==='y';O.oth.forEach(x=>{const mx=Math.max(x.v,x.b);W(`Nhóm cổ đông khác "${x.n}": tối đa ${pf(mx)} KH, không xét tầng tiếp.`+(mx>=25?(lst?' KH niêm yết: kiểm tra đã kê đủ cổ đông từ 5%.':' Từ 25% trở lên → phải làm rõ thành phần nhóm.'):''),mx>=25&&!lst)});
   layers().forEach(o=>{const rs=S.r.d2.filter(r=>key(r.owned)===key(o.n)&&(nm(r.owner)||num(r.pct)!=null)),sm=rs.reduce((x,r)=>x+(num(r.pct)??0),0);if(rs.length&&Math.abs(sm-100)>0.0001)W(`D2 tầng ${o.l}: người sở hữu "${o.n}" mới kê ${pf(sm)} (≠ 100%) – kiểm tra bỏ sót.`,1)});
   {const no=S.r.d2.filter(r=>!nm(r.owned)&&(nm(r.owner)||num(r.pct)!=null));if(no.length)W(`Có ${no.length} dòng ở D2 chưa chọn "Tổ chức được sở hữu" (${no.map(r=>nm(r.owner)||'?').join(', ')}) – tỷ lệ chưa được tính.`,1)}
   {const nn=S.r.d1.filter(r=>!nm(r.owner)&&num(r.vdl)!=null).length+S.r.d2.filter(r=>!nm(r.owner)&&num(r.pct)!=null).length;if(nn)W(`Có ${nn} dòng ở D1/D2 đã ghi % nhưng chưa ghi tên chủ sở hữu – tỷ lệ này chưa được tính.`,1)}
@@ -314,6 +315,7 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
   if(v.e3==='y'){show.e3y=1;W(`E3: "${nm(v.e3a)||'…'}" đứng tên hộ cho "${nm(v.e3b)||'…'}" → xét tỷ lệ sở hữu của người thực sự sở hữu; bắt buộc làm tiếp Phần F.`,1)}
   if(v.e4==='y'){show.e4y=1;W(`E4: "${nm(v.e4a)||'…'}" ủy quyền biểu quyết/nhận cổ tức cho "${nm(v.e4b)||'…'}" → xem xét quyền kiểm soát của bên được ủy quyền; làm tiếp Phần F.`,1)}
   if(v.e5==='y'){show.e5y=1;W(`E5: "${nm(v.e5a)||'…'}" cấp vốn cho "${nm(v.e5b)||'…'}" → nghi ngờ đứng tên hộ/kiểm soát gián tiếp; làm tiếp Phần F.`,1)}
+  {const pend=O.unres.filter(u=>Math.max(u.v,u.b)>=25&&!stopRaw(u.n).na);if(pend.length){const t=pend.map(u=>`"${u.n}" (≈ ${pf(Math.max(u.v,u.b))})`).join(', ');lg('KIỂM TRA','Còn tổ chức sở hữu từ 25% chưa truy đến cá nhân: '+t,'Chưa được kết luận');return 'Kê tiếp chủ sở hữu của '+t+' tại D2, hoặc tích "Không thu thập được – tham vấn BP.PCRT"'}}
   if(res.length&&v.e3==='n'&&v.e4==='n'&&v.e5==='n'){lg('KIỂM TRA','Đã có CSHHL; E3, E4, E5 đều Không','KẾT THÚC');done=true;return 'Kết thúc sau ô KIỂM TRA – tiêu chí (a)'}
   lg('KIỂM TRA',(res.length?'Đã có CSHHL':'Chưa xác định được CSHHL')+(['e3','e4','e5'].some(q=>v[q]==='y')?'; E3/E4/E5 có câu "Có"':''),'Làm tiếp Phần F');
   show.f=1;
@@ -360,8 +362,8 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
 }
 
 document.addEventListener('input',ev);document.addEventListener('change',ev);
-function layers(){const L=new Map();S.r.d1.forEach(r=>{if(r.type==='Tổ chức'&&nm(r.owner)&&!L.has(key(r.owner)))L.set(key(r.owner),{n:nm(r.owner),l:2})});
- for(let it=0;it<30;it++){let ch=false;S.r.d2.forEach(r=>{if(r.type!=='Tổ chức'||!nm(r.owner))return;const p=L.get(key(r.owned)),lv=(p?p.l:(r.lv||2))+1,k=key(r.owner),c=L.get(k);if(!c||c.l>lv){L.set(k,{n:nm(r.owner),l:lv});ch=true}});if(!ch)break}return L}
+function layers(){const L=new Map();S.r.d1.forEach(r=>{if(r.type==='Tổ chức'&&nm(r.owner)&&!isKH(r.owner)&&!L.has(key(r.owner)))L.set(key(r.owner),{n:nm(r.owner),l:2})});
+ for(let it=0;it<30;it++){let ch=false;S.r.d2.forEach(r=>{if(r.type!=='Tổ chức'||!nm(r.owner)||isKH(r.owner))return;const p=L.get(key(r.owned)),lv=(p?p.l:(r.lv||2))+1,k=key(r.owner),c=L.get(k);if(!c||c.l>lv){L.set(k,{n:nm(r.owner),l:lv});ch=true}});if(!ch)break}return L}
 function syncD2(){own();const L=layers();let ch=false;const n0=S.r.d2.length;
  S.r.d2=S.r.d2.filter(r=>!(r.auto&&!nm(r.owner)&&num(r.pct)==null&&(!L.has(key(r.owned))||stopOf(r.owned).ok)));if(S.r.d2.length!==n0)ch=true;
  S.r.d2.forEach(r=>{const o=L.get(key(r.owned));const lv=o?o.l:(r.lv||2);if(r.lv!==lv&&(o||!r.lv)){r.lv=lv;ch=true}});
