@@ -97,6 +97,7 @@ input:disabled,select:disabled,button:disabled{opacity:.45;cursor:not-allowed}
   <div class="q"><p><span class="lab">E3</span>Có chủ sở hữu đứng tên hộ/nắm giữ thay cho người khác?</p><div class="yn" data-q="e3"></div><div class="g2c" data-show="e3y"><div><label>Người đứng tên</label><input data-k="e3a"></div><div><label>Người thực sự sở hữu</label><input data-k="e3b"></div></div></div>
   <div class="q"><p><span class="lab">E4</span>Có chủ sở hữu ủy quyền cho người khác toàn bộ/phần lớn quyền biểu quyết, quyền nhận cổ tức, lợi nhuận?</p><div class="yn" data-q="e4"></div><div class="g2c" data-show="e4y"><div><label>Bên ủy quyền</label><input data-k="e4a"></div><div><label>Bên được ủy quyền</label><input data-k="e4b"></div></div></div>
   <div class="q"><p><span class="lab">E5</span>Có cá nhân/tổ chức cho vay, tài trợ, bảo lãnh để chủ sở hữu góp vốn/mua cổ phần?</p><div class="yn" data-q="e5"></div><div class="g2c" data-show="e5y"><div><label>Bên cấp vốn</label><input data-k="e5a"></div><div><label>Chủ sở hữu được cấp vốn</label><input data-k="e5b"></div></div></div>
+  <div class="q" data-show="e6"><p><span class="lab">E6</span>Có nghi ngờ cá nhân đã xác định theo tiêu chí (a) <b>không phải</b> là CSHHL thực tế (VD: không tương xứng năng lực tài chính, hồ sơ, thông tin bất lợi, người khác điều hành thực tế)?</p><p class="hint">Điểm b khoản 2 Điều 7 NĐ 19/2023 (sửa đổi bởi NĐ 427/2026): có nghi ngờ thì phải xác định thêm cá nhân kiểm soát (Phần F).</p><div class="yn" data-q="e6"></div><div class="g2c" data-show="e6y"><div><label>Cơ sở nghi ngờ</label><input data-k="e6a"></div></div></div>
 </section>
 <section class="sec" id="sF" data-show="f"><h2>F. Quản trị và kiểm soát</h2>
   <div class="q"><p><span class="lab">F1</span>Bộ máy quản trị, điều hành</p><div id="tb-f1"></div></div>
@@ -165,6 +166,7 @@ input:disabled,select:disabled,button:disabled{opacity:.45;cursor:not-allowed}
 {
 const NAT=['Việt Nam','Nước ngoài'],TY=['Cá nhân','Tổ chức'],TYS=['Cá nhân','Tổ chức','Nhà nước','Nhóm cổ đông khác'],YN=['Không','Có'],STRX=/ngân hàng nhà nước|\bnhnn\b|ủy ban nhân dân|\bubnd\b|bộ tài chính|vốn nhà nước/i;
 const CR0='— chọn tiêu chí —',CRIT=[CR0,'(a) Sở hữu từ 25% VĐL/CP có quyền biểu quyết','(b) Quyền kiểm soát','(c) Quản lý cấp cao'];
+const UNA=['—','Không xác định được – tham vấn BP.PCRT'];
 const G1R=['Sáng lập viên','Thành viên Hội đồng quản lý quỹ','Người thụ hưởng/nhóm người thụ hưởng','Cá nhân có quyền kiểm soát cuối cùng'];
 const G2R=['Bên ủy thác','Bên nhận ủy thác','Người thụ hưởng/nhóm người thụ hưởng','Người thụ hưởng tiềm năng','Người giám sát','Cá nhân có quyền kiểm soát cuối cùng','Người có liên quan khác'];
 const F1P=['Chủ tịch HĐQT/HĐTV','Thành viên HĐQT/HĐTV','Giám đốc/Tổng giám đốc','Người đại diện theo pháp luật','Người đại diện theo ủy quyền'];
@@ -172,8 +174,8 @@ const F2I=['Bổ nhiệm, miễn nhiệm, bãi nhiệm đa số/tất cả thàn
 const T={
  b2:{c:[['name','Họ tên cá nhân','t'],['crit','Tiêu chí CSHHL','s',CRIT]]},
  c3:{c:[['name','Họ tên cá nhân','t'],['rel','Mối quan hệ','t']]},
- g1:{c:[['role','Vai trò','s',G1R],['name','Tên','t'],['type','Cá nhân/Tổ chức','s',TY],['id','Quốc tịch/Nơi ĐK; Số định danh','t']]},
- g2:{c:[['role','Vai trò','s',G2R],['name','Tên','t'],['type','Cá nhân/Tổ chức','s',TY],['id','Quốc tịch/Nơi ĐK; Số định danh','t']]},
+ g1:{c:[['role','Vai trò','s',G1R],['name','Tên','t'],['type','Cá nhân/Tổ chức','s',TY],['id','Quốc tịch/Nơi ĐK; Số định danh','t'],['ubo','Nếu là tổ chức: CSHHL của tổ chức (họ tên, cách nhau bởi ;)','t'],['ubona','Nếu là tổ chức: không xác định được?','s',UNA]]},
+ g2:{c:[['role','Vai trò','s',G2R],['name','Tên','t'],['type','Cá nhân/Tổ chức','s',TY],['id','Quốc tịch/Nơi ĐK; Số định danh','t'],['ubo','Nếu là tổ chức: CSHHL của tổ chức (họ tên, cách nhau bởi ;)','t'],['ubona','Nếu là tổ chức: không xác định được?','s',UNA]]},
  d1:{c:[['owner','Tên cổ đông/thành viên','t'],['type','Loại chủ sở hữu','s',TYS],['nat','Quốc tịch','s',NAT],['vdl','% VĐL','n'],['bq','% CP có quyền BQ','n']]},
  d2:{c:[['owned','Tổ chức được sở hữu','t'],['owner','Người sở hữu','t'],['type','Loại chủ sở hữu','s',TYS],['nat','Quốc tịch','s',NAT],['pct','% sở hữu','n']]},
  e1:{c:[['p1','Cá nhân thứ nhất','p'],['p2','Cá nhân thứ hai','p'],['rel','Mối quan hệ','t']]},
@@ -181,10 +183,11 @@ const T={
  f1:{fx:1,c:[['pos','Chức danh','r'],['name','Họ và tên','t'],['by','Do ai đề cử/bổ nhiệm','t'],['sr','Đại diện vốn NN?','s',YN]]},
  f2:{fx:1,c:[['issue','Vấn đề','r'],['organ','Cơ quan/người QĐ theo Điều lệ (ghi điều khoản)','t'],['person','Cá nhân chỉ định/phủ quyết/chi phối','t']]}
 };
-const blank=()=>({v:{e2:'n',e3:'n',e4:'n',e5:'n',f3:'n'},r:{b2:[{}],c3:[{}],g1:G1R.map(x=>({role:x,type:'Cá nhân'})),g2:G2R.slice(0,3).map(x=>({role:x,type:'Cá nhân'})),d1:[{type:'Cá nhân',nat:'Việt Nam'},{type:'Cá nhân',nat:'Việt Nam'}],d2:[{type:'Cá nhân',nat:'Việt Nam'}],e1:[{}],e2:[{}],f1:F1P.map(x=>({pos:x,sr:'Không'})),f2:F2I.map(x=>({issue:x}))}});
+const blank=()=>({v:{},r:{b2:[{}],c3:[{}],g1:G1R.map(x=>({role:x,type:'Cá nhân'})),g2:G2R.slice(0,3).map(x=>({role:x,type:'Cá nhân'})),d1:[{type:'Cá nhân',nat:'Việt Nam'},{type:'Cá nhân',nat:'Việt Nam'}],d2:[{type:'Cá nhân',nat:'Việt Nam'}],e1:[{}],e2:[{}],f1:F1P.map(x=>({pos:x,sr:'Không'})),f2:F2I.map(x=>({issue:x}))}});
 let S=blank();
 try{const s=JSON.parse(localStorage.getItem('cshhl-v1')||'null');if(s&&s.v&&s.r)S=s}catch(e){}
- const defE=v=>{for(const q of['e2','e3','e4','e5','f3'])if(!v[q])v[q]='n'};defE(S.v);
+ // Không tự điền "Không" cho E2–E6, F3: người xác định phải trả lời (điểm b K2 Đ7 NĐ 19, sửa bởi NĐ 427)
+ const defE=v=>{};
 S.r.f1=(S.r.f1||[]).filter(r=>!/kế toán/i.test(r.pos||''));
 const normNat=()=>(S.r.d1||[]).concat(S.r.d2||[]).forEach(r=>{delete r.note;const n=String(r.nat||'').trim();r.nat=!n||/vi[eệ]t\s*nam|^vn$|vietnam/i.test(n)?'Việt Nam':'Nước ngoài'});normNat();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -261,15 +264,25 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
    lg('B2','Không','Chưa công bố/không tra cứu được → xác định như KH không niêm yết, chuyển C1');
    W('KH niêm yết nhưng chưa công bố/không tra cứu được CSHHL → xác định như KH không niêm yết (Mục II.2).')}
   show.c=1;if(c1auto)show.c1a=1;else show.c1q=1;if(!v.c1)return 'Trả lời câu C1';
-  let sp='';if(v.c1==='y'){show.g1=1;sp='g1';lg('C1','Có','Quỹ nước ngoài → điền G1, sau đó C3')}else{lg('C1',c1auto?'Không (tự động theo A2, A3)':'Không','Không phải quỹ nước ngoài → C2');show.c2=1;if(!v.c2)return 'Trả lời câu C2';if(v.c2==='y'){show.g2=1;sp='g2';lg('C2','Có','Có ủy thác → điền G2, sau đó C3')}else lg('C2','Không','Không có ủy thác → C3')}
-  if(sp){const lb=sp==='g1'?'Quỹ nước ngoài – vai trò tại G1 (K3 Đ7 NĐ 19/2023)':'Ủy thác/thỏa thuận tương tự – vai trò tại G2 (K4 Đ7 NĐ 19/2023)';
-   S.r[sp].forEach(r=>{if(!nm(r.name))return;if(r.type==='Cá nhân')add(r.name,lb,r.role);else W(`Vai trò "${r.role}" do tổ chức "${nm(r.name)}" nắm giữ → cần truy đến cá nhân kiểm soát tổ chức này.`,1)});
-   lg(sp.toUpperCase(),S.r[sp].filter(r=>nm(r.name)).map(r=>r.role+': '+nm(r.name)+' ('+r.type+')').join('; '),'Cá nhân giữ vai trò là CSHHL');
-   W('Quỹ nước ngoài/ủy thác: gửi BP.PCRT hướng dẫn tiếp trước khi thiết lập quan hệ (Mục II.3).',1)}
+  let sp='';if(v.c1==='y'){show.g1=1;sp='g1';lg('C1','Có','Quỹ nước ngoài → điền G1, sau đó C3')}else{lg('C1',c1auto?'Không (tự động theo A2, A3)':'Không','Không phải quỹ nước ngoài → C2');show.c2=1;if(!v.c2)return 'Trả lời câu C2';if(v.c2==='y'){show.g2=1;sp='g2';lg('C2','Có','Có ủy thác → điền G2, sau đó C3 và tiếp tục Phần D (KH vẫn phải xác định CSHHL theo K2 Đ7)')}else lg('C2','Không','Không có ủy thác → C3')}
+  if(sp){const gL=sp==='g1'?'G1':'G2',lb=sp==='g1'?'Quỹ nước ngoài – vai trò tại G1 (K3 Đ7 NĐ 19/2023, sửa đổi bởi NĐ 427/2026)':'Ủy thác/thỏa thuận tương tự – vai trò tại G2 (K4 Đ7 NĐ 19/2023, sửa đổi bởi NĐ 427/2026)';
+   const lbO=sp==='g1'?'Quỹ nước ngoài – CSHHL của tổ chức giữ vai trò tại G1 (K3 Đ7 NĐ 19/2023, sửa đổi bởi NĐ 427/2026)':'Ủy thác – CSHHL của tổ chức giữ vai trò tại G2 (điểm c K4 Đ7 NĐ 19/2023, sửa đổi bởi NĐ 427/2026)';
+   if(!S.r[sp].some(r=>nm(r.name)))return 'Kê các bên giữ vai trò tại Phần '+gL;
+   const pendO=[];
+   S.r[sp].forEach(r=>{if(!nm(r.name))return;if(r.type==='Cá nhân'){add(r.name,lb,r.role);return}
+    const us=String(r.ubo||'').split(';').map(nm).filter(Boolean);
+    if(us.length){us.forEach(u=>add(u,lbO,`CSHHL của tổ chức "${nm(r.name)}" (${r.role})`));W(`Vai trò "${r.role}" do tổ chức "${nm(r.name)}" nắm giữ → CSHHL của tổ chức này: ${us.join(', ')}. Lưu hồ sơ xác định CSHHL của tổ chức theo K2 Đ7.`)}
+    else if(r.ubona===UNA[1]){consult.push(nm(r.name));W(`Vai trò "${r.role}" do tổ chức "${nm(r.name)}" nắm giữ – không xác định được CSHHL của tổ chức → tham vấn BP.PCRT.`,1)}
+    else pendO.push(`"${nm(r.name)}" (${r.role})`)});
+   lg(gL,S.r[sp].filter(r=>nm(r.name)).map(r=>r.role+': '+nm(r.name)+' ('+r.type+')'+(r.type!=='Cá nhân'&&nm(r.ubo)?' – CSHHL: '+nm(r.ubo):'')).join('; '),'Cá nhân giữ vai trò và CSHHL của tổ chức giữ vai trò là CSHHL');
+   W('Quỹ nước ngoài/ủy thác: gửi BP.PCRT hướng dẫn tiếp trước khi thiết lập quan hệ (Mục II.3).',1);
+   if(pendO.length){const t=pendO.join(', ');W(`Vai trò do tổ chức nắm giữ: ${t} → phải xác định CSHHL của tổ chức (K3 đoạn 2, điểm c K4 Đ7 NĐ 19/2023, sửa đổi bởi NĐ 427/2026).`,1);lg('KIỂM TRA','Chưa xác định CSHHL của tổ chức giữ vai trò: '+t,'Chưa được kết luận');return `Xác định CSHHL của tổ chức ${t} theo K2 Đ7 và ghi tại cột "CSHHL của tổ chức" ở ${gL}, hoặc chọn "Không xác định được – tham vấn BP.PCRT"`}}
   show.c3=1;if(!v.c3)return 'Trả lời câu C3';
-  if(v.c3==='y'){show.c3y=1;S.r.c3.forEach(r=>add(r.name,'C3 – Tài khoản dùng cho lợi ích/thay mặt cá nhân',r.rel?('Quan hệ: '+nm(r.rel)):'Cá nhân được hưởng lợi'));if(!res.length)return 'Kê họ tên cá nhân tại C3';lg('C3','Có – '+S.r.c3.filter(r=>nm(r.name)).map(r=>nm(r.name)).join('; '),'Cá nhân đó là CSHHL → KẾT THÚC');done=true;return 'Kết thúc tại C3'}
-  lg('C3','Không',sp?'→ KẾT THÚC theo Phần G':'Không sử dụng cho lợi ích/thay mặt cá nhân khác → Phần D');
-  if(sp){if(!res.length)return 'Kê các cá nhân giữ vai trò tại Phần '+(sp==='g1'?'G1':'G2');done=true;return 'Kết thúc tại Phần G'}
+  if(v.c3==='y'){show.c3y=1;const c3n=S.r.c3.map(r=>nm(r.name)).filter(Boolean);if(!c3n.length)return 'Kê họ tên cá nhân tại C3';
+   S.r.c3.forEach(r=>add(r.name,'C3 – Cá nhân mà KH giao dịch thay mặt (K7 Đ3 Luật PCRT, sửa đổi bởi Luật 23/2026)',r.rel?('Quan hệ: '+nm(r.rel)):'Cá nhân được hưởng lợi'));
+   lg('C3','Có – '+c3n.join('; '),sp==='g1'?'Cá nhân đó là CSHHL; KH là quỹ nước ngoài → KẾT THÚC theo Phần G1':'Cá nhân đó là CSHHL; vẫn phải xác định cá nhân sở hữu/kiểm soát KH → Phần D')}
+  else lg('C3','Không',sp==='g1'?'→ KẾT THÚC theo Phần G1':'Không sử dụng cho lợi ích/thay mặt cá nhân khác → Phần D');
+  if(sp==='g1'){done=true;return 'Kết thúc tại Phần G1 – quỹ nước ngoài (K3 Đ7)'}
   show.d=1;const O=own();OUT.O=O;
   if(O.hasOrg)show.d2=1;
   if(!S.r.d1.some(r=>nm(r.owner)))return 'Kê cổ đông/thành viên tại D1';
@@ -316,8 +329,14 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
   if(v.e4==='y'){show.e4y=1;W(`E4: "${nm(v.e4a)||'…'}" ủy quyền biểu quyết/nhận cổ tức cho "${nm(v.e4b)||'…'}" → xem xét quyền kiểm soát của bên được ủy quyền; làm tiếp Phần F.`,1)}
   if(v.e5==='y'){show.e5y=1;W(`E5: "${nm(v.e5a)||'…'}" cấp vốn cho "${nm(v.e5b)||'…'}" → nghi ngờ đứng tên hộ/kiểm soát gián tiếp; làm tiếp Phần F.`,1)}
   {const pend=O.unres.filter(u=>Math.max(u.v,u.b)>=25&&!stopRaw(u.n).na);if(pend.length){const t=pend.map(u=>`"${u.n}" (≈ ${pf(Math.max(u.v,u.b))})`).join(', ');lg('KIỂM TRA','Còn tổ chức sở hữu từ 25% chưa truy đến cá nhân: '+t,'Chưa được kết luận');return 'Kê tiếp chủ sở hữu của '+t+' tại D2, hoặc tích "Không thu thập được – tham vấn BP.PCRT"'}}
-  if(res.length&&v.e3==='n'&&v.e4==='n'&&v.e5==='n'){lg('KIỂM TRA','Đã có CSHHL; E3, E4, E5 đều Không','KẾT THÚC');done=true;return 'Kết thúc sau ô KIỂM TRA – tiêu chí (a)'}
-  lg('KIỂM TRA',(res.length?'Đã có CSHHL':'Chưa xác định được CSHHL')+(['e3','e4','e5'].some(q=>v[q]==='y')?'; E3/E4/E5 có câu "Có"':''),'Làm tiếp Phần F');
+  // Chỉ tính CSHHL theo K2 Đ7 (a, b); cá nhân ở C3/G2 không thay thế việc xác định CSHHL của chính KH
+  const hasA=res.some(r=>r.c.some(c=>c.startsWith('Tiêu chí (a)')));
+  if(hasA){show.e6=1;if(!v.e6)return 'Trả lời câu E6 (có nghi ngờ cá nhân xác định theo (a) không phải CSHHL thực tế?)';
+   lg('E6',v.e6==='y'?'Có – '+(nm(v.e6a)||'chưa ghi cơ sở'):'Không',v.e6==='y'?'Có nghi ngờ → xác định cá nhân kiểm soát (Phần F)':'');
+   if(v.e6==='y'){show.e6y=1;W(`E6: có nghi ngờ cá nhân theo (a) không phải CSHHL thực tế${nm(v.e6a)?' ('+nm(v.e6a)+')':''} → bắt buộc làm tiếp Phần F (điểm b K2 Đ7).`,1)}}
+  const eY=['e3','e4','e5','e6'].filter(q=>v[q]==='y');
+  if(hasA&&!eY.length){lg('KIỂM TRA','Đã có CSHHL theo (a); E3–E6 đều Không','KẾT THÚC');done=true;return 'Kết thúc sau ô KIỂM TRA – tiêu chí (a)'}
+  lg('KIỂM TRA',(hasA?'Đã có CSHHL theo (a)':'Chưa có cá nhân đạt tiêu chí (a)')+(eY.length?'; '+eY.map(q=>q.toUpperCase()).join('/')+' có câu "Có"':''),'Làm tiếp Phần F');
   show.f=1;
   lg('F1',S.r.f1.filter(r=>nm(r.name)).map(r=>`${r.pos}: ${nm(r.name)}${r.sr==='Có'?' (đại diện vốn NN)':''}`).join('; ')||'Chưa kê');
   S.r.f2.forEach(r=>String(r.person||'').split(';').forEach(p=>add(p,'Tiêu chí (b) – Quyền kiểm soát (F2)','Quyền: '+r.issue)));
@@ -325,8 +344,10 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
   lg('F2',f2p.length?f2p.join('; '):'Không có cá nhân có quyền chỉ định, phủ quyết, chi phối',f2p.length?'Cá nhân có quyền → CSHHL':'→ F3');
   if(!v.f3)return 'Trả lời câu F3';
   if(v.f3==='y'){show.f3y=1;if(!nm(v.f3n))return 'Ghi họ tên cá nhân tại F3';add(v.f3n,'Tiêu chí (b) – Chi phối trên thực tế (F3)',nm(v.f3h)||'Chỉ đạo trên thực tế')}
-  lg('F3',v.f3==='y'?'Có – '+nm(v.f3n):'Không',res.length?'Đã có CSHHL → KẾT THÚC':'Chưa có CSHHL → F4');
-  if(res.length){done=true;return 'Kết thúc tại Phần F – tiêu chí (a)/(b)'}
+  const k2=res.some(r=>r.c.some(c=>/^Tiêu chí \((a|b)\)/.test(c))),hasB=res.some(r=>r.c.some(c=>c.startsWith('Tiêu chí (b)')));
+  lg('F3',v.f3==='y'?'Có – '+nm(v.f3n):'Không',k2?'Đã có CSHHL theo (a)/(b) → KẾT THÚC':'Chưa có CSHHL theo (a)/(b) → F4');
+  if(hasA&&!hasB&&eY.length){consult.push('E3–E6');W('Có dấu hiệu/nghi ngờ tại '+eY.map(q=>q.toUpperCase()).join(', ')+' nhưng chưa xác định được cá nhân kiểm soát (F2, F3) → kết luận "có nghi ngờ", áp dụng EDD, tham vấn BP.PCRT.',1)}
+  if(k2){done=true;return 'Kết thúc tại Phần F – tiêu chí (a)/(b)'}
   show.f4=1;{const fo=f4Opts();if(fo.length&&fo.every(o=>o.sr))W('Mọi cá nhân quản lý cấp cao ở F1 đều là đại diện vốn nhà nước → tham vấn BP.PCRT.',1)}
   if(v.f4na){lg('F4','Không xác định được','Tham vấn BP.PCRT');W('Không xác định được người có quyền hạn cao nhất (ngoài người đại diện vốn nhà nước) → tham vấn BP.PCRT.',1);consult.push('F4');done=true;return 'Không xác định được CSHHL – tham vấn BP.PCRT'}
   if((O.sta.length||v.d4==='y')&&!nm(v.d4rep)&&!S.r.f1.some(r=>r.sr==='Có')){W('KH có vốn nhà nước, chưa ghi người đại diện phần vốn nhà nước → người chọn ở F4 phải KHÔNG phải người đại diện vốn nhà nước (tự kiểm tra, ghi rõ trong hồ sơ).')}
@@ -465,7 +486,9 @@ function phieuModel(){const o=OUT||{},v=S.v,pv=PF(),res=o.res||[],O=o.O||own(),L
  const N=Math.max(1,...S.r.d2.filter(r=>nm(r.owner)).map(r=>r.lv||2));
  const X=b=>b?'☒':'☐';
  let ly='';if(cD)ly='Áp dụng tiêu chí (d): KH niêm yết đã công bố CSHHL.';else{const p=[];if(v.a2==='Công ty cổ phần'&&v.b1==='y'&&v.b2==='n')p.push('KH niêm yết nhưng chưa công bố/không tra cứu được CSHHL → xác định như KH không niêm yết.');
-  if(cG)p.push('KH là quỹ nước ngoài/tham gia ủy thác hoặc tài khoản sử dụng cho lợi ích cá nhân khác → xác định theo vai trò (Phần C, G).');
+  if(cG)p.push(v.c1==='y'?'KH là quỹ nước ngoài → xác định theo vai trò (K3 Đ7, Phần G1).':'Có cá nhân xác định theo vai trò ủy thác (Phần G2) và/hoặc cá nhân mà KH giao dịch thay mặt (C3); đồng thời xác định CSHHL của chính KH theo K2 Đ7.');
+  if(v.c1==='y'){}
+  else if(cA&&cB)p.push('Xác định theo tiêu chí (a); có dấu hiệu/nghi ngờ tại E3–E6 → xác định thêm cá nhân kiểm soát theo tiêu chí (b).');
   else if(cA)p.push('Xác định được theo tiêu chí (a), không chuyển tiêu chí.');else if(cB)p.push('Không có cá nhân sở hữu từ 25% (D3, Bảng E3) → chuyển sang tiêu chí (b).');
   else if(cC)p.push('Không có cá nhân sở hữu từ 25% (D3, Bảng E3); không có cá nhân có quyền chỉ định, phủ quyết, chi phối (F2) hoặc chi phối trên thực tế (F3) → chuyển sang tiêu chí (c).');
   else p.push('Chưa xác định được CSHHL.');ly=p.join(' ')}
