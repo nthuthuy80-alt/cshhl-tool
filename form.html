@@ -36,6 +36,9 @@ td.n input{text-align:right}
 .sum{font-size:13px;margin-top:6px}.sum.bad{color:var(--warn)}
 .chk{border-radius:8px;padding:12px 14px;margin:10px 0}.chk.err{background:light-dark(#fbeaea,#2d1616);color:var(--bad)}.chk.wn{background:var(--warnbg);color:var(--warn)}.chk.ok{background:var(--keybg);color:var(--key)}
 .chk ul{margin:4px 0 0;padding-left:20px}
+.step{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;background:var(--card)}
+.step .sh{font-weight:bold;margin-bottom:4px}
+.step .sn{display:inline-block;background:var(--key);color:#fff;border-radius:4px;padding:1px 8px;margin-right:8px;font-size:13px}
 #msg{font-size:14px}
 @media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--sub)}}
 </style>
@@ -44,7 +47,7 @@ td.n input{text-align:right}
 <body>
 <header class="top">
   <h1>Phiếu thông tin xác định CSHHL – khách hàng tổ chức</h1>
-  <p class="bluf">Dành cho nhân viên chăm sóc KH. Điền theo hồ sơ KH cung cấp (ĐKKD, Điều lệ, sổ cổ đông/danh sách thành viên). Phiếu chỉ ghi nhận thông tin, <b>không kết luận CSHHL</b>. Dữ liệu chỉ lưu trên máy này, không gửi đi đâu. Điền xong, bấm <b>Tải file dữ liệu</b> (file Excel), rồi bấm <b>Gửi cho P.QTRR</b> và tải file đó lên Microsoft Forms.</p>
+  <p class="bluf">Dành cho nhân viên chăm sóc KH. Điền theo hồ sơ KH cung cấp (ĐKKD, Điều lệ, sổ cổ đông/danh sách thành viên). Phiếu chỉ ghi nhận thông tin, <b>không kết luận CSHHL</b>. Dữ liệu chỉ lưu trên máy này, không gửi đi đâu. Điền xong, làm 2 bước ở mục 7: <b>Bước 1 – Tải dữ liệu về máy</b> (file Excel), <b>Bước 2 – Gửi cho P.QTRR</b> (tải file đó lên Microsoft Forms).</p>
   <div class="tools"><button type="button" id="open">Mở file đã lưu</button><button type="button" id="clr">Xóa phiếu</button><input type="file" id="openf" accept=".xlsx,.json,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden><span id="omsg" class="hint" style="margin:0"></span></div>
 </header>
 <main id="app"></main>
@@ -135,14 +138,18 @@ function issues(){const v=F.v,E=[],W=[],showC1=v.a2==='Quỹ'||v.a3==='Nước n
    const pk=new Set(P.map(key));rs.forEach((r,i)=>{const l=`Mục 5, dòng ${i+1}`;if(!nm(r.p1)||!nm(r.p2)||!nm(r.rel))E.push(l+': ghi đủ 2 cá nhân và mối quan hệ');else{if(key(r.p1)===key(r.p2))E.push(l+': 2 cá nhân trùng nhau');[r.p1,r.p2].forEach(p=>{if(!pk.has(key(p)))W.push(`${l}: "${nm(p)}" không có trong cơ cấu sở hữu ở mục 4`)})}})}}
  return {E,W}}
 function check(){const {E,W}=issues(),el=$('ck');if(!el)return;
- el.innerHTML=`<h2>7. Kiểm tra và tải file</h2>${E.length?`<div class="chk err"><b>Cần bổ sung trước khi tải file (${E.length})</b><ul>${E.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${W.length?`<div class="chk wn"><b>Lưu ý (${W.length}) – vẫn tải được file</b><ul>${W.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${!E.length&&!W.length?'<div class="chk ok"><b>Phiếu đã đủ thông tin.</b></div>':''}
- <div class="tools"><button type="button" class="pri" id="dl" ${E.length?'disabled style="opacity:.5;cursor:not-allowed"':''}>1. Tải file dữ liệu</button><a class="pri" id="send" href="${MSF}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:6px;text-decoration:none">2. Gửi cho P.QTRR</a><span id="msg" class="hint" style="margin:0"></span></div>
- <p class="hint">Bước 1 tải về file <b>yyyymmdd Phieu CSHHL &lt;Tên KH&gt;.xlsx</b> (mở bằng Excel để xem lại được). Bước 2 mở Microsoft Forms nội bộ: ghi tên KH và tải file Excel vừa lưu lên. Nếu sửa phiếu thì gửi lại file mới.</p>`;
+ el.innerHTML=`<h2>7. Kiểm tra và gửi phiếu</h2>${E.length?`<div class="chk err"><b>Cần bổ sung trước khi tải file (${E.length})</b><ul>${E.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${W.length?`<div class="chk wn"><b>Lưu ý (${W.length}) – vẫn tải được file</b><ul>${W.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${!E.length&&!W.length?'<div class="chk ok"><b>Phiếu đã đủ thông tin.</b></div>':''}
+ <div class="step"><div class="sh"><span class="sn">Bước 1</span>Tải dữ liệu về máy</div>
+ <p class="hint">Tải về file <b>yyyymmdd Phieu CSHHL &lt;Tên KH&gt;.xlsx</b> và lưu trên máy (mở bằng Excel để xem lại được).</p>
+ <div class="tools" style="margin-top:4px"><button type="button" class="pri" id="dl" ${E.length?'disabled style="opacity:.5;cursor:not-allowed"':''}>Tải dữ liệu về máy</button><span id="msg" class="hint" style="margin:0"></span></div></div>
+ <div class="step"><div class="sh"><span class="sn">Bước 2</span>Gửi cho P.QTRR</div>
+ <p class="hint">Mở Microsoft Forms nội bộ, ghi tên KH và tải lên file Excel vừa lưu ở Bước 1. Nếu sửa phiếu thì tải lại file mới và gửi lại.</p>
+ <div class="tools" style="margin-top:4px"><a class="pri" id="send" href="${MSF}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:6px;text-decoration:none">Gửi cho P.QTRR</a></div></div>`;
  $('dl').onclick=async()=>{if(issues().E.length)return;const o=build(),d=new Date(),ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
   const base=(ymd+' Phieu CSHHL '+(nm(F.v.a1)||'khach hang')).normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,150);
   let b,fn;try{if(!window.JSZip)throw 0;b=await xlsx(o);fn=base+'.xlsx'}catch(e){b=new Blob([JSON.stringify(o,null,1)],{type:'application/json'});fn=base+'.json'}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  $('msg').textContent=fn.endsWith('.xlsx')?'Đã tải: '+fn+' – bấm "2. Gửi cho P.QTRR" để nộp file.':'Không tạo được file Excel (mạng chặn thư viện) – đã tải file .json, gửi file này qua email nội bộ.'}}
+  $('msg').textContent=fn.endsWith('.xlsx')?'Đã tải: '+fn+' – chuyển sang Bước 2 để gửi cho P.QTRR.':'Không tạo được file Excel (mạng chặn thư viện) – đã tải file .json, gửi file này qua email nội bộ.'}}
 // file Excel: sheet "Phieu" để đọc, sheet "data" (ẩn) chứa dữ liệu cho công cụ
 const xe=s=>[...String(s??'')].filter(ch=>{const c=ch.charCodeAt(0);return c>31||c===9||c===10||c===13}).join('').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const colL=i=>String.fromCharCode(65+i);
