@@ -12,5 +12,5 @@ Xác định CSHHL KH tổ chức
 
 - Form nội bộ "Phiếu thông tin xác định CSHHL – KH tổ chức": https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=NMFJyblt10ajdyYothHbgjwDBXe1WSpNjZGA959BbCtUM0ZSOFNIRVpENU5KUzdJNjQyNFlWN05WWC4u
 - Mỗi câu hỏi có mã [A1], [D1]… để công cụ nhận diện cột; không sửa mã.
-- Câu kê danh sách: mỗi dòng 1 đối tượng, cột cách nhau bằng dấu ";".
+- Bố cục dạng ô như phiếu web: 24 mục, 185 câu; mỗi cổ đông (tối đa 10) và mỗi tổ chức tầng 2+ (tối đa 4 × 5 chủ sở hữu) ở 1 trang; có phân nhánh "Còn … khác?" để bỏ qua trang thừa.
 - Người xác định: Forms → Xem phản hồi → Mở trong Excel / Tải xuống → công cụ → Nhập dữ liệu → chọn file Excel → chọn phiếu cần nạp.
