@@ -233,7 +233,7 @@ function autoD4(){const O=own(),tv=O.sta.reduce((a,x)=>a+x.v,0),r=document.query
  const sg=O.sta.map(x=>key(x.n)+Math.round(x.v*100)).join('|');
  if(O.sta.length&&(!S.v.d4||S.v.d4auto||S.v.d4man!==sg)){S.v.d4='y';S.v.d4pct=String(Math.round(tv*100)/100).replace('.',',');S.v.d4auto=true;if(r)r.checked=true;if(pi&&document.activeElement!==pi)pi.value=S.v.d4pct}
  else if(!O.sta.length&&S.v.d4auto){S.v.d4='';S.v.d4pct='';delete S.v.d4auto;if(r)r.checked=false;if(n)n.checked=false;if(pi)pi.value=''}
- if(h)h.textContent=S.v.d4auto?`Tự động khai từ chủ sở hữu Nhà nước ở D1/D2: ${O.sta.map(x=>x.n+' '+pf(x.v)).join('; ')} (tỷ lệ theo VĐL, gồm trực tiếp và gián tiếp). Bổ sung người đại diện phần vốn nhà nước.`:''}
+ if(h)h.textContent=S.v.d4auto?`Tự động khai từ chủ sở hữu Nhà nước ở D1/D2: ${O.sta.map(x=>x.n+' '+pf(x.v)).join('; ')} (tỷ lệ theo VĐL, gồm trực tiếp và gián tiếp). Bổ sung người đại diện phần vốn nhà nước (nếu có – không bắt buộc).`:''}
 const lsig=()=>[...layers().entries()].map(([k,o])=>k+o.l).join('|');
 function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig()))rerD2();
  const v=S.v,show={},res=[],warn=[];let st='',done=false;
@@ -299,7 +299,7 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
   lg('D3',O.ind.length?O.ind.map(i=>`${i.n}: VĐL ${pf(i.v)} · BQ ${pf(i.b)}`).join('; '):'Không có cá nhân',hit.length?'Đạt từ 25%: '+hit.map(i=>i.n).join(', ')+' → CSHHL; sau đó D4':'Không có cá nhân đạt từ 25% → D4');
   if(!v.d4)return 'Trả lời câu D4';
   lg('D4',v.d4==='y'?`Có – ${nm(v.d4pct)||'?'}%; NĐD: ${nm(v.d4rep)||'chưa ghi'}`:'Không','→ E1');
-  if(v.d4==='y'&&!nm(v.d4rep))W('D4: chưa ghi người đại diện phần vốn nhà nước (dùng để loại trừ ở F4).');
+  if(v.d4==='y'&&!nm(v.d4rep))W('D4: chưa ghi người đại diện phần vốn nhà nước (không bắt buộc; chỉ dùng để tự động loại trừ ở F4).');
   if(O.sta.length&&v.d4==='n')W('D1/D2 có chủ sở hữu Nhà nước nhưng D4 chọn "Không" – kiểm tra lại D4 (vốn nhà nước, người đại diện phần vốn).',1);if(v.d4==='y')show.d4y=1;
   show.e=1;const tv=O.ind.reduce((a,i)=>a+i.v,0),tb=O.ind.reduce((a,i)=>a+i.b,0),canG=tv>=25||tb>=25;
   if(canG){show.e12=1;if(!v.e1)return 'Trả lời câu E1';if(v.e1==='y')show.e1y=1;if(!v.e2)return 'Trả lời câu E2';if(v.e2==='y')show.e2y=1;lg('E1',YNt(v.e1));lg('E2',YNt(v.e2))}
@@ -329,7 +329,7 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
   if(res.length){done=true;return 'Kết thúc tại Phần F – tiêu chí (a)/(b)'}
   show.f4=1;{const fo=f4Opts();if(fo.length&&fo.every(o=>o.sr))W('Mọi cá nhân quản lý cấp cao ở F1 đều là đại diện vốn nhà nước → tham vấn BP.PCRT.',1)}
   if(v.f4na){lg('F4','Không xác định được','Tham vấn BP.PCRT');W('Không xác định được người có quyền hạn cao nhất (ngoài người đại diện vốn nhà nước) → tham vấn BP.PCRT.',1);consult.push('F4');done=true;return 'Không xác định được CSHHL – tham vấn BP.PCRT'}
-  if((O.sta.length||v.d4==='y')&&!nm(v.d4rep)&&!S.r.f1.some(r=>r.sr==='Có')){W('KH có vốn nhà nước nhưng chưa ghi người đại diện phần vốn nhà nước (D4 hoặc cột "Đại diện vốn NN?" ở F1) → không loại trừ được khi chọn F4.',1);return 'Ghi người đại diện phần vốn nhà nước tại D4 (hoặc đánh dấu ở F1) trước khi xác định F4'}
+  if((O.sta.length||v.d4==='y')&&!nm(v.d4rep)&&!S.r.f1.some(r=>r.sr==='Có')){W('KH có vốn nhà nước, chưa ghi người đại diện phần vốn nhà nước → người chọn ở F4 phải KHÔNG phải người đại diện vốn nhà nước (tự kiểm tra, ghi rõ trong hồ sơ).')}
   if(!nm(v.f4n))return 'Ghi người có quyền hạn cao nhất tại F4';
   const srs=S.r.f1.filter(r=>r.sr==='Có').flatMap(r=>String(r.name||'').split(';').map(key).filter(Boolean));if(v.d4==='y'&&nm(v.d4rep))String(v.d4rep).split(';').map(key).filter(Boolean).forEach(x=>srs.push(x));
   const fk=key(v.f4n);if(srs.some(x=>x===fk||x.includes(fk))){lg('F4',nm(v.f4n),'Là người đại diện vốn nhà nước → không chọn; cần cá nhân khác');W(`"${nm(v.f4n)}" là người đại diện vốn nhà nước → KHÔNG được chọn làm CSHHL theo tiêu chí (c); chọn cá nhân quản lý cấp cao khác; nếu không có, chọn "Không xác định được – tham vấn BP.PCRT".`,1);return 'F4: chọn cá nhân khác (không phải đại diện vốn NN)'}
