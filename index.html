@@ -27,7 +27,7 @@ button{cursor:pointer;min-height:40px;padding:6px 14px;border-radius:6px;border:
 <style>
 .top{padding:24px max(4vw,16px) 14px;border-bottom:3px solid var(--key)}
 .bluf{color:var(--sub);margin:0;max-width:900px}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tsep{width:1px;align-self:stretch;background:var(--line);margin:4px 4px}.hsbtn{margin-left:auto}@media(max-width:600px){.tsep{display:none}.hsbtn{margin-left:0}}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px;padding:20px max(4vw,16px) 40px;max-width:1400px}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
 .sec{border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
@@ -56,7 +56,7 @@ input:disabled,select:disabled,button:disabled{opacity:.45;cursor:not-allowed}
 <header class="top">
   <h1>Xác định CSHHL khách hàng tổ chức</h1>
   <p class="bluf">Điền lần lượt Phần A → G; công cụ tự rẽ nhánh, tự tính tỷ lệ sở hữu trực tiếp + gián tiếp theo từng tầng, gộp nhóm liên quan và trả kết quả CSHHL kèm tiêu chí áp dụng.</p>
-  <div class="tools"><button type="button" id="demo">Nạp ví dụ minh họa</button><button type="button" id="clr">Xóa toàn bộ</button><button type="button" class="pri" id="cpy">Sao chép kết quả</button><button type="button" class="pri" id="phieuBtn">Xuất hồ sơ (BM-PCRT-01)</button><button type="button" id="exp">Lưu dữ liệu</button><button type="button" id="imp">Nhập dữ liệu</button><a href="form.html" target="_blank" rel="noopener" style="align-self:center;color:var(--key)">Phiếu thu thập thông tin (cho CSKH)</a><span id="iomsg" class="hint" style="align-self:center"></span></div>
+  <div class="tools"><button type="button" id="clr" title="Bắt đầu hồ sơ trống; hồ sơ đã lưu vẫn còn trong danh sách">Hồ sơ mới</button><button type="button" class="pri" id="hsSave" title="Lưu hồ sơ vào danh sách (Ctrl+S)">Lưu hồ sơ</button><span id="hsst" class="hsst" aria-live="polite"></span><span class="tsep" aria-hidden="true"></span><button type="button" id="demo">Nạp ví dụ minh họa</button><button type="button" class="pri" id="cpy">Sao chép kết quả</button><button type="button" class="pri" id="phieuBtn">Xuất hồ sơ (BM-PCRT-01)</button><span class="tsep" aria-hidden="true"></span><button type="button" id="imp">Nhập dữ liệu</button><button type="button" id="exp">Xuất file dữ liệu</button><span class="tsep" aria-hidden="true"></span><a href="form.html" target="_blank" rel="noopener" style="align-self:center;color:var(--key)">Phiếu thu thập thông tin (cho CSKH)</a><span id="iomsg" class="hint" style="align-self:center"></span><button type="button" id="hsBtn" class="hsbtn" aria-controls="hsbar" aria-expanded="false">Hồ sơ đã lưu</button></div>
   <div id="impbox" hidden style="margin-top:10px;max-width:900px"><label for="impf"><b>Chọn file dữ liệu đã lưu từ công cụ</b> – dữ liệu hiện tại sẽ bị thay thế.</label><input type="file" id="impf" accept=".xlsx,.json,.txt,application/json,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="margin-top:6px"><details style="margin-top:8px"><summary class="hint" style="cursor:pointer">Hoặc dán nội dung hồ sơ</summary><textarea id="impta" rows="5" style="width:100%;font:13px/1.4 monospace;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit"></textarea><button type="button" class="pri" id="impok">Nạp nội dung đã dán</button></details><div class="tools"><button type="button" id="impx">Đóng</button><span id="impmsg" class="hint"></span></div></div>
 </header>
 <nav class="tabs" role="tablist" aria-label="Chế độ xem"><button type="button" role="tab" id="tabF" aria-selected="true">Xác định CSHHL</button><button type="button" role="tab" id="tabS" aria-selected="false">Sơ đồ sở hữu</button></nav>
@@ -160,6 +160,29 @@ input:disabled,select:disabled,button:disabled{opacity:.45;cursor:not-allowed}
   </div>
   <div id="phv"></div>
 </section>
+<style>
+.hsbar{position:fixed;top:0;right:0;bottom:0;width:min(340px,100vw);z-index:60;background:var(--bg);border-left:1px solid var(--line);box-shadow:-6px 0 18px rgba(0,0,0,.12);display:flex;flex-direction:column}
+.hsbg{position:fixed;inset:0;z-index:59;background:rgba(0,0,0,.25)}
+body.hs-dock{padding-right:340px}body.hs-dock .hsbg{display:none}body.hs-dock .hsbar{box-shadow:none}
+.hsh{display:flex;align-items:center;gap:8px;padding:14px 14px 10px;border-bottom:3px solid var(--key)}.hsh h2{margin:0;flex:1}
+.hsc{padding:10px 14px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+.hsl{list-style:none;margin:0;padding:6px 8px;overflow:auto;flex:1}
+.hsi{display:flex;gap:4px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;margin:6px 0;background:var(--card)}
+.hsi.cur{border-color:var(--key);background:var(--keybg)}
+.hso{flex:1;text-align:left;border:0;background:none;padding:8px 10px;min-height:0;display:grid;gap:2px}
+.hso b{font-size:15px;color:var(--ink)}.hso span{font-size:12px;color:var(--sub)}.hso .ok{color:var(--key)}.hso .bad{color:var(--bad)}
+.hsd{border:0;background:none;font-size:12px;min-height:32px;margin:4px}.hsd.arm{color:#fff;background:var(--bad);border-radius:6px}
+.hsf{font-size:12px;color:var(--sub);padding:10px 14px;border-top:1px solid var(--line);display:grid;gap:6px}
+.hsst{align-self:center;font-size:13px;font-weight:bold}.hsst.dirty{color:var(--bad)}.hsst.ok{color:var(--key)}.hsi .dirty{color:var(--bad);font-weight:bold}
+#hserr{color:var(--bad);font-size:13px;margin:0}#hserr:empty{display:none}
+</style>
+<div class="hsbg" id="hsbg" hidden></div>
+<aside class="hsbar" id="hsbar" hidden aria-label="Hồ sơ đã lưu">
+  <div class="hsh"><h2>Hồ sơ đã lưu</h2><button type="button" class="x" id="hsx" aria-label="Đóng">Đóng</button></div>
+  <div class="hsc"><button type="button" class="pri" id="hsnew">+ Hồ sơ mới</button><input id="hsq" type="search" placeholder="Tìm theo tên KH hoặc CSHHL" aria-label="Tìm hồ sơ"><p id="hsnote" class="hint" style="margin:0"></p><p id="hserr" role="alert"></p></div>
+  <ul class="hsl" id="hsl"></ul>
+  <div class="hsf"><span>Chỉ hồ sơ đã bấm <b>Lưu hồ sơ</b> (Ctrl+S) mới có trong danh sách. Hồ sơ lưu trên trình duyệt này, không gửi lên mạng; xóa dữ liệu trình duyệt hoặc đổi máy sẽ không còn – nên sao lưu định kỳ.</span><button type="button" id="hsall">Tải tất cả hồ sơ (sao lưu)</button></div>
+</aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
 <script>
@@ -381,6 +404,7 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
   $('eown').textContent=ls.length?'Chủ sở hữu cần xét ở E3–E5 (từ D1, D2): '+ls.map(l=>[...by[l]].join(', ')+' (tầng '+l+')').join('; ')+'.'+(st.length?' Không gồm cổ đông của tổ chức đã dừng truy: '+st.join(', ')+'.':''):''}
  if($('sodo')&&!$('sodo').hidden)drawSD();
  try{localStorage.setItem('cshhl-v1',JSON.stringify(S))}catch(e){}
+ hsMark();
 }
 
 document.addEventListener('input',ev);document.addEventListener('change',ev);
@@ -458,17 +482,17 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),d=e
  if(a&&a.dataset.add.startsWith('d2:')){const l=+a.dataset.add.split(':')[1],og=[...layers().values()].filter(o=>o.l===l),sm=n=>S.r.d2.reduce((x,r)=>x+(key(r.owned)===key(n)?num(r.pct)??0:0),0),f=og.find(o=>sm(o.n)<99.9999&&!(stopOf(o.n).ok&&!S.r.d2.some(r=>key(r.owned)===key(o.n)&&nm(r.owner))));S.r.d2.push({type:'Cá nhân',lv:l,owned:f?f.n:''});tbl('d2');run();return}
  if(a){const[k,l]=a.dataset.add.split(':');S.r[k].push(T[k].c.some(c=>c[0]==='type')?{type:'Cá nhân',...(l?{lv:+l}:{})}:k==='g1'?{role:G1R[0]}:k==='g2'?{role:G2R[0]}:{});tbl(k);run()}
  if(d){const[k,i]=d.dataset.del.split(':');S.r[k].splice(+i,1);if(k==='d2')syncD2();if(!S.r[k].length)S.r[k].push({});tbl(k);run()}});
-$('clr').onclick=()=>{S=blank();all()};
-$('imp').onclick=()=>{$('iomsg').textContent='';$('impf').value='';$('impf').click()};$('impx').onclick=()=>{$('impbox').hidden=true};
-const loadTxt=txt=>{try{const o=JSON.parse(String(txt).replace(/^\uFEFF/,'').trim());if(!o||typeof o.v!=='object'||typeof o.r!=='object')throw 0;const b=blank();S={v:o.v,r:{...b.r,...o.r}};defE(S.v);S.r.f1=S.r.f1.filter(r=>!/kế toán/i.test(r.pos||''));normNat();all();$('impbox').hidden=true;$('impta').value='';$('impf').value='';$('iomsg').style.color='';$('iomsg').textContent='Đã nhập dữ liệu: '+(nm(S.v.a1)||'(chưa có tên KH)');return true}catch(e){for(const m of [$('impmsg'),$('iomsg')]){m.textContent='File không phải dữ liệu hợp lệ của công cụ.';m.style.color='var(--bad)'}return false}};
+$('clr').onclick=()=>hsNew();
+$('imp').onclick=()=>{if(!hsLeave())return;$('iomsg').textContent='';$('impf').value='';$('impf').click()};$('impx').onclick=()=>{$('impbox').hidden=true};
+const loadTxt=txt=>{try{const o=JSON.parse(String(txt).replace(/^\uFEFF/,'').trim());if(o&&o.cshhl_hoso&&Array.isArray(o.items))return hsImport(o.items);if(!o||typeof o.v!=='object'||typeof o.r!=='object')throw 0;const b=blank();S={v:o.v,r:{...b.r,...o.r}};CUR=hsId();defE(S.v);S.r.f1=S.r.f1.filter(r=>!/kế toán/i.test(r.pos||''));normNat();all();$('impbox').hidden=true;$('impta').value='';$('impf').value='';$('iomsg').style.color='';$('iomsg').textContent='Đã nhập dữ liệu: '+(nm(S.v.a1)||'(chưa có tên KH)');return true}catch(e){for(const m of [$('impmsg'),$('iomsg')]){m.textContent='File không phải dữ liệu hợp lệ của công cụ.';m.style.color='var(--bad)'}return false}};
 $('impok').onclick=()=>loadTxt($('impta').value);
 $('impf').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;(/\.xlsx$/i.test(f.name)?impXlsx(f):f.text().then(loadTxt)).catch(()=>{$('impmsg').textContent='Không đọc được file.';$('impmsg').style.color='var(--bad)'})};
 let DL=null;try{window.claude?.use?.('downloads').then(x=>{DL=x}).catch(()=>{})}catch(e){}
 $('exp').onclick=async()=>{const b=$('exp'),fn=('Du lieu CSHHL '+(nm(S.v.a1)||'khach hang')+' '+(d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'))(new Date())).normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,120)+'.json',data=JSON.stringify(S,null,1);
- if(!DL){try{dlA(fn,new Blob([data],{type:'application/json'}));b.textContent='Đã lưu file';setTimeout(()=>b.textContent='Lưu dữ liệu',2000);return}catch(e){}}
- if(DL){try{await DL.save({filename:fn,data});b.textContent='Đã lưu file';setTimeout(()=>b.textContent='Lưu dữ liệu',2000);return}catch(e){if(e&&e.code==='declined'){b.textContent='Đã hủy';setTimeout(()=>b.textContent='Lưu dữ liệu',1500);return}}}
- try{await navigator.clipboard.writeText(JSON.stringify(S));b.textContent='Đã sao chép hồ sơ'}catch(e){$('impbox').hidden=false;$('impta').value=JSON.stringify(S);b.textContent='Chép nội dung bên dưới'}setTimeout(()=>b.textContent='Lưu dữ liệu',2000)};
-$('demo').onclick=()=>{S=blank();Object.assign(S.v,{a1:'Công ty CP Minh Phát (ví dụ)',a2:'Công ty cổ phần',a3:'Việt Nam',b1:'n',c1:'n',c2:'n',c3:'n',d4:'n',e1:'y',e2:'n',e3:'n',e4:'n',e5:'n'});
+ if(!DL){try{dlA(fn,new Blob([data],{type:'application/json'}));b.textContent='Đã lưu file';setTimeout(()=>b.textContent='Xuất file dữ liệu',2000);return}catch(e){}}
+ if(DL){try{await DL.save({filename:fn,data});b.textContent='Đã lưu file';setTimeout(()=>b.textContent='Xuất file dữ liệu',2000);return}catch(e){if(e&&e.code==='declined'){b.textContent='Đã hủy';setTimeout(()=>b.textContent='Xuất file dữ liệu',1500);return}}}
+ try{await navigator.clipboard.writeText(JSON.stringify(S));b.textContent='Đã sao chép hồ sơ'}catch(e){$('impbox').hidden=false;$('impta').value=JSON.stringify(S);b.textContent='Chép nội dung bên dưới'}setTimeout(()=>b.textContent='Xuất file dữ liệu',2000)};
+$('demo').onclick=()=>{if(!hsLeave())return;CUR=hsId();S=blank();Object.assign(S.v,{a1:'Công ty CP Minh Phát (ví dụ)',a2:'Công ty cổ phần',a3:'Việt Nam',b1:'n',c1:'n',c2:'n',c3:'n',d4:'n',e1:'y',e2:'n',e3:'n',e4:'n',e5:'n'});
  S.r.d1=[{owner:'Nguyễn Văn An',type:'Cá nhân',vdl:'20'},{owner:'Công ty TNHH Hòa Bình',type:'Tổ chức',vdl:'40'},{owner:'Trần Thị Bình',type:'Cá nhân',vdl:'15'},{owner:'Trần Thị Dung',type:'Cá nhân',vdl:'15'},{owner:'Lê Văn Cường',type:'Cá nhân',vdl:'10'}];
  S.r.d2=[{owned:'Công ty TNHH Hòa Bình',owner:'Nguyễn Văn An',type:'Cá nhân',pct:'50'},{owned:'Công ty TNHH Hòa Bình',owner:'Công ty CP Sông Hồng',type:'Tổ chức',pct:'50'},{owned:'Công ty CP Sông Hồng',owner:'Hoàng Văn Em',type:'Cá nhân',pct:'80'},{owned:'Công ty CP Sông Hồng',owner:'Đỗ Thị Giang',type:'Cá nhân',pct:'20'}];
  S.r.e1=[{p1:'Trần Thị Bình',p2:'Trần Thị Dung',rel:'Chị em ruột'}];all()};
@@ -715,6 +739,62 @@ async function impXlsx(f){try{return loadTxt(await readX(f))}catch(e){if(e&&e.me
  const list=msfParse(await readSheetRows(f));if(!list)throw new Error('fmt');if(!list.length){$('iomsg').textContent='File Forms chưa có phản hồi nào.';return}
  if(list.length===1)msfLoad(list[0]);else msfPick(list.slice().reverse())}
 
+// ===== Hồ sơ đã lưu (thanh bên phải) =====
+const HSK='cshhl-hs-idx',HSP='cshhl-hs:';
+const hsId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let CUR=(()=>{try{return localStorage.getItem('cshhl-cur')}catch(e){return null}})()||hsId(),HSERR='';
+const hsIdx=()=>{try{const a=JSON.parse(localStorage.getItem(HSK)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
+const hsT=t=>{const d=new Date(t);return d.toLocaleDateString('vi-VN')+' '+d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})};
+const hsHas=()=>!!(nm(S.v.a1)||S.r.d1.some(r=>nm(r.owner)));
+function hsDirty(){let st=null;try{st=localStorage.getItem(HSP+CUR)}catch(e){}return st!=null&&hsIdx().some(x=>x.id===CUR)?JSON.stringify(S)!==st:hsHas()}
+function hsMark(){try{localStorage.setItem('cshhl-cur',CUR)}catch(e){}const d=hsDirty(),el=$('hsst');
+ if(el){el.className='hsst'+(d?' dirty':'');el.textContent=d?'● Chưa lưu':''}hsList()}
+function hsLeave(){return !hsDirty()||confirm(`Hồ sơ "${nm(S.v.a1)||'chưa có tên KH'}" chưa được lưu – các thông tin vừa nhập sẽ mất.\n\nBấm OK để bỏ, hoặc Hủy rồi bấm "Lưu hồ sơ".`)}
+function hsSaveNow(){const n=nm(S.v.a1),el=$('hsst');
+ if(!n){el.className='hsst dirty';el.textContent='Nhập tên KH tại A1 trước khi lưu';$('a1')?.focus();return}
+ const a=hsIdx(),old=a.find(x=>x.id===CUR),o=OUT||{},now=Date.now();
+ const m={id:CUR,n,a2:S.v.a2||'',done:!!o.done,consult:!!o.consult,u:(o.res||[]).map(r=>r.n),c:old?.c||now,t:now};
+ try{localStorage.setItem(HSP+CUR,JSON.stringify(S));localStorage.setItem(HSK,JSON.stringify([m,...a.filter(x=>x.id!==CUR)]));HSERR=''}
+ catch(e){HSERR='Bộ nhớ trình duyệt đã đầy – chưa lưu được. Xóa bớt hồ sơ cũ hoặc bấm "Xuất file dữ liệu" để lưu ra file.';el.className='hsst dirty';el.textContent='Chưa lưu được';hsList();return}
+ hsList();el.className='hsst ok';el.textContent='✓ Đã lưu lúc '+new Date(now).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}
+function hsList(){const a=hsIdx(),b=$('hsBtn');if(b)b.textContent=`Hồ sơ đã lưu (${a.length})`;if(!$('hsbar')||$('hsbar').hidden)return;
+ $('hserr').textContent=HSERR;const n=nm(S.v.a1);
+ const dt=hsDirty(),saved=a.some(x=>x.id===CUR);$('hsnote').textContent=!dt?'':saved?'Hồ sơ đang mở có thay đổi chưa lưu – bấm "Lưu hồ sơ".':'Hồ sơ đang mở ('+(n||'chưa có tên KH')+') chưa có trong danh sách – bấm "Lưu hồ sơ" để lưu.';$('hsnote').style.color=dt?'var(--bad)':'';
+ const q=key($('hsq').value),f=a.filter(x=>!q||key(x.n).includes(q)||(x.u||[]).some(u=>key(u).includes(q)));
+ const h=f.length?f.map(x=>{const s=x.done?(x.consult?'<span class="bad">Hoàn tất – cần tham vấn BP.PCRT</span>':`<span class="ok">Hoàn tất – ${(x.u||[]).length} CSHHL</span>`):'<span>Đang xác định</span>';
+  return `<li class="hsi${x.id===CUR?' cur':''}"><button type="button" class="hso" data-hso="${esc(x.id)}" ${x.id===CUR?'aria-current="true"':''}><b>${esc(x.n)}</b>${x.a2?`<span>${esc(x.a2)}</span>`:''}${s}${(x.u||[]).length?`<span>CSHHL: ${esc(x.u.join(', '))}</span>`:''}${x.id===CUR&&dt?'<span class="dirty">Có thay đổi chưa lưu</span>':''}<span>${x.id===CUR?'Đang mở · ':''}Lưu lúc ${esc(hsT(x.t))}</span></button><button type="button" class="x hsd" data-hsd="${esc(x.id)}" aria-label="Xóa hồ sơ ${esc(x.n)}">Xóa</button></li>`}).join('')
+  :`<li class="hint" style="padding:8px">${a.length?'Không có hồ sơ khớp.':'Chưa có hồ sơ nào.'}</li>`;
+ if($('hsl').dataset.h!==h){$('hsl').dataset.h=h;$('hsl').innerHTML=h}}
+function hsOpen(id){if(id===CUR){if(matchMedia('(max-width:1279px)').matches)hsShow(false);return}
+ if(!hsLeave())return;
+ let s=null;try{s=JSON.parse(localStorage.getItem(HSP+id)||'null')}catch(e){}
+ if(!s||typeof s.v!=='object'||typeof s.r!=='object'){HSERR='Không đọc được hồ sơ này.';return hsList()}
+ const b=blank();S={v:s.v,r:{...b.r,...s.r}};CUR=id;HSERR='';normNat();tab(0);all();try{localStorage.setItem(HSP+CUR,JSON.stringify(S))}catch(e){}hsMark();
+ window.scrollTo({top:0});if(matchMedia('(max-width:1279px)').matches)hsShow(false)}
+function hsNew(){if(!hsLeave())return;CUR=hsId();S=blank();tab(0);all();window.scrollTo({top:0});$('a1')?.focus()}
+function hsDel(id,btn){if(!btn.classList.contains('arm')){btn.classList.add('arm');btn.textContent='Xóa?';setTimeout(()=>{btn.classList.remove('arm');btn.textContent='Xóa'},3000);return}
+ try{localStorage.removeItem(HSP+id);localStorage.setItem(HSK,JSON.stringify(hsIdx().filter(x=>x.id!==id)))}catch(e){}
+ if(id===CUR){CUR=hsId();S=blank();all()}else hsList()}
+function hsShow(on){const bar=$('hsbar');bar.hidden=!on;$('hsBtn').setAttribute('aria-expanded',String(on));const dock=on&&matchMedia('(min-width:1280px)').matches;
+ document.body.classList.toggle('hs-dock',dock);$('hsbg').hidden=!on||dock;try{localStorage.setItem('cshhl-hsopen',on?'1':'')}catch(e){}if(on){hsList();if(!dock)$('hsq').focus()}else if(!dock)$('hsBtn').focus()}
+function hsImport(items){let k=0;const a=hsIdx();
+ try{items.forEach(it=>{if(!it||!it.S||typeof it.S.v!=='object')return;const id=a.some(x=>x.id===it.id)||!it.id?hsId():String(it.id);
+  localStorage.setItem(HSP+id,JSON.stringify(it.S));a.push({id,n:nm(it.n||it.S.v.a1)||'(chưa có tên KH)',a2:it.a2||it.S.v.a2||'',done:!!it.done,consult:!!it.consult,u:it.u||[],c:it.c||Date.now(),t:it.t||Date.now()});k++});
+  a.sort((x,y)=>y.t-x.t);localStorage.setItem(HSK,JSON.stringify(a))}catch(e){HSERR='Bộ nhớ trình duyệt đã đầy – chỉ nhập được '+k+' hồ sơ.'}
+ $('impbox').hidden=true;$('impf').value='';$('iomsg').style.color='';$('iomsg').textContent=`Đã nhập ${k} hồ sơ vào danh sách "Hồ sơ đã lưu".`;hsShow(true);return true}
+$('hsSave').onclick=hsSaveNow;
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();hsSaveNow()}});
+addEventListener('beforeunload',e=>{if(hsDirty()){e.preventDefault();e.returnValue=''}});
+$('hsBtn').onclick=()=>hsShow($('hsbar').hidden);$('hsx').onclick=$('hsbg').onclick=()=>hsShow(false);$('hsnew').onclick=()=>{hsNew();if(matchMedia('(max-width:1279px)').matches)hsShow(false)};
+$('hsq').addEventListener('input',e=>{e.stopPropagation();hsList()});
+$('hsl').addEventListener('click',e=>{const o=e.target.closest('[data-hso]'),d=e.target.closest('[data-hsd]');if(o)hsOpen(o.dataset.hso);if(d)hsDel(d.dataset.hsd,d)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('hsbar').hidden&&!document.body.classList.contains('hs-dock'))hsShow(false)});
+window.addEventListener('storage',e=>{if(e.key===HSK)hsList()});
+addEventListener('resize',()=>{if(!$('hsbar').hidden){const dock=matchMedia('(min-width:1280px)').matches;document.body.classList.toggle('hs-dock',dock);$('hsbg').hidden=dock}});
+$('hsall').onclick=()=>{const items=hsIdx().map(x=>{let S0=null;try{S0=JSON.parse(localStorage.getItem(HSP+x.id)||'null')}catch(e){}return S0?{...x,S:S0}:null}).filter(Boolean);
+ const d=new Date(),fn=`Sao luu ho so CSHHL ${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+ dlA(fn,new Blob([JSON.stringify({cshhl_hoso:1,saved:d.toISOString(),items})],{type:'application/json'}))};
+try{if(localStorage.getItem('cshhl-hsopen')&&matchMedia('(min-width:1280px)').matches)hsShow(true)}catch(e){}
 all();
 }
 </script>
