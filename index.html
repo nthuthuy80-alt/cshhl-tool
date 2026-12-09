@@ -41,12 +41,20 @@ table{width:100%;border-collapse:collapse;margin:6px 0}th{background:var(--card)
 th,td{padding:5px;border-bottom:1px solid var(--line);vertical-align:top}td.n{text-align:right;white-space:nowrap}
 .x{min-height:36px;padding:2px 10px;color:var(--sub)}
 [hidden]{display:none!important}
-#tb-d1 table,#tb-d2 table{table-layout:fixed;min-width:760px}#tb-d1,#tb-d2{overflow-x:auto}
-#tb-d1 th:nth-child(1){width:auto}#tb-d1 th:nth-child(2){width:150px}#tb-d1 th:nth-child(3){width:125px}#tb-d1 th:nth-child(4),#tb-d1 th:nth-child(5){width:105px}#tb-d1 th:nth-child(6){width:48px}
-#tb-d2 th:nth-child(1){width:26%}#tb-d2 th:nth-child(2){width:auto}#tb-d2 th:nth-child(3){width:150px}#tb-d2 th:nth-child(4){width:125px}#tb-d2 th:nth-child(5){width:105px}#tb-d2 th:nth-child(6){width:48px}
+#tb-d1 table{table-layout:fixed;min-width:920px}#tb-d2 table{table-layout:fixed;min-width:900px}#tb-d2 table.covt{table-layout:auto;min-width:0}#tb-d1,#tb-d2{overflow-x:auto}
+#tb-d1 th[data-h=code]{width:80px}#tb-d1 th[data-h=owner]{width:auto;min-width:140px}#tb-d1 th[data-h=type]{width:160px}#tb-d1 th[data-h=nat]{width:125px}#tb-d1 th[data-h=vdl]{width:85px}#tb-d1 th[data-h=bq]{width:128px}#tb-d1 th[data-h=src]{width:150px}#tb-d1 th[data-h=x]{width:48px}
+#tb-d1 .ck{min-height:28px;font-size:12px;gap:5px;margin-top:2px}#tb-d1 .ck input{width:16px;height:16px}input[data-c=bq]::placeholder{font-size:12px}.d1s{margin:4px 0;font-size:14px}.d1s.bad{color:var(--bad)}
+#tb-d2 th[data-h=owned]{width:22%}#tb-d2 th[data-h=owner]{width:auto}#tb-d2 th[data-h=type]{width:160px}#tb-d2 th[data-h=nat]{width:125px}#tb-d2 th[data-h=pct]{width:85px}#tb-d2 th[data-h=bq]{width:128px}#tb-d2 th[data-h=x]{width:48px}
+.covt{font-size:13px;margin:0 0 6px;flex-basis:100%}.covt td,.covt th{padding:4px 6px}.covt .bad{color:var(--bad)}.covt .okc{color:var(--key)}.stopw .bad{color:var(--bad)}.stopw .ok{color:var(--key)}.acts{white-space:nowrap}.acts .mini+.mini{margin-left:4px}.mini.sqb{color:var(--key);border-color:var(--key)}.mini.sqb:disabled{opacity:.4;cursor:not-allowed;color:var(--sub);border-color:var(--line)}
+.sqov{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:16px}.sqc{background:var(--bg);border-radius:10px;width:min(680px,100%);max-height:88vh;overflow:auto;padding:14px 16px;box-shadow:0 10px 32px rgba(0,0,0,.25)}
+.sqt{width:100%;border-collapse:collapse;margin:8px 0}.sqt td,.sqt th{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14px}.sqt td.c{text-align:center;width:64px}.sqt input{width:20px;height:20px}
+.hbtn{margin-left:8px;min-height:26px;padding:1px 10px;font-size:12px;font-weight:normal;border-radius:13px;color:var(--key);border:1px solid var(--key);background:transparent;vertical-align:middle;cursor:pointer}.hbtn:hover,.hbtn[aria-expanded=true]{background:var(--keybg)}
+.hmsg{position:fixed;right:16px;bottom:16px;z-index:60;width:min(460px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;background:var(--bg);border:1px solid var(--key);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:10px 14px 12px;font-size:14px;line-height:1.55}
+.hmh{display:flex;align-items:center;gap:8px;margin-bottom:4px}.hmh b{flex:1;color:var(--key)}.hmh button{min-height:30px;padding:2px 10px}
+.prop{margin:4px 0;padding:6px 8px;border-radius:6px;font-size:14px}.prop.ok{background:var(--keybg)}.prop.bad{background:light-dark(#fdecec,#3a1f1f)}.stoprow{border-top:1px solid var(--line);padding-top:6px}.d3p{font-size:13px;line-height:1.5}
 @media(max-width:600px){#tb-d1 table,#tb-d2 table{table-layout:auto;min-width:0}}
 .cov{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.cov>p{flex-basis:100%}.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:14px;font-size:13px;border:1px solid var(--line);background:var(--card)}.chip.ok{color:var(--key);border-color:var(--key);background:var(--keybg)}.chip.miss,.chip.over,.chip.part{color:var(--bad);border-color:var(--bad)}.mini{min-height:28px;padding:0 8px;font-size:13px}.st.bad{color:var(--bad);background:transparent;border:1px solid var(--bad)}.sq{margin:4px 0 6px}.sq p{font-size:14px}.stopw .bad{color:var(--bad)}.stopw .ok{color:var(--key);font-weight:bold}
-.stopw{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px;margin-top:12px}.stoprow{display:grid;gap:4px;margin:8px 0}.ck{display:flex;gap:8px;align-items:center;min-height:36px}.ck input{width:20px;height:20px;flex:none}.chip.stop{color:var(--sub)}
+.stopw{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px;margin-top:12px}.stoprow{display:grid;gap:4px;margin:8px 0}.stoprow>button{justify-self:start}.ck{display:flex;gap:8px;align-items:center;min-height:36px}.ck input{width:20px;height:20px;flex:none}.chip.stop{color:var(--sub)}
 .off td{opacity:.6}
 .lay{border-left:3px solid var(--line);padding-left:10px;margin-top:8px}
 .pc{position:relative;display:block}.pc input{padding-right:26px;text-align:right}.pc i{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--sub);pointer-events:none}
@@ -84,14 +92,14 @@ input:disabled,select:disabled,button:disabled{opacity:.45;cursor:not-allowed}
   <div class="q" data-show="c3"><p><span class="lab">C3</span>Tài khoản/giao dịch tại VCBS có được sử dụng cho lợi ích hoặc thay mặt cá nhân khác (nhận ủy thác đầu tư, quản lý tài sản hộ)?</p><div class="yn" data-q="c3"></div><div data-show="c3y" id="tb-c3"></div></div>
 </section>
 <section class="sec" id="sD" data-show="d"><h2>D. Cơ cấu sở hữu</h2>
-  <div class="q"><p><span class="lab">D1</span><b>Tầng 1</b> – Ai đang trực tiếp sở hữu khách hàng?</p><p class="hint">Kê toàn bộ cổ đông/thành viên góp vốn (công ty đại chúng: kê cổ đông từ 5%). Bỏ trống "% CP có quyền BQ" → tính bằng % VĐL (Công ty TNHH: không áp dụng). Ghi "Quốc tịch/Nơi ĐK" để phát hiện yếu tố nước ngoài. Nhóm cổ đông nhỏ lẻ không xác định → chọn loại "Nhóm cổ đông khác" (không cần kê tên từng cổ đông, quốc tịch).</p><div id="tb-d1"></div></div>
-  <div class="q" data-show="d2"><p><span class="lab">D2</span>Ai sở hữu các cổ đông/thành viên là tổ chức?</p><p class="hint">D1 là tầng 1. Chủ sở hữu loại "Nhà nước" (NHNN, Bộ, UBND…) không có tầng tiếp theo. Tổ chức khai ở D1 tự chuyển xuống Tầng 2; tổ chức khai ở tầng nào tự tạo tầng tiếp theo, kê đến khi gặp cá nhân.</p><div id="tb-d2"></div><div id="stopbox"></div></div>
+  <div class="q"><p><span class="lab">D1</span><b>Tầng 1</b> – Ai đang trực tiếp sở hữu khách hàng?</p><p class="hint">Kê toàn bộ cổ đông/thành viên góp vốn – <b>không</b> dùng ngưỡng 5% để bỏ qua cổ đông khi rà soát CSHHL. <b>Mã chủ thể</b>: mã KH/số định danh/số ĐKDN (bỏ trống → tự đánh 1.01, 1.02…). <b>% CP có quyền BQ</b>: để trống → tính bằng % VĐL (ô hiện "Bằng % VĐL"); nếu khác thì nhập tỷ lệ theo sổ đăng ký cổ đông/Điều lệ (Công ty TNHH: không áp dụng, cột ẩn). Cổ đông nhỏ lẻ không xác định được danh tính → 1 dòng loại "Cổ đông chưa xác định danh tính (tổng)", ghi tổng tỷ lệ; nhóm này không được coi là một cá nhân. Ghi <b>Nguồn thông tin</b> cho từng dòng.</p><datalist id="d1src"><option value="Sổ đăng ký cổ đông/thành viên"><option value="Danh sách cổ đông chốt (VSDC)"><option value="Giấy chứng nhận ĐKDN"><option value="Điều lệ công ty"><option value="Báo cáo thường niên/BCTC"><option value="Cổng thông tin quốc gia về ĐKDN"><option value="KH tự khai (phiếu thu thập)"></datalist><div id="tb-d1"></div></div>
+  <div class="q" data-show="d2"><p><span class="lab">D2</span>Ai sở hữu các cổ đông/thành viên là tổ chức?</p><p class="hint">D1 là tầng 1. Tổ chức/thỏa thuận pháp lý khai ở tầng nào tự tạo tầng tiếp theo, kê đến khi gặp cá nhân; chủ sở hữu "Nhà nước" (NHNN, Bộ, UBND…) không có tầng tiếp theo. Mỗi dòng ghi <b>% VĐL</b> và <b>% CP có quyền BQ</b> như D1 (để trống % BQ → tính bằng % VĐL; nhập số nếu khác). Tỷ lệ gián tiếp được quy đổi theo từng đường dẫn, riêng VĐL và BQ, cộng gộp mọi đường dẫn của cùng một cá nhân (Bảng D3). Mọi nhánh chưa truy đến cá nhân phải được kê tiếp hoặc dừng truy; sở hữu vòng tròn phải được rà soát và xác nhận.</p><div id="tb-d2"></div><div id="stopbox"></div></div>
   <div class="q"><p><span class="lab">D3</span>Tổng hợp tỷ lệ sở hữu từng cá nhân (tự tính; VĐL và BQ tính riêng, không cộng chéo)</p><div id="d3"></div></div>
   <div class="q"><p><span class="lab">D4</span>KH có vốn nhà nước (trực tiếp hoặc qua DNNN)?</p><div class="yn" data-q="d4"></div>
     <p class="hint" id="d4auto"></p><div class="g2c" data-show="d4y"><div><label>Tỷ lệ</label><span class="pc"><input data-k="d4pct" data-pct="1" inputmode="decimal"><i>%</i></span></div><div><label>Người đại diện phần vốn nhà nước</label><input data-k="d4rep"></div></div></div>
 </section>
 <section class="sec" id="sE" data-show="e"><h2>E. Quan hệ giữa các chủ sở hữu và thỏa thuận</h2><p class="hint" id="eown"></p>
-  <div class="q" data-show="e12"><p><span class="lab">E1</span>Trong các cá nhân ở <b>Bảng D3</b> (sở hữu trực tiếp ở D1 và gián tiếp ở D2), có những người có quan hệ gia đình với nhau (vợ/chồng, cha mẹ, con, anh chị em ruột, anh chị em vợ/chồng…) không?</p><p class="hint" id="e1list"></p><div class="yn" data-q="e1"></div><div data-show="e1y" id="tb-e1"></div></div>
+  <div class="q" data-show="e12"><p><span class="lab">E1</span><span id="e1q">Các cá nhân ở Bảng D3 có quan hệ gia đình với nhau không?</span></p><p class="hint" id="e1list">Quan hệ gia đình: vợ/chồng, cha mẹ, con, anh chị em ruột, anh chị em vợ/chồng…</p><div class="yn" data-q="e1"></div><div data-show="e1y" id="tb-e1"></div></div>
   <div class="q" data-show="e12"><p><span class="lab">E2</span>Có thỏa thuận/hợp đồng về cùng biểu quyết, ủy quyền biểu quyết, hợp tác kinh doanh, chuyển nhượng phần sở hữu?</p><div class="yn" data-q="e2"></div><div data-show="e2y" id="tb-e2"></div></div>
   <div class="q" data-show="e3t"><p><span class="lab">Bảng E3</span>Tổng sở hữu của nhóm cá nhân liên quan (tự gộp từ E1, E2)</p><div id="e3t"></div></div>
   <div class="q"><p><span class="lab">E3</span>Có chủ sở hữu đứng tên hộ/nắm giữ thay cho người khác?</p><div class="yn" data-q="e3"></div><div class="g2c" data-show="e3y"><div><label>Người đứng tên</label><input data-k="e3a"></div><div><label>Người thực sự sở hữu</label><input data-k="e3b"></div></div></div>
@@ -100,7 +108,7 @@ input:disabled,select:disabled,button:disabled{opacity:.45;cursor:not-allowed}
   <div class="q" data-show="e6"><p><span class="lab">E6</span>Có nghi ngờ cá nhân đã xác định theo tiêu chí (a) <b>không phải</b> là CSHHL thực tế (VD: không tương xứng năng lực tài chính, hồ sơ, thông tin bất lợi, người khác điều hành thực tế)?</p><p class="hint">Điểm b khoản 2 Điều 7 NĐ 19/2023 (sửa đổi bởi NĐ 427/2026): có nghi ngờ thì phải xác định thêm cá nhân kiểm soát (Phần F).</p><div class="yn" data-q="e6"></div><div class="g2c" data-show="e6y"><div><label>Cơ sở nghi ngờ</label><input data-k="e6a"></div></div></div>
 </section>
 <section class="sec" id="sF" data-show="f"><h2>F. Quản trị và kiểm soát</h2>
-  <div class="q"><p><span class="lab">F1</span>Bộ máy quản trị, điều hành</p><div id="tb-f1"></div></div>
+  <div class="q"><p><span class="lab">F1</span>Bộ máy quản trị, điều hành</p><div id="tb-f1"></div><div id="f1sug"></div></div>
   <div class="q"><p><span class="lab">F2</span>Ai quyết định những vấn đề quan trọng? Cột cuối: cá nhân có quyền chỉ định, phủ quyết hoặc chi phối (nhiều người cách nhau bằng ;)</p><div id="tb-f2"></div></div>
   <div class="q"><p><span class="lab">F3</span>Có cá nhân không giữ chức danh, không sở hữu vốn nhưng trên thực tế chỉ đạo hoạt động/quyết định của KH?</p><div class="yn" data-q="f3"></div><div class="g2c" data-show="f3y"><div><label>Họ tên</label><input data-k="f3n"></div><div><label>Cách thức chỉ đạo</label><input data-k="f3h"></div></div></div>
   <div class="q" data-show="f4"><p><span class="lab">F4</span>Theo Điều lệ/quy chế phân quyền, ai có quyền hạn cao nhất quyết định và hành động thay mặt KH?</p>
@@ -177,6 +185,8 @@ body.hs-dock{padding-right:340px}body.hs-dock .hsbg{display:none}body.hs-dock .h
 #hserr{color:var(--bad);font-size:13px;margin:0}#hserr:empty{display:none}
 </style>
 <div class="hsbg" id="hsbg" hidden></div>
+<div class="sqov" id="sqm" hidden role="dialog" aria-modal="true" aria-labelledby="sqmt"><div class="sqc" id="sqmc"></div></div>
+<div class="hmsg" id="hmsg" role="dialog" aria-labelledby="hmt" hidden><div class="hmh"><b id="hmt"></b><button type="button" id="hmx" aria-label="Đóng hướng dẫn">✕ Đóng</button></div><div id="hmb"></div></div>
 <aside class="hsbar" id="hsbar" hidden aria-label="Hồ sơ đã lưu">
   <div class="hsh"><h2>Hồ sơ đã lưu</h2><button type="button" class="x" id="hsx" aria-label="Đóng">Đóng</button></div>
   <div class="hsc"><button type="button" class="pri" id="hsnew">+ Hồ sơ mới</button><input id="hsq" type="search" placeholder="Tìm theo tên KH hoặc CSHHL" aria-label="Tìm hồ sơ"><p id="hsnote" class="hint" style="margin:0"></p><p id="hserr" role="alert"></p></div>
@@ -187,7 +197,7 @@ body.hs-dock{padding-right:340px}body.hs-dock .hsbg{display:none}body.hs-dock .h
 
 <script>
 {
-const NAT=['Việt Nam','Nước ngoài'],TY=['Cá nhân','Tổ chức'],TYS=['Cá nhân','Tổ chức','Nhà nước','Nhóm cổ đông khác'],YN=['Không','Có'],STRX=/ngân hàng nhà nước|\bnhnn\b|ủy ban nhân dân|\bubnd\b|bộ tài chính|vốn nhà nước/i;
+const NAT=['Việt Nam','Nước ngoài'],TY=['Cá nhân','Tổ chức'],TYS=['Cá nhân','Tổ chức','Thỏa thuận pháp lý','Nhà nước','Nhóm cổ đông khác'],YN=['Không','Có'],STRX=/ngân hàng nhà nước|\bnhnn\b|ủy ban nhân dân|\bubnd\b|bộ tài chính|vốn nhà nước/i;
 const CR0='— chọn tiêu chí —',CRIT=[CR0,'(a) Sở hữu từ 25% VĐL/CP có quyền biểu quyết','(b) Quyền kiểm soát','(c) Quản lý cấp cao'];
 const UNA=['—','Không xác định được – tham vấn BP.PCRT'];
 const G1R=['Sáng lập viên','Thành viên Hội đồng quản lý quỹ','Người thụ hưởng/nhóm người thụ hưởng','Cá nhân có quyền kiểm soát cuối cùng'];
@@ -199,52 +209,89 @@ const T={
  c3:{c:[['name','Họ tên cá nhân','t'],['rel','Mối quan hệ','t']]},
  g1:{c:[['role','Vai trò','s',G1R],['name','Tên','t'],['type','Cá nhân/Tổ chức','s',TY],['id','Quốc tịch/Nơi ĐK; Số định danh','t'],['ubo','Nếu là tổ chức: CSHHL của tổ chức (họ tên, cách nhau bởi ;)','t'],['ubona','Nếu là tổ chức: không xác định được?','s',UNA]]},
  g2:{c:[['role','Vai trò','s',G2R],['name','Tên','t'],['type','Cá nhân/Tổ chức','s',TY],['id','Quốc tịch/Nơi ĐK; Số định danh','t'],['ubo','Nếu là tổ chức: CSHHL của tổ chức (họ tên, cách nhau bởi ;)','t'],['ubona','Nếu là tổ chức: không xác định được?','s',UNA]]},
- d1:{c:[['owner','Tên cổ đông/thành viên','t'],['type','Loại chủ sở hữu','s',TYS],['nat','Quốc tịch','s',NAT],['vdl','% VĐL','n'],['bq','% CP có quyền BQ','n']]},
- d2:{c:[['owned','Tổ chức được sở hữu','t'],['owner','Người sở hữu','t'],['type','Loại chủ sở hữu','s',TYS],['nat','Quốc tịch','s',NAT],['pct','% sở hữu','n']]},
+ d1:{c:[['code','Mã chủ thể','t'],['owner','Tên cổ đông/thành viên','t'],['type','Loại chủ thể','s',TYS],['nat','Quốc tịch/Nơi ĐK','s',NAT],['vdl','% VĐL','n'],['bq','% CP có quyền BQ','n'],['src','Nguồn thông tin','t']]},
+ d2:{c:[['owned','Tổ chức/thỏa thuận được sở hữu','t'],['owner','Người sở hữu','t'],['type','Loại chủ thể','s',TYS],['nat','Quốc tịch/Nơi ĐK','s',NAT],['pct','% VĐL','n'],['bq','% CP có quyền BQ','n']]},
  e1:{c:[['p1','Cá nhân thứ nhất','p'],['p2','Cá nhân thứ hai','p'],['rel','Mối quan hệ','t']]},
  e2:{c:[['doc','Tên văn bản, ngày ký','t'],['parties','Các bên (cách nhau bởi ;)','t'],['content','Nội dung chính','t'],['term','Thời hạn','t']]},
  f1:{fx:1,c:[['pos','Chức danh','r'],['name','Họ và tên','t'],['by','Do ai đề cử/bổ nhiệm','t'],['sr','Đại diện vốn NN?','s',YN]]},
  f2:{fx:1,c:[['issue','Vấn đề','r'],['organ','Cơ quan/người QĐ theo Điều lệ (ghi điều khoản)','t'],['person','Cá nhân chỉ định/phủ quyết/chi phối','t']]}
 };
-const blank=()=>({v:{},r:{b2:[{}],c3:[{}],g1:G1R.map(x=>({role:x,type:'Cá nhân'})),g2:G2R.slice(0,3).map(x=>({role:x,type:'Cá nhân'})),d1:[{type:'Cá nhân',nat:'Việt Nam'},{type:'Cá nhân',nat:'Việt Nam'}],d2:[{type:'Cá nhân',nat:'Việt Nam'}],e1:[{}],e2:[{}],f1:F1P.map(x=>({pos:x,sr:'Không'})),f2:F2I.map(x=>({issue:x}))}});
+const blank=()=>({v:{e3:'n',e4:'n',e5:'n'},r:{b2:[{}],c3:[{}],g1:G1R.map(x=>({role:x,type:'Cá nhân'})),g2:G2R.slice(0,3).map(x=>({role:x,type:'Cá nhân'})),d1:[{type:'Cá nhân',nat:'Việt Nam'},{type:'Cá nhân',nat:'Việt Nam'}],d2:[{type:'Cá nhân',nat:'Việt Nam'}],e1:[{}],e2:[{}],f1:F1P.map(x=>({pos:x,sr:'Không'})),f2:F2I.map(x=>({issue:x}))}});
 let S=blank();
 try{const s=JSON.parse(localStorage.getItem('cshhl-v1')||'null');if(s&&s.v&&s.r)S=s}catch(e){}
- // Không tự điền "Không" cho E2–E6, F3: người xác định phải trả lời (điểm b K2 Đ7 NĐ 19, sửa bởi NĐ 427)
- const defE=v=>{};
+if(S&&S.v)['e3','e4','e5'].forEach(q=>{if(!S.v[q])S.v[q]='n'});
+ // E3–E5 mặc định "Không" (người xác định đổi sang "Có" nếu có); E2, E6, F3 vẫn phải trả lời
+ const defE=v=>{['e3','e4','e5'].forEach(q=>{if(!v[q])v[q]='n'})};
 S.r.f1=(S.r.f1||[]).filter(r=>!/kế toán/i.test(r.pos||''));
-const normNat=()=>(S.r.d1||[]).concat(S.r.d2||[]).forEach(r=>{delete r.note;const n=String(r.nat||'').trim();r.nat=!n||/vi[eệ]t\s*nam|^vn$|vietnam/i.test(n)?'Việt Nam':'Nước ngoài'});normNat();
+const normNat=()=>(S.r.d1||[]).concat(S.r.d2||[]).forEach(r=>{delete r.note;if(r.bqeq){delete r.bq;delete r.bqeq}const n=String(r.nat||'').trim();r.nat=!n||/vi[eệ]t\s*nam|^vn$|vietnam/i.test(n)?'Việt Nam':'Nước ngoài'});normNat();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nm=s=>String(s||'').normalize('NFC').trim().replace(/\s+/g,' ');
 const key=s=>nm(s).toLowerCase();
 const num=s=>{const x=parseFloat(String(s??'').replace(/\s/g,'').replace(',','.'));return isFinite(x)?x:null};
 const pf=x=>(Math.round(x*100)/100).toLocaleString('vi-VN',{maximumFractionDigits:2})+'%';
 const $=id=>document.getElementById(id);
+const LBL={'Nhóm cổ đông khác':'Cổ đông chưa xác định danh tính (tổng)','Thỏa thuận pháp lý':'Thỏa thuận pháp lý (ủy thác…)'},OTHN='Cổ đông chưa xác định danh tính';
+const bqNA=()=>S.v.a2==='Công ty TNHH';
+const code1=(r,i)=>nm(r.code)||('1.'+String(i+1).padStart(2,'0'));
+const bqOf=r=>bqNA()?num(r.vdl):num(r.bq)??num(r.vdl);
+const bqDef=r=>num(r.bq)==null;
+const bqAny=rs=>rs.some(r=>!bqDef(r));
+const isOrg=t=>t==='Tổ chức'||t==='Thỏa thuận pháp lý';
+const bq2Of=r=>num(r.bq)??num(r.pct);
+const pv2=(v,b)=>Math.abs(v-b)<1e-9?pf(v):'VĐL '+pf(v)+' · BQ '+pf(b);
+// Giả thiết đề xuất dừng truy: một cá nhân sở hữu 100% phần chưa xác định của nhánh
+const hypT=p=>`Giả sử một cá nhân sở hữu ${p.none?'100% '+p.n:'toàn bộ phần chưa kê của '+p.n+' ('+pv2(p.mv,p.mb)+')'} → cá nhân đó sở hữu tối đa ${pv2(p.ev,p.eb)} KH`;
+const whyT=p=>`Không có cá nhân đạt từ 25%: ${hypT(p).replace(/^G/,"g")} (dưới 25%); các câu hỏi về quan hệ đều trả lời "Không"`;
+const NAR=['KH từ chối cung cấp','Tổ chức nước ngoài không công khai chủ sở hữu','Quỹ/ủy thác không công bố người thụ hưởng','Khác'];
+const naR=o=>o.naWhy==='Khác'?nm(o.naOther):nm(o.naWhy);
+const okB=o=>true,okC=o=>!!(o.na&&naR(o)),okY=o=>!!(o.cy&&nm(o.cyNote));
+const natT=r=>r.type==='Nhóm cổ đông khác'?'':r.nat==='Nước ngoài'?(nm(r.natc)||'Nước ngoài'):(nm(r.nat)||'Việt Nam');
+function d1Tot(){const rs=S.r.d1.filter(r=>nm(r.owner)||num(r.vdl)!=null||num(r.bq)!=null);return {v:rs.reduce((a,r)=>a+(num(r.vdl)??0),0),b:rs.reduce((a,r)=>a+(bqOf(r)??0),0)}}
 
 function yn(){document.querySelectorAll('.yn').forEach(d=>{const q=d.dataset.q,o=d.dataset.o?d.dataset.o.split('|').map(x=>[x,x]):[['y','Có'],['n','Không']];d.innerHTML=o.map(([v,l])=>`<label><input type="radio" name="${q}" value="${v}" ${S.v[q]===v?'checked':''}>${l}</label>`).join('')})}
 function fill(){document.querySelectorAll('[data-k]').forEach(i=>i.value=S.v[i.dataset.k]??'')}
-function tbl(k){if(k==='d2')return tbD2();const t=T[k],rows=S.r[k],el=$('tb-'+k);if(!el)return;
+function tbl(k){if(k==='d2')return tbD2();if(k==='d1')return tbD1();const t=T[k],rows=S.r[k],el=$('tb-'+k);if(!el)return;
  el.innerHTML=`<table class="stack"><thead><tr>${t.c.map(c=>`<th>${c[1]}</th>`).join('')}${t.fx?'':'<th></th>'}</tr></thead><tbody>${rows.map((r,i)=>`<tr>${t.c.map(([c,,ty,op])=>{const a=`data-t="${k}" data-i="${i}" data-c="${c}"`,v=esc(r[c]);
   if(ty==='r')return `<td>${v}</td>`;
   if(ty==='s')return `<td><select ${a}>${op.map(o=>`<option ${r[c]===o?'selected':''}>${o}</option>`).join('')}</select></td>`;
   if(ty==='n')return `<td><span class="pc"><input ${a} value="${v}" data-pct="1" inputmode="decimal" ${k==='d1'&&c==='bq'&&S.v.a2==='Công ty TNHH'?'placeholder="Không áp dụng"':''}><i>%</i></span></td>`;if(c==='nat'&&r.type==='Nhóm cổ đông khác')return `<td><input ${a} value="" disabled placeholder="Không áp dụng"></td>`;return `<td><input ${a} value="${v}" ${ty==='l'?'list="orgs"':ty==='p'?'list="inds"':''}></td>`}).join('')}${t.fx?'':`<td><button type="button" class="x" data-del="${k}:${i}" aria-label="Xóa dòng">✕</button></td>`}</tr>`).join('')}</tbody></table>${t.fx?'':`<button type="button" data-add="${k}">+ Thêm dòng</button>`}`}
+function tbD1(){const el=$('tb-d1');if(!el)return;const na=bqNA(),cs=T.d1.c.filter(c=>!(na&&c[0]==='bq'));
+ el.innerHTML=`<table class="stack"><thead><tr>${cs.map(c=>`<th data-h="${c[0]}">${c[1]}</th>`).join('')}<th data-h="x"></th></tr></thead><tbody>${S.r.d1.map((r,i)=>{const a=c=>`data-t="d1" data-i="${i}" data-c="${c}"`,grp=r.type==='Nhóm cổ đông khác';
+  return `<tr>${cs.map(([c,,ty,op])=>{
+   if(c==='code')return `<td><input ${a(c)} value="${esc(r.code)}" placeholder="${code1({},i)}" title="Mã KH/số định danh/số ĐKDN; bỏ trống → tự đánh mã ${code1({},i)}" aria-label="Mã chủ thể dòng ${i+1}"></td>`;
+   if(c==='type')return `<td><select ${a(c)}>${op.map(o=>`<option value="${esc(o)}" ${r.type===o?'selected':''}>${esc(LBL[o]||o)}</option>`).join('')}</select></td>`;
+   if(c==='nat')return grp?`<td><input ${a(c)} value="" disabled placeholder="Không áp dụng"></td>`:`<td><select ${a(c)}>${op.map(o=>`<option ${r.nat===o?'selected':''}>${o}</option>`).join('')}</select>${r.nat==='Nước ngoài'?`<input ${a('natc')} value="${esc(r.natc)}" placeholder="Tên nước/nơi ĐK" aria-label="Tên nước/nơi đăng ký dòng ${i+1}" style="margin-top:4px">`:''}</td>`;
+   if(c==='vdl')return `<td><span class="pc"><input ${a(c)} value="${esc(r.vdl)}" data-pct="1" inputmode="decimal"><i>%</i></span></td>`;
+   if(c==='bq')return `<td><span class="pc"><input ${a(c)} value="${esc(r.bq)}" data-pct="1" inputmode="decimal" placeholder="Bằng % VĐL" title="Để trống: tính bằng % VĐL. Nhập số: tính theo tỷ lệ đã nhập."><i>%</i></span></td>`;
+   if(c==='src')return `<td><input ${a(c)} value="${esc(r.src)}" list="d1src" placeholder="Chọn/ghi"></td>`;
+   return `<td><input ${a(c)} value="${esc(r[c])}"${grp?` placeholder="${OTHN}"`:''}></td>`}).join('')}<td><button type="button" class="x" data-del="d1:${i}" aria-label="Xóa dòng">✕</button></td></tr>`}).join('')}</tbody></table><button type="button" data-add="d1">+ Thêm dòng</button><div id="d1sum" aria-live="polite"></div>`}
 function all(){syncD2();yn();fill();Object.keys(T).forEach(tbl);run()}
 
 const isKH=n=>!!nm(S.v.a1)&&key(n)===key(S.v.a1);
 function own(){
  const by={},kh='__KH__';const add=(o,r)=>{(by[o]=by[o]||[]).push(r)};
- S.r.d1.forEach(r=>{if(nm(r.owner))add(kh,{n:nm(r.owner),t:r.type,v:num(r.vdl)??0,b:num(r.bq)??num(r.vdl)??0})});
- S.r.d2.forEach(r=>{if(nm(r.owner)&&nm(r.owned)){const p=num(r.pct)??0;add(key(r.owned),{n:nm(r.owner),t:r.type,v:p,b:p})}});
- EFF={};const ind={},unres={},cyc=[],sta={},oth={};let depth=0;
- const walk=(ent,fv,fb,d,path)=>{for(const o of by[ent]||[]){const v=fv*o.v/100,b=fb*o.b/100;depth=Math.max(depth,d);
-  if(o.t==='Cá nhân'){const k=key(o.n);ind[k]=ind[k]||{n:o.n,v:0,b:0,dv:0,db:0,via:[]};ind[k].v+=v;ind[k].b+=b;if(d===1){ind[k].dv+=v;ind[k].db+=b}else ind[k].via.push(path.concat(o.n).join(' → '))}
+ S.r.d1.forEach(r=>{if(nm(r.owner))add(kh,{n:nm(r.owner),t:r.type,v:num(r.vdl)??0,b:bqOf(r)??0})});
+ S.r.d2.forEach(r=>{if(nm(r.owner)&&nm(r.owned))add(key(r.owned),{n:nm(r.owner),t:r.type,v:num(r.pct)??0,b:bq2Of(r)??0})});
+ EFF={};PEND={};const ind={},cyc=[],sta={},oth={};let depth=0;
+ const fp=a=>a.slice().reverse().concat('KH').join(' → ');
+ const walk=(ent,fv,fb,d,path)=>{for(const o of by[ent]||[]){const v=fv*o.v/100,b=fb*o.b/100,pa=path.concat(o.n);depth=Math.max(depth,d);
+  if(o.t==='Cá nhân'){const k=key(o.n);ind[k]=ind[k]||{n:o.n,v:0,b:0,dv:0,db:0,via:[],paths:[]};ind[k].v+=v;ind[k].b+=b;ind[k].paths.push({p:fp(pa),v,b,d:d===1});if(d===1){ind[k].dv+=v;ind[k].db+=b}else ind[k].via.push(path.concat(o.n).join(' → '))}
   else if(o.t==='Nhóm cổ đông khác'){const k=key(o.n);oth[k]=oth[k]||{n:o.n,v:0,b:0};oth[k].v+=v;oth[k].b+=b}
   else if(o.t==='Nhà nước'){const k=key(o.n);sta[k]=sta[k]||{n:o.n,v:0,b:0,via:[]};sta[k].v+=v;sta[k].b+=b;if(d>1)sta[k].via.push(path.concat(o.n).join(' → '))}
-  else{const k=key(o.n);if(path.map(key).includes(k)||isKH(o.n)){cyc.push(o.n);continue}(EFF[k]=EFF[k]||{n:o.n,v:0,b:0}).v+=v;EFF[k].b+=b;
-   if(by[k])walk(k,v,b,d+1,path.concat(o.n));else{depth=Math.max(depth,d+1);unres[k]=unres[k]||{n:o.n,v:0,b:0,d};unres[k].v+=v;unres[k].b+=b}}}};
+  else{const k=key(o.n);if(path.map(key).includes(k)||isKH(o.n)){cyc.push({n:o.n,k,p:fp(pa),v,b});continue}(EFF[k]=EFF[k]||{n:o.n,v:0,b:0}).v+=v;EFF[k].b+=b;
+   if(by[k])walk(k,v,b,d+1,pa);else depth=Math.max(depth,d+1)}}};
  walk(kh,100,100,1,[]);
- const orgs=new Set();S.r.d1.concat(S.r.d2).forEach(r=>{if(r.type==='Tổ chức'&&nm(r.owner))orgs.add(nm(r.owner))});
+ // Nhánh chưa truy xét: tổ chức/thỏa thuận pháp lý chưa kê đủ 100% chủ sở hữu (VĐL hoặc BQ)
+ Object.entries(EFF).forEach(([k,e])=>{const rs=by[k]||[],dv=rs.reduce((a,o)=>a+o.v,0),db=rs.reduce((a,o)=>a+o.b,0),mv=Math.max(0,100-dv),mb=Math.max(0,100-db);
+  if(mv>1e-4||mb>1e-4)PEND[k]={n:e.n,k,v:e.v,b:e.b,dv,db,mv,mb,ev:e.v*mv/100,eb:e.b*mb/100,none:!rs.length}});
+ // Dừng truy: không xét riêng từng nhánh – cộng gộp phần chưa xác định của mọi nhánh dừng truy phải dưới 25% (VĐL và BQ)
+ const P=Object.values(PEND),mx=p=>Math.max(p.ev,p.eb);let aV=0,aB=0;
+ P.filter(p=>stopRaw(p.n).ok&&qSt(p.n)==='no').sort((a,b)=>mx(a)-mx(b)).forEach(p=>{if(aV+p.ev<25-1e-9&&aB+p.eb<25-1e-9){p.allow=1;aV+=p.ev;aB+=p.eb}else p.agg=1});
+ P.forEach(p=>{p.sug=!!p.allow||(aV+p.ev<25-1e-9&&aB+p.eb<25-1e-9);p.can=p.sug&&qSt(p.n)==='no'});
+ const cy=[];cyc.forEach(c=>{if(!cy.some(x=>x.p===c.p))cy.push(c)});CYC=cy;
+ const orgs=new Set();S.r.d1.concat(S.r.d2).forEach(r=>{if(isOrg(r.type)&&nm(r.owner))orgs.add(nm(r.owner))});
  const sum=S.r.d1.reduce((a,r)=>a+(nm(r.owner)?num(r.vdl)??0:0),0);
- return {oth:Object.values(oth),sta:Object.values(sta),ind:Object.values(ind).sort((a,b)=>Math.max(b.v,b.b)-Math.max(a.v,a.b)),unres:Object.values(unres),cyc,depth,orgs:[...orgs],sum,hasOrg:S.r.d1.some(r=>r.type==='Tổ chức'&&nm(r.owner))};
+ return {oth:Object.values(oth),sta:Object.values(sta),ind:Object.values(ind).sort((a,b)=>Math.max(b.v,b.b)-Math.max(a.v,a.b)),pend:P,unres:P.filter(p=>p.none),stopAgg:{v:aV,b:aB},cyc:cy,depth,orgs:[...orgs],sum,hasOrg:S.r.d1.some(r=>isOrg(r.type)&&nm(r.owner))};
 }
 function groups(O){const P={},f=x=>P[x]===x?x:(P[x]=f(P[x])),u=(a,b)=>{P[a]=P[a]||a;P[b]=P[b]||b;P[f(a)]=f(b)},lab={};
  if(S.v.e1==='y')S.r.e1.forEach(r=>{if(nm(r.p1)&&nm(r.p2)){lab[key(r.p1)]=nm(r.p1);lab[key(r.p2)]=nm(r.p2);u(key(r.p1),key(r.p2))}});
@@ -309,26 +356,31 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
   show.d=1;const O=own();OUT.O=O;
   if(O.hasOrg)show.d2=1;
   if(!S.r.d1.some(r=>nm(r.owner)))return 'Kê cổ đông/thành viên tại D1';
-  lg('D1',S.r.d1.filter(r=>nm(r.owner)).map(r=>`${nm(r.owner)} (${r.type}${nm(r.nat)?', '+nm(r.nat):''}) ${pf(num(r.vdl)??0)}`).join('; '),O.hasOrg?'Có chủ sở hữu là tổ chức → D2':'Chỉ có cá nhân/Nhà nước → D3');
+  lg('D1',S.r.d1.map((r,i)=>[r,i]).filter(([r])=>nm(r.owner)).map(([r,i])=>`[${code1(r,i)}] ${nm(r.owner)} (${LBL[r.type]||r.type}${natT(r)?', '+natT(r):''}) VĐL ${pf(num(r.vdl)??0)}${bqNA()?'':' · BQ '+(bqDef(r)?'= VĐL':pf(bqOf(r)))}${nm(r.src)?' – nguồn: '+nm(r.src):''}`).join('; '),O.hasOrg?'Có chủ sở hữu là tổ chức → D2':'Chỉ có cá nhân/Nhà nước → D3');
   if(O.hasOrg){const Lm=layers(),mx=Math.max(2,...[...Lm.values()].map(o=>o.l));for(let l=2;l<=mx;l++){const og=[...Lm.values()].filter(o=>o.l===l);if(!og.length)continue;
-   lg('D2 tầng '+l,og.map(o=>{const rs=S.r.d2.filter(r=>key(r.owned)===key(o.n)&&(nm(r.owner)||num(r.pct)!=null));return o.n+' ← '+(rs.length?rs.map(r=>`${nm(r.owner)} (${r.type}${nm(r.nat)?', '+nm(r.nat):''}) ${pf(num(r.pct)??0)}`).join(', '):(stopOf(o.n).ok?'dừng truy: '+(nm(stopOf(o.n).why)||'—'):'chưa kê'))}).join('; '))}}
-  if(Math.abs(O.sum-100)>0.01)W(`Tổng % VĐL tại D1 = ${pf(O.sum)} (≠ 100%) – kiểm tra lại hoặc đính kèm danh sách cổ đông chốt gần nhất.`,O.sum>100.01);
+   lg('D2 tầng '+l,og.map(o=>{const rs=S.r.d2.filter(r=>key(r.owned)===key(o.n)&&(nm(r.owner)||num(r.pct)!=null));return o.n+' ← '+(rs.length?rs.map(r=>`${nm(r.owner)} (${LBL[r.type]||r.type}${nm(r.nat)&&r.type!=='Nhóm cổ đông khác'?', '+nm(r.nat):''}) VĐL ${pf(num(r.pct)??0)} · BQ ${bqDef(r)?'= VĐL':pf(bq2Of(r))}`).join(', '):'chưa kê')+(stopOf(o.n).ok?' – dừng truy: '+nm(stopOf(o.n).why):'')}).join('; '))}}
+  {const t1=d1Tot();
+   if(t1.v>100.0001){W(`D1: tổng % VĐL = ${pf(t1.v)} – vượt 100%, sửa lại tỷ lệ.`,1);return 'Sửa tỷ lệ tại D1: tổng % VĐL vượt 100%'}
+   if(!bqNA()&&t1.b>100.0001){W(`D1: tổng % CP có quyền BQ = ${pf(t1.b)} – vượt 100%, sửa lại tỷ lệ.`,1);return 'Sửa tỷ lệ tại D1: tổng % CP có quyền BQ vượt 100%'}
+   if(t1.v<99.99)W(`Tổng % VĐL tại D1 = ${pf(t1.v)}, còn thiếu ${pf(100-t1.v)} – kê bổ sung, hoặc ghi phần còn lại vào dòng "${LBL['Nhóm cổ đông khác']}"; đính kèm danh sách cổ đông chốt gần nhất.`,1);
+   if(!bqNA()&&bqAny(S.r.d1)&&t1.b<99.99)W(`Tổng % CP có quyền BQ tại D1 = ${pf(t1.b)}, còn thiếu ${pf(100-t1.b)} – kiểm tra bỏ sót (hoặc cổ phần không có quyền biểu quyết: cổ phiếu quỹ, cổ phần ưu đãi…).`)}
+  {const rs=S.r.d2.filter(r=>nm(r.owner)&&nm(r.owned));
+   const ov=[];layers().forEach(o=>{const x=rs.filter(r=>key(r.owned)===key(o.n)),sv=x.reduce((a,r)=>a+(num(r.pct)??0),0),sb=x.reduce((a,r)=>a+(bq2Of(r)??0),0);if(sv>100.0001||sb>100.0001)ov.push(`"${o.n}" (VĐL ${pf(sv)} · BQ ${pf(sb)})`)});
+   if(ov.length){W(`D2: tổng tỷ lệ chủ sở hữu vượt 100% tại ${ov.join(', ')} – sửa lại.`,1);return 'Sửa tỷ lệ tại D2: tổng vượt 100% ở '+ov.join(', ')}}
   const eTxt=['e3a','e3b','e4a','e4b','e5a','e5b'].filter(k=>v[k.slice(0,2)]==='y').map(k=>key(v[k])).filter(Boolean);
   const rel=n=>eTxt.some(t=>t.includes(key(n))||key(n).includes(t));
-  O.unres.forEach(u=>{const mx=Math.max(u.v,u.b),sp=stopOf(u.n),qs=qSt(u.n);
-   if(mx>=25){if(stopRaw(u.n).na){consult.push(u.n);return W(`Tổ chức "${u.n}" (≈ ${pf(mx)} KH) không thu thập được thông tin chủ sở hữu → tham vấn BP.PCRT.`,1)}return W(`Tổ chức "${u.n}" (≈ ${pf(mx)} KH) chưa được truy đến cá nhân – kê tiếp tại D2; kết quả (a) có thể chưa đầy đủ.`,1)}
-   if(sp.ok)return W(`Dừng truy "${u.n}" (tối đa ${pf(mx)} KH): ${nm(sp.why)||'đã xác nhận'}`);
-   if(qs==='no')return W(`Gợi ý dừng truy "${u.n}" (tối đa ${pf(mx)} KH) – tích "Dừng truy" tại D2, hoặc kê tiếp tầng sau.`);
-   if(qs==='inc')return W(`"${u.n}" (tối đa ${pf(mx)} KH): trả lời câu hỏi dừng truy tại D2, hoặc kê tiếp tầng sau.`);
-   W(`"${u.n}": ${qs==='rel'?'là một bên tại E3–E5':'có quan hệ/dấu hiệu tại câu hỏi dừng truy'} → kê tiếp tầng sau.`,1)});
-  const lst=v.a2==='Công ty cổ phần'&&v.b1==='y';O.oth.forEach(x=>{const mx=Math.max(x.v,x.b);W(`Nhóm cổ đông khác "${x.n}": tối đa ${pf(mx)} KH, không xét tầng tiếp.`+(mx>=25?(lst?' KH niêm yết: kiểm tra đã kê đủ cổ đông từ 5%.':' Từ 25% trở lên → phải làm rõ thành phần nhóm.'):''),mx>=25&&!lst)});
-  layers().forEach(o=>{const rs=S.r.d2.filter(r=>key(r.owned)===key(o.n)&&(nm(r.owner)||num(r.pct)!=null)),sm=rs.reduce((x,r)=>x+(num(r.pct)??0),0);if(rs.length&&Math.abs(sm-100)>0.0001)W(`D2 tầng ${o.l}: người sở hữu "${o.n}" mới kê ${pf(sm)} (≠ 100%) – kiểm tra bỏ sót.`,1)});
+  const PU=[],UNK=[];OUT.unk=UNK;O.pend.forEach(p=>{const r=stopRaw(p.n),ex=Math.max(p.ev,p.eb),qs=qSt(p.n),tx=`"${p.n}" (${p.none?'chưa kê chủ sở hữu':'đã kê VĐL '+pf(p.dv)+' · BQ '+pf(p.db)}; phần chưa xác định quy đổi về KH: VĐL ${pf(p.ev)} · BQ ${pf(p.eb)})`;
+   if(stopOf(p.n).ok)return W(`Dừng truy ${tx}: ${whyT(p)}.`);
+   if(okC(r)){UNK.push(p);return W(`Không xác định được chủ sở hữu ${tx}: ${naR(r)} → không xác định được đầy đủ CSHHL theo tiêu chí (a); chuyển xét tiêu chí (b), (c).`,1)}
+   PU.push(p);const hy=hypT(p),why=r.na?'đã tích "Không xác định được" nhưng chưa chọn lý do':!p.sug?(ex>=25-1e-9?`không đề xuất dừng truy (${hy} – từ 25% trở lên); kê tiếp tầng sau`:`không đề xuất dừng truy (cộng gộp với các nhánh đã chọn dừng truy từ 25% trở lên); kê tiếp tầng sau`):qs==='rel'?'đề xuất dừng truy nhưng tổ chức là một bên tại E3–E5 → kê tiếp tầng sau':qs==='yes'?'đề xuất dừng truy nhưng có quan hệ/dấu hiệu tại câu hỏi → kê tiếp tầng sau':qs==='inc'?`đề xuất dừng truy (${hy} < 25%, giả sử không có quan hệ với cá nhân khác) – trả lời các câu hỏi để xác nhận`:r.ok?'đã kết luận dừng truy nhưng chưa ghi tài liệu, người xác nhận':`đề xuất dừng truy (${hy} < 25%) – tích "Dừng truy" và ghi căn cứ, hoặc kê tiếp`;
+   W(`Nhánh chưa truy xét ${tx}: ${why}.`,1)});
+  O.cyc.forEach(c=>{const r=stopRaw(c.n);if(okY(r))W(`Sở hữu vòng tròn ${c.p} (quy đổi VĐL ${pf(c.v)} · BQ ${pf(c.b)}): đã rà soát, xác nhận – ${nm(r.cyNote)}.`);else W(`Phát hiện sở hữu vòng tròn: ${c.p} (quy đổi VĐL ${pf(c.v)} · BQ ${pf(c.b)}) – không tự động bỏ qua; rà soát và xác nhận tại D2.`,1)});
+  O.oth.forEach(x=>{const mx=Math.max(x.v,x.b);W(`"${x.n}": tổng ${bqNA()?pf(x.v)+' VĐL':'VĐL '+pf(x.v)+' · BQ '+pf(x.b)} do các cổ đông chưa xác định được danh tính nắm giữ – không phải một cá nhân, không cộng vào tỷ lệ của cá nhân nào, không xét tầng tiếp.`+(mx>=25?' Từ 25% trở lên → phải làm rõ danh tính các cổ đông trong nhóm (không áp dụng ngưỡng 5% để miễn rà soát).':''),mx>=25)});
   {const no=S.r.d2.filter(r=>!nm(r.owned)&&(nm(r.owner)||num(r.pct)!=null));if(no.length)W(`Có ${no.length} dòng ở D2 chưa chọn "Tổ chức được sở hữu" (${no.map(r=>nm(r.owner)||'?').join(', ')}) – tỷ lệ chưa được tính.`,1)}
   {const nn=S.r.d1.filter(r=>!nm(r.owner)&&num(r.vdl)!=null).length+S.r.d2.filter(r=>!nm(r.owner)&&num(r.pct)!=null).length;if(nn)W(`Có ${nn} dòng ở D1/D2 đã ghi % nhưng chưa ghi tên chủ sở hữu – tỷ lệ này chưa được tính.`,1)}
   O.sta.forEach(x=>W(`Chủ sở hữu Nhà nước "${x.n}" (VĐL ${pf(x.v)} · BQ ${pf(x.b)}) → phần vốn nhà nước, không có tầng sở hữu tiếp theo, không xác định CSHHL từ phần vốn này.`));
   const fr=S.r.d1.concat(S.r.d2).filter(r=>r.type!=='Nhóm cổ đông khác'&&nm(r.owner)&&nm(r.nat)&&!/vi[eệ]t\s*nam|^vn$|vietnam/i.test(nm(r.nat)));
-  if(fr.length)W(`Có yếu tố nước ngoài: ${fr.map(r=>nm(r.owner)+' ('+nm(r.nat)+')').join('; ')} – ghi nhận.`);
-  O.cyc.forEach(c=>W(`Phát hiện sở hữu vòng tròn tại "${c}" – cần làm rõ cấu trúc.`,1));
+  if(fr.length)W(`Có yếu tố nước ngoài: ${fr.map(r=>nm(r.owner)+' ('+natT(r)+')').join('; ')} – ghi nhận.`);
   if(S.r.d2.some(r=>(r.lv||2)>=3&&nm(r.owner)))W('Có kê tiếp từ tầng 3 trở lên → gửi BP.PCRT tham vấn (B4 Đ10 Quy trình kèm QĐ 248/QĐ-VCBS).',1);
   O.ind.forEach(i=>{if(i.v>=25||i.b>=25)add(i.n,'Tiêu chí (a) – Sở hữu ≥ 25%',`VĐL ${pf(i.v)} · BQ ${pf(i.b)} (trực tiếp VĐL ${pf(i.dv)})`)});
   const hit=O.ind.filter(i=>i.v>=25||i.b>=25);
@@ -337,9 +389,9 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
   lg('D4',v.d4==='y'?`Có – ${nm(v.d4pct)||'?'}%; NĐD: ${nm(v.d4rep)||'chưa ghi'}`:'Không','→ E1');
   if(v.d4==='y'&&!nm(v.d4rep))W('D4: chưa ghi người đại diện phần vốn nhà nước (không bắt buộc; chỉ dùng để tự động loại trừ ở F4).');
   if(O.sta.length&&v.d4==='n')W('D1/D2 có chủ sở hữu Nhà nước nhưng D4 chọn "Không" – kiểm tra lại D4 (vốn nhà nước, người đại diện phần vốn).',1);if(v.d4==='y')show.d4y=1;
-  show.e=1;const tv=O.ind.reduce((a,i)=>a+i.v,0),tb=O.ind.reduce((a,i)=>a+i.b,0),canG=tv>=25||tb>=25;
+  show.e=1;const tv=O.ind.reduce((a,i)=>a+i.v,0),tb=O.ind.reduce((a,i)=>a+i.b,0),canG=(tv>=25||tb>=25)&&O.ind.length>=2;
   if(canG){show.e12=1;if(!v.e1)return 'Trả lời câu E1';if(v.e1==='y')show.e1y=1;if(!v.e2)return 'Trả lời câu E2';if(v.e2==='y')show.e2y=1;lg('E1',YNt(v.e1));lg('E2',YNt(v.e2))}
-  else{lg('E1, E2','Bỏ qua',`Tổng sở hữu của tất cả cá nhân dưới 25% (VĐL ${pf(tv)} · BQ ${pf(tb)}) → không nhóm nào đạt 25%`);W(`Tổng sở hữu của tất cả cá nhân ở D3 dưới 25% (VĐL ${pf(tv)} · BQ ${pf(tb)}) → không nhóm nào đạt 25%, bỏ qua E1, E2.`)}
+  else{const why=O.ind.length<2?(O.ind.length?'Chỉ có 1 cá nhân ở D3':'D3 không có cá nhân nào')+' → không thể có nhóm liên quan':`Tổng sở hữu của tất cả cá nhân ở D3 dưới 25% (${pv2(tv,tb)}) → không nhóm nào đạt 25%`;lg('E1, E2','Bỏ qua',why);W(why+', bỏ qua E1, E2.')}
   const G=canG?groups(O):[];OUT.G=G;if(G.length)show.e3t=1;
   G.forEach(g=>{if(g.miss.length)W(`Nhóm liên quan có thành viên không có tên trong cơ cấu sở hữu D (${g.miss.join(', ')}) – kiểm tra chính tả họ tên.`);
    if(g.v>=25||g.b>=25)g.mem.forEach(m=>add(m,'Tiêu chí (a) – Nhóm liên quan ≥ 25%',`Nhóm: ${g.mem.join(', ')} – VĐL ${pf(g.v)} · BQ ${pf(g.b)}`))});
@@ -351,16 +403,19 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
   if(v.e3==='y'){show.e3y=1;W(`E3: "${nm(v.e3a)||'…'}" đứng tên hộ cho "${nm(v.e3b)||'…'}" → xét tỷ lệ sở hữu của người thực sự sở hữu; bắt buộc làm tiếp Phần F.`,1)}
   if(v.e4==='y'){show.e4y=1;W(`E4: "${nm(v.e4a)||'…'}" ủy quyền biểu quyết/nhận cổ tức cho "${nm(v.e4b)||'…'}" → xem xét quyền kiểm soát của bên được ủy quyền; làm tiếp Phần F.`,1)}
   if(v.e5==='y'){show.e5y=1;W(`E5: "${nm(v.e5a)||'…'}" cấp vốn cho "${nm(v.e5b)||'…'}" → nghi ngờ đứng tên hộ/kiểm soát gián tiếp; làm tiếp Phần F.`,1)}
-  {const pend=O.unres.filter(u=>Math.max(u.v,u.b)>=25&&!stopRaw(u.n).na);if(pend.length){const t=pend.map(u=>`"${u.n}" (≈ ${pf(Math.max(u.v,u.b))})`).join(', ');lg('KIỂM TRA','Còn tổ chức sở hữu từ 25% chưa truy đến cá nhân: '+t,'Chưa được kết luận');return 'Kê tiếp chủ sở hữu của '+t+' tại D2, hoặc tích "Không thu thập được – tham vấn BP.PCRT"'}}
+  {const pu=PU.map(p=>`"${p.n}"`),cu=O.cyc.filter(c=>!okY(stopRaw(c.n))).map(c=>c.p);if(pu.length||cu.length){const t=[pu.length?'nhánh chưa truy xét: '+pu.join(', '):'',cu.length?'sở hữu vòng tròn chưa xác nhận: '+cu.join('; '):''].filter(Boolean).join('; ');lg('KIỂM TRA','Còn '+t,'Chưa được kết luận');return 'Xử lý tại D2 – '+t+' (kê tiếp, dừng truy hoặc xác nhận vòng tròn)'}}
   // Chỉ tính CSHHL theo K2 Đ7 (a, b); cá nhân ở C3/G2 không thay thế việc xác định CSHHL của chính KH
   const hasA=res.some(r=>r.c.some(c=>c.startsWith('Tiêu chí (a)')));
   if(hasA){show.e6=1;if(!v.e6)return 'Trả lời câu E6 (có nghi ngờ cá nhân xác định theo (a) không phải CSHHL thực tế?)';
    lg('E6',v.e6==='y'?'Có – '+(nm(v.e6a)||'chưa ghi cơ sở'):'Không',v.e6==='y'?'Có nghi ngờ → xác định cá nhân kiểm soát (Phần F)':'');
    if(v.e6==='y'){show.e6y=1;W(`E6: có nghi ngờ cá nhân theo (a) không phải CSHHL thực tế${nm(v.e6a)?' ('+nm(v.e6a)+')':''} → bắt buộc làm tiếp Phần F (điểm b K2 Đ7).`,1)}}
   const eY=['e3','e4','e5','e6'].filter(q=>v[q]==='y');
-  if(hasA&&!eY.length){lg('KIỂM TRA','Đã có CSHHL theo (a); E3–E6 đều Không','KẾT THÚC');done=true;return 'Kết thúc sau ô KIỂM TRA – tiêu chí (a)'}
-  lg('KIỂM TRA',(hasA?'Đã có CSHHL theo (a)':'Chưa có cá nhân đạt tiêu chí (a)')+(eY.length?'; '+eY.map(q=>q.toUpperCase()).join('/')+' có câu "Có"':''),'Làm tiếp Phần F');
-  show.f=1;
+  const unk=OUT.unk||[],unkT=unk.map(p=>`"${p.n}"`).join(', ');
+  if(hasA&&!eY.length&&!unk.length){lg('KIỂM TRA','Đã có CSHHL theo (a); E3–E6 đều Không','KẾT THÚC');done=true;return 'Kết thúc sau ô KIỂM TRA – tiêu chí (a)'}
+  lg('KIỂM TRA',(hasA?'Đã có CSHHL theo (a)':'Không có cá nhân đạt 25% (trực tiếp, gián tiếp, nhóm liên quan)')+(unk.length?'; không xác định được đầy đủ theo (a) – không thu thập được thông tin chủ sở hữu của '+unkT:'')+(eY.length?'; '+eY.map(q=>q.toUpperCase()).join('/')+' có câu "Có"':''),'Chuyển tiêu chí (b) – Phần F');
+  if(!hasA)W(unk.length?`Không xác định được đầy đủ CSHHL theo tiêu chí (a) (không thu thập được thông tin chủ sở hữu của ${unkT}) → chuyển tiêu chí (b), nếu không có thì (c).`:'Không có cá nhân đạt 25% (D3, nhóm liên quan) → chuyển tiêu chí (b), nếu không có thì (c).');
+  else if(unk.length)W(`Đã có CSHHL theo (a) nhưng không xác định được đầy đủ (không thu thập được thông tin chủ sở hữu của ${unkT}) → xét thêm tiêu chí (b).`);
+  show.f=1;f1Sug().filter(g=>g.ind&&!g.done).forEach(g=>W(g.strong?`F1: "${g.n}" (cá nhân) đề cử/bổ nhiệm vị trí then chốt (${g.pos.join('; ')}) → đề xuất CSHHL theo (b); bấm "Xác nhận đưa vào F2" tại F1.`:`F1: "${g.n}" (cá nhân) đề cử/bổ nhiệm một phần (${g.pos.join('; ')}) – kiểm tra; nếu quyết định được đa số/vị trí then chốt thì xác nhận tại F1.`+(g.inD3?'':' Cá nhân không có trong D3 → kiểm tra F3, E3.'),g.strong));
   lg('F1',S.r.f1.filter(r=>nm(r.name)).map(r=>`${r.pos}: ${nm(r.name)}${r.sr==='Có'?' (đại diện vốn NN)':''}`).join('; ')||'Chưa kê');
   S.r.f2.forEach(r=>String(r.person||'').split(';').forEach(p=>add(p,'Tiêu chí (b) – Quyền kiểm soát (F2)','Quyền: '+r.issue)));
   const f2p=[...new Set(S.r.f2.flatMap(r=>String(r.person||'').split(';').map(nm).filter(Boolean)))];
@@ -381,13 +436,13 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
   lg('F4',[nm(v.f4n),nm(v.f4p),nm(v.f4b)&&'căn cứ: '+nm(v.f4b)].filter(Boolean).join(' – '),nm(v.f4n)+' là CSHHL → KẾT THÚC');
   W('Tiêu chí (c): ghi rõ lý do không xác định được theo (a), (b) trong hồ sơ (Bước 5).');
   done=true;return 'Kết thúc tại F4 – tiêu chí (c)'};
- OUT={};st=flow();OUT.L=L;OUT.consult=consult.length>0;if(done&&consult.length&&!/tham vấn/.test(st))st+=' – cần tham vấn BP.PCRT';
+ OUT={};st=flow();OUT.L=L;OUT.consult=consult.length>0;if(done&&consult.length&&!/tham vấn/.test(st))st+=' – cần tham vấn BP.PCRT';if(done&&OUT.unk&&OUT.unk.length)st+=' (không xác định được đầy đủ theo (a))';
  if(done)W('Bước 6: thu thập, xác minh giấy tờ tùy thân của từng CSHHL; sàng lọc danh sách đen, cấm vận, PEP đối với KH, tổ chức trung gian, CSHHL, người đại diện.');
  document.querySelectorAll('[data-show]').forEach(e=>e.hidden=!show[e.dataset.show]);
  // D3, E3 tables
  const O=OUT.O||own();
- const otH=O.oth.length?`<p class="hint">Nhóm cổ đông khác (không xét tầng tiếp): ${O.oth.map(x=>esc(x.n)+' – tối đa '+pf(Math.max(x.v,x.b)))}</p>`:'';const stH=otH+(O.sta.length?`<p class="hint">Phần vốn Nhà nước (không xét tầng tiếp, không phải cá nhân): ${O.sta.map(x=>esc(x.n)+' – VĐL '+pf(x.v)+' · BQ '+pf(x.b)).join('; ')}</p>`:'');
- $('d3').innerHTML=(O.ind.length?`<table class="calc stack"><thead><tr><th>Cá nhân</th><th>Tổng % VĐL</th><th>Tổng % BQ</th><th>Gián tiếp qua</th><th>≥ 25%?</th></tr></thead><tbody>${O.ind.map(i=>{const h=i.v>=25||i.b>=25;return `<tr><td class="${h?'hit':''}">${esc(i.n)}</td><td class="n">${pf(i.v)}</td><td class="n">${pf(i.b)}</td><td>${esc(i.via.join('; '))||'—'}</td><td class="${h?'hit':''}">${h?'Có':'Không'}</td></tr>`}).join('')}</tbody></table>`:'<p class="hint">Chưa có cá nhân nào trong cơ cấu sở hữu.</p>')+stH;
+ const otH=O.oth.length?`<p class="hint">Cổ đông chưa xác định danh tính (không phải cá nhân, không cộng vào cá nhân nào, không xét tầng tiếp): ${O.oth.map(x=>esc(x.n)+' – '+pf(Math.max(x.v,x.b))).join('; ')}</p>`:'';const stH=otH+(O.sta.length?`<p class="hint">Phần vốn Nhà nước (không xét tầng tiếp, không phải cá nhân): ${O.sta.map(x=>esc(x.n)+' – VĐL '+pf(x.v)+' · BQ '+pf(x.b)).join('; ')}</p>`:'');
+ $('d3').innerHTML=(O.ind.length?`<table class="calc stack"><thead><tr><th>Cá nhân</th><th>Tổng % VĐL</th><th>Tổng % BQ</th><th>Đường dẫn sở hữu – tỷ lệ quy đổi (VĐL · BQ)</th><th>≥ 25%?</th></tr></thead><tbody>${O.ind.map(i=>{const h=i.v>=25||i.b>=25;return `<tr><td class="${h?'hit':''}">${esc(i.n)}</td><td class="n">${pf(i.v)}</td><td class="n">${pf(i.b)}</td><td class="d3p">${i.paths.map(x=>`${esc(x.p)}: VĐL ${pf(x.v)} · BQ ${pf(x.b)}`).join('<br>')}${i.paths.length>1?`<br><b>Cộng gộp ${i.paths.length} đường dẫn: VĐL ${pf(i.v)} · BQ ${pf(i.b)}</b>`:''}</td><td class="${h?'hit':''}">${h?'Có':'Không'}</td></tr>`}).join('')}</tbody></table>`:'<p class="hint">Chưa có cá nhân nào trong cơ cấu sở hữu.</p>')+stH;
  const G=OUT.G||[];$('e3t').innerHTML=`<table class="calc stack"><thead><tr><th>Thành viên nhóm</th><th>Tổng % VĐL</th><th>Tổng % BQ</th><th>≥ 25%?</th></tr></thead><tbody>${G.map(g=>{const h=g.v>=25||g.b>=25;return `<tr><td>${esc(g.mem.join(', '))}</td><td class="n">${pf(g.v)}</td><td class="n">${pf(g.b)}</td><td class="${h?'hit':''}">${h?'Có':'Không'}</td></tr>`}).join('')}</tbody></table>`;
  $('orgs')?.remove();$('inds')?.remove();
  document.body.insertAdjacentHTML('beforeend',`<datalist id="orgs">${O.orgs.map(o=>`<option value="${esc(o)}">`).join('')}</datalist><datalist id="inds">${O.ind.map(i=>`<option value="${esc(i.n)}">`).join('')}</datalist>`);
@@ -397,8 +452,8 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
  $('wl').innerHTML=warn.length?warn.map(w=>`<li class="${w.bad?'bad':''}">${esc(w.t)}</li>`).join(''):'<li>Không có.</li>';
  $('lg').innerHTML=(OUT.L||[]).map(x=>`<tr><td><b>${esc(x.c)}</b></td><td>${esc(x.a)}${x.k?`<br><span class="hint">→ ${esc(x.k.replace(/^→\s*/,''))}</span>`:''}</td></tr>`).join('')||'<tr><td>Chưa có bước nào.</td></tr>';
  OUT.res=res;OUT.warn=warn;OUT.st=st;OUT.done=done;
- gateD1();covD2();stopBox(O);f4Sel();
- {const e=$('e1list');if(e)e.textContent=O.ind.length?'Cá nhân trong Bảng D3: '+O.ind.map(i=>i.n+' ('+pf(Math.max(i.v,i.b))+')').join('; ')+'.':'Bảng D3 chưa có cá nhân nào.'}
+ gateD1();covD2();stopBox(O);f4Sel();f1SugR();
+ {const e=$('e1q');if(e){const ns=O.ind.map(i=>'<b>'+esc(i.n)+'</b>');e.innerHTML=ns.length>1?ns.slice(0,-1).join(', ')+' và '+ns[ns.length-1]+' có quan hệ gia đình với nhau không?':'Các cá nhân ở Bảng D3 có quan hệ gia đình với nhau không?'}}
  {const by={};S.r.d1.forEach(r=>{if(nm(r.owner))(by[1]=by[1]||new Set()).add(nm(r.owner))});S.r.d2.forEach(r=>{if(nm(r.owner)){const l=r.lv||2;(by[l]=by[l]||new Set()).add(nm(r.owner))}});
   const st=[...layers().values()].filter(o=>stopOf(o.n).ok).map(o=>o.n),ls=Object.keys(by).sort((a,b)=>a-b);
   $('eown').textContent=ls.length?'Chủ sở hữu cần xét ở E3–E5 (từ D1, D2): '+ls.map(l=>[...by[l]].join(', ')+' (tầng '+l+')').join('; ')+'.'+(st.length?' Không gồm cổ đông của tổ chức đã dừng truy: '+st.join(', ')+'.':''):''}
@@ -407,9 +462,9 @@ function run(){autoD4();if(syncD2()||($('tb-d2')&&$('tb-d2').dataset.lsig!==lsig
  hsMark();
 }
 
-document.addEventListener('input',ev);document.addEventListener('change',ev);
-function layers(){const L=new Map();S.r.d1.forEach(r=>{if(r.type==='Tổ chức'&&nm(r.owner)&&!isKH(r.owner)&&!L.has(key(r.owner)))L.set(key(r.owner),{n:nm(r.owner),l:2})});
- for(let it=0;it<30;it++){let ch=false;S.r.d2.forEach(r=>{if(r.type!=='Tổ chức'||!nm(r.owner)||isKH(r.owner))return;const p=L.get(key(r.owned)),lv=(p?p.l:(r.lv||2))+1,k=key(r.owner),c=L.get(k);if(!c||c.l>lv){L.set(k,{n:nm(r.owner),l:lv});ch=true}});if(!ch)break}return L}
+document.addEventListener('input',ev);document.addEventListener('change',ev);$('stopbox')?.addEventListener('focusout',()=>setTimeout(()=>{if(!$('stopbox').contains(document.activeElement))run()},0));
+function layers(){const L=new Map();S.r.d1.forEach(r=>{if(isOrg(r.type)&&nm(r.owner)&&!isKH(r.owner)&&!L.has(key(r.owner)))L.set(key(r.owner),{n:nm(r.owner),l:2})});
+ for(let it=0;it<30;it++){let ch=false;S.r.d2.forEach(r=>{if(!isOrg(r.type)||!nm(r.owner)||isKH(r.owner))return;const p=L.get(key(r.owned)),lv=(p?p.l:(r.lv||2))+1,k=key(r.owner),c=L.get(k);if(!c||c.l>lv){L.set(k,{n:nm(r.owner),l:lv});ch=true}});if(!ch)break}return L}
 function syncD2(){own();const L=layers();let ch=false;const n0=S.r.d2.length;
  S.r.d2=S.r.d2.filter(r=>!(r.auto&&!nm(r.owner)&&num(r.pct)==null&&(!L.has(key(r.owned))||stopOf(r.owned).ok)));if(S.r.d2.length!==n0)ch=true;
  S.r.d2.forEach(r=>{const o=L.get(key(r.owned));const lv=o?o.l:(r.lv||2);if(r.lv!==lv&&(o||!r.lv)){r.lv=lv;ch=true}});
@@ -418,11 +473,15 @@ function syncD2(){own();const L=layers();let ch=false;const n0=S.r.d2.length;
  if(!S.r.d2.some(r=>(r.lv||2)===2))S.r.d2.push({type:'Cá nhân',lv:2});return ch}
 function tbD2(){const el=$('tb-d2'),t=T.d2,Lm=layers(),rows=S.r.d2.map((r,i)=>({r,i})),mx=Math.max(2,...S.r.d2.map(r=>r.lv||2),...[...Lm.values()].map(o=>o.l));let h='';
  for(let l=2;l<=mx;l++){const rs=rows.filter(x=>(x.r.lv||2)===l),og=[...Lm.values()].filter(o=>o.l===l).map(o=>o.n);if(!rs.length&&!og.length&&l>2)continue;
-  h+=`<div class="lay"><p style="margin:12px 0 4px"><b>Tầng ${l}</b> – Ai sở hữu các tổ chức ở ${l===2?'D1 (tầng 1)':'tầng '+(l-1)}?</p><div class="cov" id="cov-${l}"></div><table class="stack"><thead><tr>${t.c.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>${rs.map(({r,i})=>`<tr>${t.c.map(([c,,ty,op])=>{const a=`data-t="d2" data-i="${i}" data-c="${c}"`;
-   if(c==='owned'){const ops=og.slice();if(nm(r.owned)&&!ops.some(o=>key(o)===key(r.owned)))ops.push(nm(r.owned));return `<td><select ${a}><option value="">— chọn tổ chức —</option>${ops.map(o=>`<option value="${esc(o)}" ${key(o)===key(r.owned)?'selected':''}>${esc(o)}</option>`).join('')}</select></td>`}
-   return ty==='s'?`<td><select ${a}>${op.map(o=>`<option ${r[c]===o?'selected':''}>${o}</option>`).join('')}</select></td>`:ty==='n'?`<td><span class="pc"><input ${a} value="${esc(r[c])}" data-pct="1" inputmode="decimal"><i>%</i></span></td>`:c==='nat'&&r.type==='Nhóm cổ đông khác'?`<td><input ${a} value="" disabled placeholder="Không áp dụng"></td>`:`<td><input ${a} value="${esc(r[c])}"></td>`}).join('')}<td><button type="button" class="x" data-del="d2:${i}" aria-label="Xóa dòng">✕</button></td></tr>`).join('')}</tbody></table><button type="button" data-add="d2:${l}">+ Thêm dòng tầng ${l}</button></div>`}
+  h+=`<div class="lay"><p style="margin:12px 0 4px"><b>Tầng ${l}</b> – Ai sở hữu các tổ chức/thỏa thuận pháp lý ở ${l===2?'D1 (tầng 1)':'tầng '+(l-1)}?</p><div class="cov" id="cov-${l}"></div><table class="stack"><thead><tr>${t.c.map(c=>`<th data-h="${c[0]}">${c[1]}</th>`).join('')}<th data-h="x"></th></tr></thead><tbody>${rs.map(({r,i})=>{const a=c=>`data-t="d2" data-i="${i}" data-c="${c}"`,grp=r.type==='Nhóm cổ đông khác';return `<tr>${t.c.map(([c,,ty,op])=>{
+   if(c==='owned'){const ops=og.slice();if(nm(r.owned)&&!ops.some(o=>key(o)===key(r.owned)))ops.push(nm(r.owned));return `<td><select ${a(c)}><option value="">— chọn tổ chức —</option>${ops.map(o=>`<option value="${esc(o)}" ${key(o)===key(r.owned)?'selected':''}>${esc(o)}</option>`).join('')}</select></td>`}
+   if(c==='type')return `<td><select ${a(c)}>${op.map(o=>`<option value="${esc(o)}" ${r.type===o?'selected':''}>${esc(LBL[o]||o)}</option>`).join('')}</select></td>`;
+   if(c==='nat')return grp?`<td><input ${a(c)} value="" disabled placeholder="Không áp dụng"></td>`:`<td><select ${a(c)}>${op.map(o=>`<option ${r.nat===o?'selected':''}>${o}</option>`).join('')}</select></td>`;
+   if(c==='pct')return `<td><span class="pc"><input ${a(c)} value="${esc(r.pct)}" data-pct="1" inputmode="decimal"><i>%</i></span></td>`;
+   if(c==='bq')return `<td><span class="pc"><input ${a(c)} value="${esc(r.bq)}" data-pct="1" inputmode="decimal" placeholder="Bằng % VĐL" title="Để trống: tính bằng % VĐL. Nhập số: tính theo tỷ lệ đã nhập."><i>%</i></span></td>`;
+   return `<td><input ${a(c)} value="${esc(r[c])}"${grp?` placeholder="${OTHN}"`:''}></td>`}).join('')}<td><button type="button" class="x" data-del="d2:${i}" aria-label="Xóa dòng">✕</button></td></tr>`}).join('')}</tbody></table><button type="button" data-add="d2:${l}">+ Thêm dòng tầng ${l}</button></div>`}
  el.innerHTML=h;el.dataset.lsig=lsig();covD2()}
-let EFF={};
+let EFF={},PEND={},CYC=[];
 function eRel(n){const v=S.v,k=key(n),t=['e3a','e3b','e4a','e4b','e5a','e5b'].filter(x=>v[x.slice(0,2)]==='y').map(x=>key(v[x])).filter(Boolean);return t.some(x=>x.includes(k)||k.includes(x))}
 const SQ=[['q1',(x,p,a,c)=>`Cổ đông của ${x} có ai trùng với ${a} không?`],['q2',(x,p,a,c)=>`Cổ đông của ${x} có quan hệ gia đình (vợ/chồng, cha mẹ, con, anh chị em ruột, anh chị em vợ/chồng) với ${c} không?`],['q3',(x,p,a,c)=>`Cổ đông của ${x} có thỏa thuận (cùng biểu quyết, ủy quyền, hợp tác, chuyển nhượng) với ${a} không?`],['q4',(x,p,a,c)=>`${x} hoặc cổ đông của ${x} có đứng tên hộ, ủy quyền biểu quyết hoặc được tài trợ vốn để sở hữu ${p} không?`]];
 function parOf(n){const k=key(n),ps=[...new Set(S.r.d2.filter(r=>key(r.owner)===k&&nm(r.owned)).map(r=>nm(r.owned)))];if(S.r.d1.some(r=>key(r.owner)===k))ps.push('KH');return ps.join(', ')||'KH'}
@@ -430,39 +489,66 @@ function othL(n,ind){const k=key(n),par=new Set(S.r.d2.filter(r=>key(r.owner)===
 function othOf(n,ind){const xs=othL(n,ind);if(!xs.length)return ind?'cá nhân sở hữu khác của KH':'chủ sở hữu khác của KH';const t=xs.length>8?xs.slice(0,8).join(', ')+' và các chủ sở hữu khác':xs.join(', ');return t}
 function stopRaw(n){return (S.v.stops||{})[key(n)]||{}}
 function qSt(n){const q=stopRaw(n).q||{};if(eRel(n))return 'rel';if(SQ.some(x=>q[x[0]]==='y'))return 'yes';if(SQ.every(x=>q[x[0]]==='n'))return 'no';return 'inc'}
-function sugg(n){const e=EFF[key(n)];return !!e&&Math.max(e.v,e.b)<25-1e-9&&qSt(n)==='no'}
-function stopOf(n){const r=stopRaw(n);return {...r,ok:!!r.ok&&sugg(n)}}
+function sugg(n){const p=PEND[key(n)];return !!p&&!!p.can}
+function stopOf(n){const r=stopRaw(n),p=PEND[key(n)];return {...r,why:p?whyT(p):'',ok:!!r.ok&&!!p&&!!p.allow&&okB(r)}}
 function rerD2(){const a=document.activeElement,ds=a?.dataset||{},sel=ds.t==='d2'?`[data-t="d2"][data-i="${ds.i}"][data-c="${ds.c}"]`:'',pos=a?.selectionStart;tbl('d2');if(sel){const n=document.querySelector(sel);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}}
-function stopBox(O){const el=$('stopbox');if(!el)return;const us=O.unres,sig=JSON.stringify([us.map(u=>[u.n,Math.round(Math.max(u.v,u.b)*100),stopRaw(u.n),eRel(u.n)]),0]);
- if(el.dataset.sig===sig)return;if(el.contains(document.activeElement)&&document.activeElement.type==='text')return;el.dataset.sig=sig;
+function stopBox(O){const el=$('stopbox');if(!el)return;const ps=O.pend,cs=O.cyc,sig=JSON.stringify([ps.map(p=>[p.n,Math.round(p.ev*100),Math.round(p.eb*100),p.dv,p.db,p.can,p.allow,stopRaw(p.n),eRel(p.n)]),cs.map(c=>[c.p,stopRaw(c.n)]),O.stopAgg]);
+ if(el.dataset.sig===sig)return;const ae=document.activeElement;if(el.contains(ae)&&(ae.type==='text'||ae.type==='date'))return;el.dataset.sig=sig;
  const rad=(nmA,val)=>['y','n'].map(x=>`<label><input type="radio" name="${nmA}" value="${x}" ${val===x?'checked':''}>${x==='y'?'Có':'Không'}</label>`).join('');
- const lo=us.filter(u=>Math.max(u.v,u.b)<25),hi=us.filter(u=>Math.max(u.v,u.b)>=25);
- el.innerHTML=us.length?`<div class="stopw"><p style="margin:0 0 6px"><b>Câu hỏi dừng truy – tổ chức chưa truy đến cá nhân</b></p>
-
- ${lo.map(u=>{const r=stopRaw(u.n),q=r.q||{},k=esc(key(u.n)),qs=qSt(u.n),g=sugg(u.n);
-  const msg=qs==='rel'?'<span class="bad">Tổ chức là một bên khai tại E3–E5 → kê tiếp tầng sau.</span>':qs==='yes'?'<span class="bad">Có quan hệ/dấu hiệu → kê tiếp tầng sau.</span>':qs==='inc'?'<span class="hint">Trả lời đủ các câu hỏi để xem gợi ý.</span>':'<span class="ok">Gợi ý: dừng truy.</span>';
-  return `<div class="stoprow"><p style="margin:6px 0 2px"><b>${esc(u.n)}</b> – tối đa ${pf(Math.max(u.v,u.b))} KH</p>${SQ.map(([qk,qf])=>`<div class="sq"><p style="margin:0">${qf('<b>'+esc(u.n)+'</b>',esc(parOf(u.n)),'<b>'+esc(othOf(u.n))+'</b>','<b>'+esc(othOf(u.n,1))+'</b>')}</p><div class="yn">${rad(`sq-${k}-${qk}`,q[qk]).replace(/<input /g,`<input data-stop="${k}" data-f="${qk}" `)}</div></div>`).join('')}
-  <p style="margin:4px 0">${msg}</p><label class="ck"><input type="checkbox" data-stop="${k}" data-f="ok" ${r.ok&&g?'checked':''} ${g?'':'disabled'}> Dừng truy <b>${esc(u.n)}</b></label>${r.ok&&g?`<input data-stop="${k}" data-f="why" value="${esc(r.why)}" placeholder="Lý do, người quyết định">`:''}</div>`}).join('')}
- ${hi.map(u=>{const r=stopRaw(u.n),k=esc(key(u.n));return `<div class="stoprow"><p style="margin:6px 0 2px"><b>${esc(u.n)}</b> – tối đa ${pf(Math.max(u.v,u.b))} KH (≥ 25%): bắt buộc kê tiếp tầng sau.</p><label class="ck"><input type="checkbox" data-stop="${k}" data-f="na" ${r.na?'checked':''}> Không thu thập được thông tin chủ sở hữu → tham vấn BP.PCRT</label></div>`}).join('')}</div>`:''}
+ const fld=(k,f,lb,val,tp)=>`<div><label>${lb}</label><input type="${tp||'text'}" data-stop="${k}" data-f="${f}" value="${esc(val)}" aria-label="${lb}"></div>`;
+ el.innerHTML=ps.length||cs.length?`<div class="stopw"><p style="margin:0 0 2px"><b>Nhánh chưa truy xét – tổ chức/thỏa thuận pháp lý chưa xác định được chủ sở hữu cuối cùng (${ps.length})</b> <button type="button" class="hbtn" data-help="REG" aria-expanded="${HCUR==='REG'}" aria-controls="hmsg">? Hướng dẫn</button></p><p class="hint" style="margin:0 0 6px">Các nhánh đã chọn dừng truy (cộng gộp): ${pv2(O.stopAgg.v,O.stopAgg.b)}.</p>
+ ${ps.map(p=>{const r=stopRaw(p.n),q=r.q||{},k=esc(key(p.n)),qs=qSt(p.n),lo=Math.max(p.ev,p.eb)<25-1e-9,so=stopOf(p.n).ok,cn=okC(r);
+  const sg=p.sug,oV=O.stopAgg.v-(p.allow?p.ev:0),oB=O.stopAgg.b-(p.allow?p.eb:0),hasO=oV>1e-9||oB>1e-9;
+  const prop=sg?`<p class="prop ok"><b>Đề xuất dừng truy</b> – ${esc(hypT(p))}${hasO?`; cộng cả các nhánh khác đã chọn dừng truy: tối đa ${pv2(oV+p.ev,oB+p.eb)}`:''} (dưới 25%) → không thể là CSHHL theo tiêu chí sở hữu.</p><p class="hint" style="margin:0">Với giả sử cá nhân đó không có quan hệ (gia đình, thỏa thuận, đứng tên hộ, tài trợ vốn…) với các cá nhân khác – xác nhận bằng các câu hỏi dừng truy.</p>`
+   :lo?`<p class="prop bad"><b>Không đề xuất dừng truy</b> – ${esc(hypT(p))}; cộng cả các nhánh đã chọn dừng truy: tối đa ${pv2(oV+p.ev,oB+p.eb)} (từ 25% trở lên, giả sử cùng một cá nhân sở hữu các nhánh này) → kê tiếp tầng sau.</p>`
+   :`<p class="prop bad"><b>Không đề xuất dừng truy</b> – ${esc(hypT(p))} (từ 25% trở lên) → cá nhân đó có thể là CSHHL: kê tiếp tầng sau.</p>`;
+  const msg=!sg?'':qs==='rel'?'<span class="bad">Tổ chức là một bên khai tại E3–E5 → không dừng truy, kê tiếp tầng sau.</span>':qs==='yes'?`<span class="bad">Đã trả lời "Có" ở câu hỏi dừng truy → tiếp tục kê khai chủ sở hữu.</span> <button type="button" class="mini" data-sqreset="${k}">Trả lời lại</button>`:qs==='inc'?`<button type="button" class="mini sqb" data-sq="${k}">Trả lời câu hỏi dừng truy</button>`:'';
+  return `<div class="stoprow"><p style="margin:6px 0 2px"><b>${esc(p.n)}</b> <span class="chip ${so?'ok':'miss'}">${so?'Đã dừng truy':cn?'Không xác định được':'Chưa xử lý'}</span></p>
+  <p class="hint" style="margin:0">${p.none?'Chưa kê chủ sở hữu':'Đã kê VĐL '+pf(p.dv)+' · BQ '+pf(p.db)+' (còn thiếu VĐL '+pf(p.mv)+' · BQ '+pf(p.mb)+')'} · Tổ chức quy đổi về KH: VĐL ${pf(p.v)} · BQ ${pf(p.b)} · <b>Phần chưa xác định quy đổi về KH: VĐL ${pf(p.ev)} · BQ ${pf(p.eb)}</b></p>
+  ${prop}
+  ${msg?`<p style="margin:4px 0">${msg}</p>`:''}
+  ${so?'':`<label class="ck"><input type="checkbox" data-stop="${k}" data-f="na" ${r.na?'checked':''}> Không xác định được chủ sở hữu của <b>${esc(p.n)}</b> (không thu thập được thông tin)</label>${r.na?`<div class="g2c"><div><label>Lý do (bắt buộc)</label><select data-stop="${k}" data-f="naWhy" aria-label="Lý do không xác định được"><option value="">— chọn lý do —</option>${NAR.map(x=>`<option ${r.naWhy===x?'selected':''}>${x}</option>`).join('')}</select></div>${r.naWhy==='Khác'?fld(k,'naOther','Ghi rõ lý do (bắt buộc)',r.naOther):''}</div>${okC(r)?'<p class="prop bad" style="font-weight:normal"><b>Không xác định được</b> – phần này chưa biết chủ sở hữu, có thể từ 25% trở lên → kết quả theo tiêu chí (a) không đầy đủ; công cụ chuyển xét tiêu chí (b), (c) và ghi chú trên kết quả.</p>':''}`:''}`}
+  ${r.ok?`<label class="ck"><input type="checkbox" data-stop="${k}" data-f="ok" ${r.ok?'checked':''} ${p.can||r.ok?'':'disabled'}> Dừng truy ${p.none?'':'phần còn lại của '}<b>${esc(p.n)}</b></label>${r.ok?`<p class="prop ok" style="font-weight:normal"><b>Kết luận: dừng truy</b> – ${esc(whyT(p))}.</p>${!p.allow?'<p class="bad" style="margin:2px 0">Chưa đủ điều kiện dừng truy (xem trên) – bỏ chọn, kê tiếp hoặc tham vấn.</p>':''}`:''}`:''}</div>`}).join('')}
+ ${cs.map(c=>{const r=stopRaw(c.n),k=esc(key(c.n));return `<div class="stoprow"><p style="margin:6px 0 2px"><b>Sở hữu vòng tròn:</b> ${esc(c.p)} <span class="chip ${okY(r)?'ok':'miss'}">${okY(r)?'Đã xác nhận':'Chưa xác nhận'}</span></p><p class="hint" style="margin:0">Tỷ lệ quay vòng quy đổi về KH: VĐL ${pf(c.v)} · BQ ${pf(c.b)} – phần này không được tự động bỏ qua.</p><label class="ck"><input type="checkbox" data-stop="${k}" data-f="cy" ${r.cy?'checked':''}> Đã rà soát cấu trúc vòng tròn, xác nhận đã xác định đầy đủ chủ sở hữu</label>${r.cy?`<div class="g2c">${fld(k,'cyNote','Giải thích cấu trúc, tài liệu, người xác nhận (bắt buộc)',r.cyNote)}</div>`:''}</div>`}).join('')}</div>`:''}
 function covD2(){const Lm=layers();document.querySelectorAll('[id^="cov-"]').forEach(c=>{const l=+c.id.slice(4),og=[...Lm.values()].filter(o=>o.l===l);
  if(!og.length){c.innerHTML='<span class="hint">Chưa có tổ chức nào ở tầng trước.</span>';return}
- let ok=0;const ch=og.map(o=>{const rs=S.r.d2.filter(r=>key(r.owned)===key(o.n)&&(nm(r.owner)||num(r.pct)!=null)),sm=rs.reduce((a,r)=>a+(num(r.pct)??0),0),st=stopOf(o.n).ok&&!rs.length?'stop':!rs.length?'miss':Math.abs(sm-100)<0.0001?'ok':sm>100?'over':'part';if(st==='ok'||st==='stop')ok++;
-  return `<span class="chip ${st}">${st==='ok'?'✓ ':''}${esc(o.n)}: ${st==='stop'?'dừng truy (đã xác nhận)':!rs.length?(sugg(o.n)?'chưa kê – gợi ý dừng truy':'chưa kê'):'đã kê '+pf(sm)+(st==='over'?' – vượt 100%':st==='part'?' – còn thiếu '+pf(100-sm):'')}${st==='stop'?'':st==='ok'?'':` <button type="button" class="mini" data-add2="${l}|${esc(o.n)}">+ Kê</button>`}</span>`});
- c.innerHTML=`<p class="hint" style="margin:0 0 4px">Đã kê đủ ${ok}/${og.length} tổ chức của ${l===2?'tầng 1':'tầng '+(l-1)}:</p>${ch.join('')}`})
+ let ok=0;const rows=og.map(o=>{const k=key(o.n),rs=S.r.d2.filter(r=>key(r.owned)===k&&(nm(r.owner)||num(r.pct)!=null)),sv=rs.reduce((a,r)=>a+(num(r.pct)??0),0),sb=rs.reduce((a,r)=>a+(bq2Of(r)??0),0),e=EFF[k],sr=stopRaw(o.n),cy=CYC.some(x=>key(x.n)===k);
+  const over=sv>100.0001||sb>100.0001,full=sv>=99.9999&&sb>=99.9999,so=stopOf(o.n).ok;
+  const pd=PEND[k],sg=pd&&pd.sug?' – đề xuất dừng truy':'';const st=over?['bad','Lỗi: tổng vượt 100%']:full?['okc','Đủ 100%']:so?['','Dừng truy']:pd&&sr.ok&&pd.allow?['bad','Kết luận dừng truy – ghi tài liệu, người xác nhận']:okC(sr)?['','Không xác định được']:!rs.length?['bad','Chưa kê'+sg]:['bad','Kê chưa đủ'+sg];if(st[0]!=='bad')ok++;
+  return `<tr><td>${esc(o.n)}${cy?' <span class="bad">(vòng tròn)</span>':''}</td><td class="n">${pf(sv)}</td><td class="n">${pf(Math.max(0,100-sv))}</td>${bqAny(rs)?`<td class="n">${pf(sb)}</td><td class="n">${pf(Math.max(0,100-sb))}</td>`:'<td class="n hint">= VĐL</td><td class="n hint">= VĐL</td>'}<td class="n">${e?'VĐL '+pf(e.v)+' · BQ '+pf(e.b):'—'}</td><td class="${st[0]}">${st[1]}</td><td class="acts">${full||over||so?'':`<button type="button" class="mini" data-add2="${l}|${esc(o.n)}">+ Kê</button>`}${pd&&!so&&!(sr.ok&&pd.allow)&&!okC(sr)&&qSt(o.n)!=='yes'?(()=>{const q=qSt(o.n),en=pd.sug&&q!=='rel',ti=en?'Trả lời câu hỏi dừng truy':q==='rel'?'Tổ chức là một bên tại E3–E5 – không dừng truy':hypT(pd)+' – từ 25% trở lên (cộng cả các nhánh đã dừng truy), không thể dừng truy';return `<button type="button" class="mini sqb" data-sq="${esc(k)}" ${en?'':'disabled'} title="${esc(ti)}">Đề xuất dừng truy</button>`})():''}</td></tr>`});
+ c.innerHTML=`<p class="hint" style="margin:0 0 4px">Kiểm tra từng tổ chức của ${l===2?'tầng 1':'tầng '+(l-1)} – đã xử lý ${ok}/${og.length}:</p><table class="covt stack"><thead><tr><th>Tổ chức</th><th>Đã kê % VĐL</th><th>Còn thiếu</th><th>Đã kê % BQ</th><th>Còn thiếu</th><th>Quy đổi về KH</th><th>Trạng thái</th><th></th></tr></thead><tbody>${rows.join('')}</tbody></table>`})
  const sumX=(n,ex)=>S.r.d2.reduce((a,r,i)=>a+(i!==ex&&key(r.owned)===key(n)?num(r.pct)??0:0),0);
  const hasOwn=n=>S.r.d2.some(r=>key(r.owned)===key(n)&&nm(r.owner)),dn=(n,ex)=>sumX(n,ex)>=99.9999||(stopOf(n).ok&&!hasOwn(n));
- document.querySelectorAll('#tb-d2 tbody tr').forEach(tr=>{const sel=tr.querySelector('select[data-c=owned]');if(!sel)return;const i=+sel.dataset.i,r=S.r.d2[i]||{},l=r.lv||2,og=[...Lm.values()].filter(o=>o.l===l);
+ document.querySelectorAll('#tb-d2 table:not(.covt) tbody tr').forEach(tr=>{const sel=tr.querySelector('select[data-c=owned]');if(!sel)return;const i=+sel.dataset.i,r=S.r.d2[i]||{},l=r.lv||2,og=[...Lm.values()].filter(o=>o.l===l);
   [...sel.options].forEach(o=>{if(o.value)o.disabled=o.value!==sel.value&&dn(o.value,i)});
   const emp=!nm(r.owner)&&num(r.pct)==null,full=nm(r.owned)?dn(r.owned,i):og.length>0&&og.every(o=>dn(o.n,i));const off=!!(emp&&full);
   tr.querySelectorAll('input,select').forEach(x=>x.disabled=off||(x.dataset.c==='nat'&&r.type==='Nhóm cổ đông khác'));tr.classList.toggle('off',off);
   tr.title=off?(nm(r.owned)&&stopOf(r.owned).ok?'Đã xác nhận dừng truy tổ chức này – xóa dòng này':'Tổ chức đã kê đủ 100% – xóa dòng này'):''});
  document.querySelectorAll('#tb-d2 [data-add^="d2:"]').forEach(b=>{const l=+b.dataset.add.split(':')[1],og=[...Lm.values()].filter(o=>o.l===l);const all=og.length>0&&og.every(o=>dn(o.n,-1));b.disabled=all;b.textContent=all?`Tầng ${l} đã kê đủ – không thêm dòng`:`+ Thêm dòng tầng ${l}`})}
-function gateD1(){const sum=S.r.d1.reduce((a,r)=>a+(num(r.vdl)??0),0),full=sum>=99.9999,el=$('tb-d1');if(!el)return;
- el.querySelectorAll('tbody tr').forEach((tr,i)=>{const r=S.r.d1[i]||{},emp=!nm(r.owner)&&num(r.vdl)==null&&num(r.bq)==null;tr.querySelectorAll('input,select').forEach(x=>x.disabled=(full&&emp)||(x.dataset.c==='nat'&&r.type==='Nhóm cổ đông khác'))});
- const b=el.querySelector('[data-add]');if(b)b.disabled=full;let m=el.querySelector('.full');if(!m){m=document.createElement('p');m.className='hint full';el.appendChild(m)}
- m.textContent=sum>100.0001?'':full?'Tổng % VĐL đã đủ 100% – không kê thêm cổ đông/thành viên.':'';m.style.color='';
- if(sum>100.0001){m.textContent='Tổng % VĐL vượt 100% ('+pf(sum)+') – sửa lại tỷ lệ.';m.style.color='var(--bad)'}}
+function gateD1(){const el=$('tb-d1');if(!el)return;const t1=d1Tot(),sum=t1.v,full=sum>=99.9999;
+ el.querySelectorAll('tbody tr').forEach((tr,i)=>{const r=S.r.d1[i]||{},emp=!nm(r.owner)&&num(r.vdl)==null&&num(r.bq)==null;tr.querySelectorAll('input,select').forEach(x=>x.disabled=(full&&emp)||((x.dataset.c==='nat'||x.dataset.c==='natc')&&r.type==='Nhóm cổ đông khác'))});
+ const b=el.querySelector('[data-add]');if(b)b.disabled=full;const m=$('d1sum');if(!m)return;
+ const ln=(lab,s,ex)=>{const over=s>100.0001;return `<p class="d1s${over?' bad':''}">${lab}: <b>${pf(s)}</b> · Còn thiếu: <b>${pf(Math.max(0,100-s))}</b>${over?' – <b>Lỗi: tổng vượt 100%, sửa lại tỷ lệ.</b>':ex}</p>`};
+ m.innerHTML=ln('Tổng % VĐL',sum,full?' – đã đủ 100%, không kê thêm cổ đông/thành viên.':'')+(bqNA()?'<p class="d1s hint">% CP có quyền biểu quyết: không áp dụng (Công ty TNHH).</p>':(bqAny(S.r.d1)?ln('Tổng % CP có quyền BQ',t1.b,''):''))}
 function cleanPct(t){let v=t.value.replace(/[^\d.,]/g,'');const m=v.match(/^(\d*)([.,]?)(\d*)/);v=m?m[1]+m[2]+m[3].slice(0,4):'';if(num(v)>100)v='100';if(v!==t.value)t.value=v}
+// ===== F1: người đề cử/bổ nhiệm là cá nhân → gợi ý tiêu chí (b) =====
+const ORGX=/đhđcđ|đại hội|hđqt|hđtv|hội đồng|\bban\b|công ty|\bcty\b|ctcp|tnhh|tập đoàn|ngân hàng|ubnd|ủy ban|(^|\s)bộ(\s|$)|nhà nước|chủ sở hữu|tổ chức|(^|\s)quỹ(\s|$)|cổ đông|đại diện vốn|scic/i;
+const f2A=(mk)=>{let r=S.r.f2.find(x=>x.issue===F2I[0]);if(!r&&mk){r={issue:F2I[0]};S.r.f2.unshift(r)}return r};
+function f1Sug(){const O=OUT&&OUT.O||own(),orgs=new Set(S.r.d1.concat(S.r.d2).filter(r=>r.type!=='Cá nhân'&&nm(r.owner)).map(r=>key(r.owner))),inds=new Set(O.ind.map(i=>key(i.n)));
+ const f2p=new Set(String((f2A()||{}).person||'').split(';').map(key).filter(Boolean)),G=new Map();
+ S.r.f1.forEach(r=>{const bys=String(r.by||'').split(';').map(nm).filter(Boolean),ns=String(r.name||'').split(';').map(nm).filter(Boolean);if(!bys.length||!ns.length)return;
+  const top=/chủ tịch|giám đốc/i.test(r.pos),mem=/^thành viên/i.test(r.pos);
+  bys.forEach(b=>{const k=key(b),g=G.get(k)||{n:b,ind:!orgs.has(k)&&!ORGX.test(b),pos:[],strong:false,inD3:inds.has(k),done:f2p.has(k)};
+   g.pos.push(r.pos+': '+ns.join(', '));if(top||(mem&&bys.length===1))g.strong=true;G.set(k,g)})});
+ return [...G.values()]}
+function f1SugR(){const el=$('f1sug');if(!el)return;const L=f1Sug();
+ el.innerHTML=L.length?`<div class="stopw"><p style="margin:0 0 4px"><b>Người đề cử/bổ nhiệm</b> – chỉ cá nhân mới được xác nhận đưa vào F2 (tiêu chí b)</p>${L.map(g=>{const pos=esc(g.pos.join('; '));
+  if(!g.ind)return `<div class="stoprow"><p style="margin:2px 0"><b>${esc(g.n)}</b> <span class="chip">Cơ quan/tổ chức</span></p><p class="hint" style="margin:0">${pos} – đề cử/bổ nhiệm theo cơ quan, tổ chức → không xét quyền kiểm soát cá nhân.</p><button type="button" class="mini" disabled>Xác nhận đưa vào F2</button></div>`;
+  const note=(g.strong?`<p class="prop ok" style="font-weight:normal"><b>Đề xuất CSHHL theo (b)</b> – cá nhân đề cử/bổ nhiệm vị trí then chốt (Chủ tịch, GĐ/TGĐ hoặc toàn bộ thành viên HĐQT/HĐTV đã kê) → có quyền bổ nhiệm, miễn nhiệm.</p>`:`<p class="prop bad" style="font-weight:normal"><b>Cần kiểm tra</b> – cá nhân chỉ đề cử/bổ nhiệm một phần; nếu quyết định được đa số thành viên HĐQT/HĐTV, Chủ tịch hoặc GĐ/TGĐ thì xác nhận đưa vào F2.</p>`)+(g.inD3?'':'<p class="hint" style="margin:0">Cá nhân không có trong cơ cấu sở hữu (Bảng D3) → kiểm tra thêm F3 (chi phối thực tế), E3 (đứng tên hộ).</p>');
+  return `<div class="stoprow"><p style="margin:2px 0"><b>${esc(g.n)}</b> <span class="chip ${g.done?'ok':'miss'}">${g.done?'Đã xác nhận – có ở F2':'Cá nhân – chưa xác nhận'}</span></p><p class="hint" style="margin:0">Đề cử/bổ nhiệm: ${pos}</p>${note}${g.done?'':`<button type="button" class="mini sqb" data-f1ok="${esc(g.n)}">Xác nhận đưa vào F2</button>`}</div>`}).join('')}</div>`:''}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-f1ok]');if(!b)return;const g=f1Sug().find(x=>key(x.n)===key(b.dataset.f1ok));if(!g||!g.ind)return;
+ const r=f2A(1);const cur=String(r.person||'').split(';').map(nm).filter(Boolean);if(!cur.some(x=>key(x)===key(g.n)))cur.push(g.n);r.person=cur.join('; ');tbl('f2');run();
+ showMsg('Đã đưa vào F2 – '+g.n,'Đã ghi <b>'+esc(g.n)+'</b> vào F2, dòng "Bổ nhiệm, miễn nhiệm…" → CSHHL theo tiêu chí (b). Muốn bỏ thì xóa tên ở ô F2.')});
 function f4Opts(){const m=new Map(),pr=p=>/pháp luật/i.test(p)?0:/chủ tịch/i.test(p)?1:/giám đốc/i.test(p)?2:3;
  S.r.f1.forEach(r=>String(r.name||'').split(';').map(nm).filter(Boolean).forEach(n=>{const k=key(n),o=m.get(k)||{n,pos:[],sr:false,p:9};o.pos.push(r.pos);o.p=Math.min(o.p,pr(r.pos));if(r.sr==='Có')o.sr=true;m.set(k,o)}));
  const dr=S.v.d4==='y'?String(S.v.d4rep||'').split(';').map(key).filter(Boolean):[];m.forEach((o,k)=>{if(dr.some(x=>x===k))o.sr=true});
@@ -471,11 +557,10 @@ function f4Sel(){const el=$('f4sel'),ti=$('f4n');if(!el)return;const os=f4Opts()
  if(el.dataset.sig!==sig&&document.activeElement!==el){el.dataset.sig=sig;let sug=false;
   el.innerHTML='<option value="">— chọn —</option>'+os.map(o=>{const g=!o.sr&&o.p===0&&!sug;if(g)sug=true;return `<option value="${esc(o.n)}" ${o.sr?'disabled':''} ${hit&&key(o.n)===key(hit.n)?'selected':''}>${esc(o.n)} – ${esc(o.pos.join(', '))}${o.sr?' (đại diện vốn NN – không chọn)':g?' (gợi ý)':''}</option>`}).join('')+`<option value="__o" ${other?'selected':''}>Người khác – nhập tên</option><option value="__na" ${S.v.f4na?'selected':''}>Không xác định được – tham vấn BP.PCRT</option>`}
  ti.hidden=!other}
-function ev(e){const t=e.target;if((t.dataset.t==='d1'||t.dataset.t==='d2')&&t.dataset.c==='type'){const k=t.dataset.t,i=t.dataset.i,r=S.r[k][+i];r.type=t.value;if(t.value==='Nhóm cổ đông khác'){r.nat='';if(!nm(r.owner))r.owner='Cổ đông khác (nhỏ lẻ)'}setTimeout(()=>{tbl(k);run();document.querySelector(`select[data-t="${k}"][data-i="${i}"][data-c="type"]`)?.focus()},0)}if(t.id==='f4sel'){S.v.f4na=t.value==='__na'?1:0;if(S.v.f4na){S.v.f4other=0;S.v.f4n=''}else if(t.value==='__o'){S.v.f4other=1;if(f4Opts().some(o=>key(o.n)===key(S.v.f4n)))S.v.f4n=''}else{S.v.f4other=0;S.v.f4n=t.value;const o=f4Opts().find(x=>key(x.n)===key(t.value));if(o&&(!nm(S.v.f4p)||S.v.f4pAuto)){S.v.f4p=o.pos.join(', ');S.v.f4pAuto=1}}fill();run();return}if(t.dataset.k==='f4p')delete S.v.f4pAuto;if(t.dataset.k==='a2'){S.v.a2=t.value;tbl('d1')}if(t.name==='d4'||t.dataset.k==='d4pct'){delete S.v.d4auto;S.v.d4man=own().sta.map(x=>key(x.n)+Math.round(x.v*100)).join('|')}if(t.dataset.stop){const f=t.dataset.f;{S.v.stops=S.v.stops||{};const o=S.v.stops[t.dataset.stop]=S.v.stops[t.dataset.stop]||{};
- if(f==='ok'){o.ok=t.checked;const e=EFF[t.dataset.stop];if(t.checked&&!nm(o.why)&&e)o.why=`Tối đa ${pf(Math.max(e.v,e.b))} KH (< 25%); trả lời "Không" cho các câu hỏi dừng truy`}
- else if(f==='na')o.na=t.checked;else if(f==='why')o.why=t.value;else{o.q=o.q||{};o.q[f]=t.value;if(sugg(t.dataset.stop)){o.ok=true;const e=EFF[t.dataset.stop];if(!nm(o.why)&&e)o.why=`Tối đa ${pf(Math.max(e.v,e.b))} KH (< 25%); trả lời "Không" cho các câu hỏi dừng truy`}}}
- const nmR=t.type==='radio'?t.name:'',vR=t.value;if(t.type!=='text'){$('stopbox').dataset.sig='';if(syncD2())tbl('d2')}run();
- if(nmR)document.querySelector(`input[name="${nmR}"][value="${vR}"]`)?.focus();return}if(t.dataset.pct)cleanPct(t);if((t.dataset.t==='d1'||t.dataset.t==='d2')&&t.dataset.c==='owner'&&STRX.test(t.value)){const r=S.r[t.dataset.t][+t.dataset.i];if(r.type!=='Nhà nước'){r.type='Nhà nước';const sl=document.querySelector(`select[data-t="${t.dataset.t}"][data-i="${t.dataset.i}"][data-c="type"]`);if(sl)sl.value='Nhà nước'}}if(t.dataset.t==='d2'&&t.dataset.c==='pct'){const i=+t.dataset.i,r=S.r.d2[i],rest=100-S.r.d2.reduce((a,x,j)=>a+(j!==i&&key(x.owned)===key(r.owned)?num(x.pct)??0:0),0);if(nm(r.owned)&&num(t.value)>rest+1e-9)t.value=String(Math.max(0,Math.round(rest*10000)/10000)).replace('.',',')}if(t.dataset.t){const r=S.r[t.dataset.t][+t.dataset.i];r[t.dataset.c]=t.value;if(t.dataset.t==='d2'&&t.dataset.c==='owned')delete r.auto;
+function ev(e){const t=e.target;if((t.dataset.t==='d1'||t.dataset.t==='d2')&&t.dataset.c==='type'){const k=t.dataset.t,i=t.dataset.i,r=S.r[k][+i];r.type=t.value;if(t.value==='Nhóm cổ đông khác'){r.nat='';if(!nm(r.owner))r.owner=OTHN}setTimeout(()=>{tbl(k);run();document.querySelector(`select[data-t="${k}"][data-i="${i}"][data-c="type"]`)?.focus()},0)}if(t.id==='f4sel'){S.v.f4na=t.value==='__na'?1:0;if(S.v.f4na){S.v.f4other=0;S.v.f4n=''}else if(t.value==='__o'){S.v.f4other=1;if(f4Opts().some(o=>key(o.n)===key(S.v.f4n)))S.v.f4n=''}else{S.v.f4other=0;S.v.f4n=t.value;const o=f4Opts().find(x=>key(x.n)===key(t.value));if(o&&(!nm(S.v.f4p)||S.v.f4pAuto)){S.v.f4p=o.pos.join(', ');S.v.f4pAuto=1}}fill();run();return}if(t.dataset.k==='f4p')delete S.v.f4pAuto;if(t.dataset.k==='a2'){S.v.a2=t.value;tbl('d1')}if(t.name==='d4'||t.dataset.k==='d4pct'){delete S.v.d4auto;S.v.d4man=own().sta.map(x=>key(x.n)+Math.round(x.v*100)).join('|')}if(t.dataset.stop){const f=t.dataset.f;if(e.type==='change'&&(t.type==='text'||t.type==='date'))return;{S.v.stops=S.v.stops||{};const o=S.v.stops[t.dataset.stop]=S.v.stops[t.dataset.stop]||{};
+ if(f==='ok'||f==='na'||f==='cy'){o[f]=t.checked;if(f==='na'&&t.checked)o.ok=false;const p=PEND[t.dataset.stop];}else if(['why','doc','by','dt','naWhy','naOther','cyNote'].includes(f))o[f]=t.value;else{o.q=o.q||{};o.q[f]=t.value;const p=PEND[t.dataset.stop];if(t.value==='y')o.ok=false;if(t.value==='n'&&p&&p.sug&&qSt(p.n)==='no'){o.ok=true;o.na=false}}}
+ const nmR=t.type==='radio'?t.name:'',vR=t.value;if(t.type!=='text'&&t.type!=='date'){$('stopbox').dataset.sig='';if(syncD2())tbl('d2')}run();if(e.type==='change')sqAfter(t);
+ if(nmR)document.querySelector(`input[name="${nmR}"][value="${vR}"]`)?.focus();return}if(t.dataset.pct)cleanPct(t);if((t.dataset.t==='d1'||t.dataset.t==='d2')&&t.dataset.c==='owner'&&STRX.test(t.value)){const r=S.r[t.dataset.t][+t.dataset.i];if(r.type!=='Nhà nước'){r.type='Nhà nước';const sl=document.querySelector(`select[data-t="${t.dataset.t}"][data-i="${t.dataset.i}"][data-c="type"]`);if(sl)sl.value='Nhà nước'}}if(t.dataset.t==='d2'&&(t.dataset.c==='pct'||t.dataset.c==='bq')){const i=+t.dataset.i,r=S.r.d2[i],gf=t.dataset.c==='pct'?x=>num(x.pct):bq2Of,rest=100-S.r.d2.reduce((a,x,j)=>a+(j!==i&&key(x.owned)===key(r.owned)?gf(x)??0:0),0);if(nm(r.owned)&&num(t.value)>rest+1e-9)t.value=String(Math.max(0,Math.round(rest*10000)/10000)).replace('.',',')}if(t.dataset.t){const r=S.r[t.dataset.t][+t.dataset.i];r[t.dataset.c]=t.value;if(t.dataset.t==='d1'){if(t.dataset.c==='nat'&&e.type==='change')setTimeout(()=>{tbl('d1');run()},0);}if(t.dataset.t==='d2'&&t.dataset.c==='owned')delete r.auto;
   if((t.dataset.t==='d1'||(e.type==='change'&&t.dataset.t==='d2'))&&syncD2())setTimeout(()=>{const a=document.activeElement?.dataset||{},sel=a.t?`[data-t="${a.t}"][data-i="${a.i}"][data-c="${a.c}"]`:'';tbl('d2');run();if(sel)document.querySelector(sel)?.focus()},0)}else if(t.dataset.k){S.v[t.dataset.k]=t.value}else if(t.type==='radio'){S.v[t.name]=t.value}else return;run()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]'),a2=e.target.closest('[data-add2]');
  if(a2){const[l,n]=a2.dataset.add2.split('|');S.r.d2.push({owned:n,type:'Cá nhân',lv:+l});tbl('d2');run();const ins=document.querySelectorAll('#tb-d2 [data-c=owner]');ins[ins.length-1]?.focus();return}
@@ -511,10 +596,11 @@ function phieuModel(){const o=OUT||{},v=S.v,pv=PF(),res=o.res||[],O=o.O||own(),L
  const X=b=>b?'☒':'☐';
  let ly='';if(cD)ly='Áp dụng tiêu chí (d): KH niêm yết đã công bố CSHHL.';else{const p=[];if(v.a2==='Công ty cổ phần'&&v.b1==='y'&&v.b2==='n')p.push('KH niêm yết nhưng chưa công bố/không tra cứu được CSHHL → xác định như KH không niêm yết.');
   if(cG)p.push(v.c1==='y'?'KH là quỹ nước ngoài → xác định theo vai trò (K3 Đ7, Phần G1).':'Có cá nhân xác định theo vai trò ủy thác (Phần G2) và/hoặc cá nhân mà KH giao dịch thay mặt (C3); đồng thời xác định CSHHL của chính KH theo K2 Đ7.');
+  if(o.unk&&o.unk.length)p.push('Không thu thập được thông tin chủ sở hữu của: '+o.unk.map(x=>x.n+' ('+naR(stopRaw(x.n))+'; phần chưa xác định '+pv2(x.ev,x.eb)+' KH)').join('; ')+'.');
   if(v.c1==='y'){}
   else if(cA&&cB)p.push('Xác định theo tiêu chí (a); có dấu hiệu/nghi ngờ tại E3–E6 → xác định thêm cá nhân kiểm soát theo tiêu chí (b).');
-  else if(cA)p.push('Xác định được theo tiêu chí (a), không chuyển tiêu chí.');else if(cB)p.push('Không có cá nhân sở hữu từ 25% (D3, Bảng E3) → chuyển sang tiêu chí (b).');
-  else if(cC)p.push('Không có cá nhân sở hữu từ 25% (D3, Bảng E3); không có cá nhân có quyền chỉ định, phủ quyết, chi phối (F2) hoặc chi phối trên thực tế (F3) → chuyển sang tiêu chí (c).');
+  else if(cA)p.push('Xác định được theo tiêu chí (a), không chuyển tiêu chí.');else if(cB)p.push((o.unk&&o.unk.length?'Không xác định được đầy đủ theo tiêu chí (a)':'Không có cá nhân sở hữu từ 25% (D3, Bảng E3)')+' → chuyển sang tiêu chí (b).');
+  else if(cC)p.push((o.unk&&o.unk.length?'Không xác định được đầy đủ theo tiêu chí (a)':'Không có cá nhân sở hữu từ 25% (D3, Bảng E3)')+'; không có cá nhân có quyền chỉ định, phủ quyết, chi phối (F2) hoặc chi phối trên thực tế (F3) → chuyển sang tiêu chí (c).');
   else p.push('Chưa xác định được CSHHL.');ly=p.join(' ')}
  const natOf=n=>{const r=S.r.d1.concat(S.r.d2).find(x=>x.type==='Cá nhân'&&key(x.owner)===key(n));return r?(r.nat||'Việt Nam'):'…'};
  const ds=res.length?res.map((r,i)=>`${i+1}. ${r.n} – Ngày sinh: … – Quốc tịch: ${natOf(r.n)} – Giấy tờ: … – Tỷ lệ/cơ sở kiểm soát: ${r.c.map((c,j)=>c+' ('+r.d[j]+')').join('; ')}`).join('\n'):'Chưa xác định được';
@@ -529,20 +615,22 @@ function phieuModel(){const o=OUT||{},v=S.v,pv=PF(),res=o.res||[],O=o.O||own(),L
   ['Nguồn xác minh, ngày xác minh',`${nm(pv.src)||'…'}; ngày xác minh: ${nm(pv.dt)||'…'}`],
   ['Tham vấn BP.PCRT (Điều 10 B4)',tham],['Kết luận',kl],
   ['Người lập/Người kiểm soát (ký, ngày)',`Người lập: ${nm(pv.nl)||'…'}          Ngày: …/…/……\nNgười kiểm soát: ${nm(pv.nk)||'…'}          Ngày: …/…/……`]];
- const chain=[];S.r.d1.forEach(r=>{if(nm(r.owner))chain.push(['1',nm(v.a1)||'KH',nm(r.owner),r.type||'',r.type==='Nhóm cổ đông khác'?'—':(r.nat||'Việt Nam'),pf2(r.vdl)])});
- S.r.d2.filter(r=>nm(r.owner)).sort((a,b)=>(a.lv||2)-(b.lv||2)).forEach(r=>chain.push([String(r.lv||2),nm(r.owned),nm(r.owner),r.type||'',r.type==='Nhóm cổ đông khác'?'—':(r.nat||'Việt Nam'),pf2(r.pct)]));
- stp.forEach(x=>chain.push([String(x.l),x.n,'Dừng truy: '+(nm(stopOf(x.n).why)||'đã xác nhận'),'—','—','—']));
+ const chain=[];S.r.d1.forEach((r,i)=>{if(nm(r.owner))chain.push(['1',nm(v.a1)||'KH',`[${code1(r,i)}] ${nm(r.owner)}`,LBL[r.type]||r.type||'',natT(r)||'—','VĐL '+(pf2(r.vdl)||'—')+(bqNA()?'':' · BQ '+(bqDef(r)?'= VĐL':pf(bqOf(r))))+(nm(r.src)?'\nNguồn: '+nm(r.src):'')])});
+ S.r.d2.filter(r=>nm(r.owner)).sort((a,b)=>(a.lv||2)-(b.lv||2)).forEach(r=>chain.push([String(r.lv||2),nm(r.owned),nm(r.owner),LBL[r.type]||r.type||'',r.type==='Nhóm cổ đông khác'?'—':(r.nat||'Việt Nam'),'VĐL '+(pf2(r.pct)||'—')+' · BQ '+(bqDef(r)?'= VĐL':pf(bq2Of(r)))]));
+ stp.forEach(x=>{const r=stopOf(x.n),p=PEND[key(x.n)];chain.push([String(x.l),x.n,`Dừng truy${p&&!p.none?' phần còn lại':''}: ${nm(r.why)}`,'—','—',p?'Chưa xác định: VĐL '+pf(p.ev)+' · BQ '+pf(p.eb):'—'])});
+ [...Lm.values()].filter(x=>okC(stopRaw(x.n))&&PEND[key(x.n)]).forEach(x=>{const p=PEND[key(x.n)];chain.push([String(x.l),x.n,'Không xác định được chủ sở hữu: '+naR(stopRaw(x.n)),'—','—','Chưa xác định: VĐL '+pf(p.ev)+' · BQ '+pf(p.eb)])});
+ (O.cyc||[]).forEach(c=>chain.push(['—',c.n,'Sở hữu vòng tròn: '+c.p+(okY(stopRaw(c.n))?'\nĐã xác nhận: '+nm(stopRaw(c.n).cyNote):'\nChưa xác nhận'),'—','—','VĐL '+pf(c.v)+' · BQ '+pf(c.b)]));
  const d3=O.ind.map(i=>[i.n,pf(i.v),pf(i.b),(i.v>=25||i.b>=25)?'Có':'Không']);
  const gr=(o.G||[]).map(g=>[g.mem.join(', '),pf(g.v),pf(g.b),(g.v>=25||g.b>=25)?'Có':'Không']);
  const lg=(o.L||[]).map(x=>[x.c,x.a,x.k.replace(/^→\s*/,'')]);
- return {rows,chain,d3,gr,lg,sta:O.sta.map(x=>x.n+' – '+pf(x.v)),oth:O.oth.map(x=>x.n+' – tối đa '+pf(Math.max(x.v,x.b)))}}
+ return {rows,chain,d3,gr,lg,sta:O.sta.map(x=>x.n+' – '+pf(x.v)),oth:O.oth.map(x=>x.n+' – '+pf(Math.max(x.v,x.b)))}}
 const pf2=x=>{const n=num(x);return n==null?'':pf(n)};
 function phieuHTML(m){const T=(h,rs,cls)=>`<table class="pt ${cls||''}"><thead><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rs.map(r=>`<tr>${r.map(c=>`<td>${esc(c).replace(/\n/g,'<br>')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
  return `<p class="ph-t">BM-PCRT-01. PHIẾU XÁC ĐỊNH CHỦ SỞ HỮU HƯỞNG LỢI</p>`+T(['Trường thông tin','Nội dung'],m.rows,'pt2')+
  `<p class="ph-h">PHỤ LỤC – SƠ ĐỒ SỞ HỮU ĐẾN CÁ NHÂN CUỐI CÙNG</p>`+T(['Tầng','Tổ chức được sở hữu','Chủ sở hữu','Loại','Quốc tịch','Tỷ lệ'],m.chain)+
  (m.d3.length?`<p class="ph-h">Tổng hợp tỷ lệ sở hữu của cá nhân (trực tiếp + gián tiếp)</p>`+T(['Cá nhân','% VĐL','% BQ','Đạt từ 25%'],m.d3):'')+
  (m.gr.length?`<p class="ph-h">Nhóm cá nhân liên quan</p>`+T(['Thành viên nhóm','% VĐL','% BQ','Đạt từ 25%'],m.gr):'')+
- (m.sta.length||m.oth.length?`<p class="ph-n">${m.sta.length?'Phần vốn Nhà nước: '+esc(m.sta.join('; '))+'. ':''}${m.oth.length?'Nhóm cổ đông khác: '+esc(m.oth.join('; '))+'.':''}</p>`:'')+
+ (m.sta.length||m.oth.length?`<p class="ph-n">${m.sta.length?'Phần vốn Nhà nước: '+esc(m.sta.join('; '))+'. ':''}${m.oth.length?'Cổ đông chưa xác định danh tính (không phải cá nhân): '+esc(m.oth.join('; '))+'.':''}</p>`:'')+
  `<p class="ph-h">Diễn giải từng bước</p>`+T(['Bước','Trả lời','Kết luận'],m.lg)}
 function renderPhieu(){const m=phieuModel();$('phv').innerHTML=phieuHTML(m);return m}
 const xe=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -582,11 +670,11 @@ function wrapT(s,max,lines){const w=String(s).split(' '),out=[];let cur='';for(c
 function drawSD(){
  const el=$('sdv');if(!el)return;const O=own(),res=OUT?.res||[],G=OUT?.G||[],KH='__KH__',v=S.v;
  const N=new Map(),E=[],seq=[];
- const node=(k,o)=>{let x=N.get(k);if(!x){x={k,...o};N.set(k,x);seq.push(k)}else if(o.t==='Tổ chức')x.t='Tổ chức';return x};
+ const node=(k,o)=>{let x=N.get(k);if(!x){x={k,...o};N.set(k,x);seq.push(k)}else if(isOrg(o.t))x.t=o.t;return x};
  node(KH,{n:nm(v.a1)||'Khách hàng',t:'KH'});
  const nk=(r,to)=>r.type==='Nhóm cổ đông khác'?'oth|'+to+'|'+key(r.owner):key(r.owner);
- S.r.d1.forEach(r=>{if(!nm(r.owner))return;const k=nk(r,KH);node(k,{n:nm(r.owner),t:r.type,nat:r.nat});const a=num(r.vdl)??0,b=num(r.bq);E.push({f:k,to:KH,v:a,b:b==null?a:b,d1:1})});
- S.r.d2.forEach(r=>{if(!nm(r.owner)||!nm(r.owned))return;const to=key(r.owned),k=nk(r,to);node(k,{n:nm(r.owner),t:r.type,nat:r.nat});const p=num(r.pct)??0;E.push({f:k,to,v:p,b:p})});
+ S.r.d1.forEach(r=>{if(!nm(r.owner))return;const k=nk(r,KH);node(k,{n:nm(r.owner),t:r.type,nat:r.nat});const a=num(r.vdl)??0,b=bqOf(r);E.push({f:k,to:KH,v:a,b:b==null?a:b,d1:1})});
+ S.r.d2.forEach(r=>{if(!nm(r.owner)||!nm(r.owned))return;const to=key(r.owned),k=nk(r,to);node(k,{n:nm(r.owner),t:r.type,nat:r.nat});const p=num(r.pct)??0,q=bq2Of(r);E.push({f:k,to,v:p,b:q==null?p:q})});
  // duyệt từ KH: tìm vòng tròn, xếp tầng theo đường dài nhất
  const up={};E.forEach(e=>(up[e.to]=up[e.to]||[]).push(e));
  const onS=new Set(),done=new Set(),post=[];
@@ -601,7 +689,7 @@ function drawSD(){
  const maxL=Math.max(0,...[...done].map(k=>lv.get(k)??0));
  const Ls=[];for(let l=0;l<=maxL;l++)Ls.push([]);seq.filter(k=>done.has(k)).forEach(k=>Ls[lv.get(k)??0].push(k));
  // cạnh vượt nhiều tầng → điểm trung gian (dummy) để không cắt qua ô khác
- const labT=e=>(e.back?'Vòng tròn · ':'')+(e.d1&&Math.abs(e.b-e.v)>1e-9?`VĐL ${pf(e.v)} · BQ ${pf(e.b)}`:pf(e.v)),dw={};
+ const labT=e=>(e.back?'Vòng tròn · ':'')+(Math.abs(e.b-e.v)>1e-9?`VĐL ${pf(e.v)} · BQ ${pf(e.b)}`:pf(e.v)),dw={};
  const seg=[];visE.forEach((e,ei)=>{e.lab=labT(e);if(e.back)return;const lf=lv.get(e.f),lt=lv.get(e.to);let prev=e.to;e.pts=[e.to];for(let l=lt+1;l<lf;l++){const d='dum|'+ei+'|'+l;Ls[l].push(d);seg.push({f:d,to:prev});e.pts.push(d);if(l===lf-1)dw[d]=e.lab.length*6.4+16;prev=d}seg.push({f:e.f,to:prev});e.pts.push(e.f)});
  const pos=new Map(),idx=()=>Ls.forEach(L=>L.forEach((k,i)=>pos.set(k,(i+.5)/L.length)));idx();
  const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
@@ -636,15 +724,15 @@ function drawSD(){
    else{const x0=b.cx+sd*(W/2-20-j*14),yy=b.y-14-j*12+12,x1=a.cx;d=`M${x0},${b.y} L${x0},${yy} L${x1},${yy} L${x1},${a.y}`;lp=[(a.x+(sd>0?0:W)-sd*GE/2),yy]}
    s+=`<path d="${d}" fill="none" stroke="${C.key}" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ark)"/>`;labs+=pill(lp[0],lp[1],cr,C.key)})}
  // ô
- const unr=new Map(O.unres.map(u=>[key(u.n),u])),indM=new Map(O.ind.map(i=>[key(i.n),i])),staM=new Map(O.sta.map(x=>[key(x.n),x]));
+ const unr=new Map(O.pend.map(u=>[key(u.n),u])),indM=new Map(O.ind.map(i=>[key(i.n),i])),staM=new Map(O.sta.map(x=>[key(x.n),x]));
  P.forEach((p,k)=>{const o=N.get(k);if(!o||k.startsWith('dum|'))return;let fill='#fff',stroke=C.ln,sw=1.3,dash='',tc=C.ink,sub='',l3='',tag='',tagc=C.key;
   const natT=o.nat&&o.nat!=='Việt Nam'?' · '+o.nat:o.nat?' · VN':'';
   if(o.t==='KH'){fill=C.key;stroke=C.key;tc='#fff';sub='KHÁCH HÀNG'+(v.a2?' · '+v.a2:'');l3=v.a3?'Thành lập theo PL '+v.a3:'';tag=OUT?.done?`${res.length} CSHHL`:'Đang xác định'}
   else if(o.t==='ext'){fill=C.kb;stroke=C.key;sw=2.4;sub='Cá nhân · ngoài cơ cấu sở hữu';tag='CSHHL '+(resK.get(k.slice(4))||[]).join(', ')}
   else if(o.t==='Cá nhân'){const i=indM.get(k),cr=resK.get(k),g=grp.get(k);sub='Cá nhân'+natT;l3=i?`Tổng: VĐL ${pf(i.v)} · BQ ${pf(i.b)}`:'';
    const tg=[];if(cr){fill=C.kb;stroke=C.key;sw=2.4;tg.push('CSHHL '+cr.join(', '))}if(g)tg.push('Nhóm LQ '+g.i);tag=tg.join(' · ')}
-  else if(o.t==='Tổ chức'){const e=EFF[k];sub='Tổ chức'+natT;l3=e?`Gián tiếp KH: VĐL ${pf(e.v)} · BQ ${pf(e.b)}`:'';
-   if(unr.has(k)){const sp=stopOf(o.n);if(sp.ok){tag='Dừng truy';tagc=C.sub;dash='4 3'}else if(stopRaw(o.n).na){tag='Không có TT chủ sở hữu – tham vấn';tagc=C.bad;stroke=C.bad;dash='5 3'}else{tag='Chưa truy đến cá nhân';tagc=C.bad;stroke=C.bad;dash='5 3'}}}
+  else if(isOrg(o.t)){const e=EFF[k];sub=o.t+natT;l3=e?`Gián tiếp KH: VĐL ${pf(e.v)} · BQ ${pf(e.b)}`:'';
+   if(unr.has(k)){const sp=stopOf(o.n);if(sp.ok){tag='Dừng truy';tagc=C.sub;dash='4 3'}else if(okC(stopRaw(o.n))){tag='Không xác định được chủ sở hữu';tagc=C.bad;stroke=C.bad;dash='5 3'}else{tag=unr.get(k).none?'Chưa truy đến cá nhân':'Kê chưa đủ chủ sở hữu';tagc=C.bad;stroke=C.bad;dash='5 3'}}}
   else if(o.t==='Nhà nước'){const x=staM.get(k);fill=C.gr;sub='Nhà nước';l3=x?`VĐL ${pf(x.v)} · BQ ${pf(x.b)} tại KH`:'';tag='Không xét tầng tiếp';tagc=C.sub}
   else{fill=C.gr;dash='4 3';sub='Nhóm cổ đông khác';tag='Không xét tầng tiếp';tagc=C.sub}
   const nl=wrapT(o.n,27,2);let y=p.y+19,t='';nl.forEach(l=>{t+=`<text x="${p.x+10}" y="${y}" font-size="13" font-weight="bold" fill="${tc}">${esc(l)}</text>`;y+=16});
@@ -653,7 +741,7 @@ function drawSD(){
   if(tag)t+=`<text x="${p.x+10}" y="${p.y+H-9}" font-size="11.5" font-weight="bold" fill="${o.t==='KH'?'#fff':tagc}">${o.t!=='KH'&&/CSHHL/.test(tag)?'★ ':''}${esc(wrapT(tag,31,1)[0])}</text>`;
   s+=`<g><title>${esc(o.n)}</title><rect x="${p.x}" y="${p.y}" width="${W}" height="${H}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${dash?`stroke-dasharray="${dash}"`:''}/>${t}</g>`});
  // chú giải
- const lg=[[C.key,C.key,'','Khách hàng'],[C.kb,C.key,'','CSHHL'],['#fff',C.ln,'','Cá nhân / Tổ chức'],[C.gr,C.ln,'4 3','Nhà nước / Nhóm CĐ khác'],['#fff',C.bad,'5 3','Chưa truy đến cá nhân']];
+ const lg=[[C.key,C.key,'','Khách hàng'],[C.kb,C.key,'','CSHHL'],['#fff',C.ln,'','Cá nhân / Tổ chức'],[C.gr,C.ln,'4 3','Nhà nước / CĐ chưa xác định'],['#fff',C.bad,'5 3','Chưa truy đến cá nhân']];
  let lx=pad,lgS=`<text x="${pad}" y="${legY}" font-size="12" font-weight="bold" fill="${C.ink}">Chú giải</text>`;
  lg.forEach(([f,st,d,tx])=>{lgS+=`<rect x="${lx}" y="${legY+10}" width="22" height="14" rx="3" fill="${f}" stroke="${st}" ${d?`stroke-dasharray="${d}"`:''}/><text x="${lx+28}" y="${legY+21}" font-size="11.5" fill="${C.sub}">${tx}</text>`;lx+=44+tx.length*6.6});
  lgS+=`<text x="${pad}" y="${legY+46}" font-size="11.5" fill="${C.sub}">Sơ đồ đi từ KH xuống chủ sở hữu từng tầng; nhãn trên đường nối = tỷ lệ sở hữu trực tiếp. Trong ô: tổng tỷ lệ trực tiếp + gián tiếp tại KH.</text><text x="${pad}" y="${legY+64}" font-size="11.5" fill="${C.sub}">${ext.length?'Nét đứt xanh, ngang hàng KH: CSHHL theo tiêu chí không qua sở hữu – (b) kiểm soát, (c) quản lý cấp cao. ':''}${visE.some(e=>e.back)?'Nét đứt đỏ: sở hữu vòng tròn.':''}</text>`;
@@ -769,7 +857,7 @@ function hsOpen(id){if(id===CUR){if(matchMedia('(max-width:1279px)').matches)hsS
  if(!hsLeave())return;
  let s=null;try{s=JSON.parse(localStorage.getItem(HSP+id)||'null')}catch(e){}
  if(!s||typeof s.v!=='object'||typeof s.r!=='object'){HSERR='Không đọc được hồ sơ này.';return hsList()}
- const b=blank();S={v:s.v,r:{...b.r,...s.r}};CUR=id;HSERR='';normNat();tab(0);all();try{localStorage.setItem(HSP+CUR,JSON.stringify(S))}catch(e){}hsMark();
+ const b=blank();S={v:s.v,r:{...b.r,...s.r}};CUR=id;HSERR='';defE(S.v);normNat();tab(0);all();try{localStorage.setItem(HSP+CUR,JSON.stringify(S))}catch(e){}hsMark();
  window.scrollTo({top:0});if(matchMedia('(max-width:1279px)').matches)hsShow(false)}
 function hsNew(){if(!hsLeave())return;CUR=hsId();S=blank();tab(0);all();window.scrollTo({top:0});$('a1')?.focus()}
 function hsDel(id,btn){if(!btn.classList.contains('arm')){btn.classList.add('arm');btn.textContent='Xóa?';setTimeout(()=>{btn.classList.remove('arm');btn.textContent='Xóa'},3000);return}
@@ -795,6 +883,38 @@ $('hsall').onclick=()=>{const items=hsIdx().map(x=>{let S0=null;try{S0=JSON.pars
  const d=new Date(),fn=`Sao luu ho so CSHHL ${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
  dlA(fn,new Blob([JSON.stringify({cshhl_hoso:1,saved:d.toISOString(),items})],{type:'application/json'}))};
 try{if(localStorage.getItem('cshhl-hsopen')&&matchMedia('(min-width:1280px)').matches)hsShow(true)}catch(e){}
+// ===== Hướng dẫn: ẩn đoạn hướng dẫn của từng mục, hiện qua nút "Hướng dẫn" =====
+const HELP={REG:{t:'Nhánh chưa truy xét',h:'Mỗi nhánh (tổ chức/thỏa thuận pháp lý chưa xác định được chủ sở hữu cuối cùng) phải được kê tiếp hoặc dừng truy.<br><br><b>Quy tắc đề xuất dừng truy:</b> giả sử một cá nhân sở hữu 100% phần chưa xác định của nhánh (cộng cả các nhánh đã chọn dừng truy) mà vẫn dưới 25% KH (cả VĐL và BQ) thì cá nhân đó không thể là CSHHL theo tiêu chí sở hữu → đề xuất dừng truy.<br><br>Giả thiết này coi cá nhân đó không có quan hệ với các cá nhân khác, nên phải xác nhận bằng 4 câu hỏi: bấm nút <b>"Đề xuất dừng truy"</b> ở bảng kiểm tra từng tổ chức (nút mờ = không thể dừng truy). Trả lời "Không" cả 4 câu → công cụ kết luận dừng truy và tự ghi lý do. Có câu "Có" → tiếp tục kê khai, nút đề xuất được ẩn.<br><br>Không thu thập được thông tin chủ sở hữu → tích <b>"Không xác định được"</b> và chọn lý do: công cụ ghi nhận kết quả (a) không đầy đủ, chuyển xét tiêu chí (b), (c) và ghi chú trên kết quả, phiếu.<br><br>Sở hữu vòng tròn phải được rà soát và xác nhận.'}};
+document.querySelectorAll('.q').forEach(q=>{const f=q.querySelector(':scope > p'),h=f&&f.nextElementSibling;if(!h||h.tagName!=='P'||!h.classList.contains('hint')||h.id||h.hasAttribute('data-show'))return;
+ const lab=f.querySelector('.lab')?.textContent.trim()||'';HELP[lab]={t:lab+(lab?' – ':'')+f.textContent.replace(lab,'').trim(),h:h.innerHTML};h.remove();
+ f.insertAdjacentHTML('beforeend',` <button type="button" class="hbtn" data-help="${esc(lab)}" aria-expanded="false" aria-controls="hmsg">? Hướng dẫn</button>`)});
+let HCUR='';
+function showHelp(k){const m=$('hmsg');document.querySelectorAll('[data-help]').forEach(b=>b.setAttribute('aria-expanded','false'));if(!k||(HCUR===k&&!m.hidden)){m.hidden=true;HCUR='';return}
+ const x=HELP[k];if(!x)return;$('hmt').textContent='Hướng dẫn: '+x.t;$('hmb').innerHTML=x.h;m.hidden=false;HCUR=k;document.querySelectorAll(`[data-help="${k}"]`).forEach(b=>b.setAttribute('aria-expanded','true'))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-help]');if(b){e.preventDefault();showHelp(b.dataset.help)}});
+$('hmx').onclick=()=>showHelp('');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('hmsg').hidden)showHelp('')});
+// ===== Câu hỏi dừng truy: bảng riêng =====
+let SQK='';
+function openSQ(k){const p=PEND[k];if(!p)return;SQK=k;const r=stopRaw(p.n),q=r.q||{},ke=esc(k);
+ $('sqmc').innerHTML=`<div class="hmh"><b id="sqmt">Câu hỏi dừng truy – ${esc(p.n)}</b><button type="button" id="sqx">✕ Đóng</button></div>
+ <p class="prop ok" style="font-weight:normal"><b>Đề xuất dừng truy</b> – ${esc(hypT(p))} (dưới 25%) → không thể là CSHHL theo tiêu chí sở hữu.</p>
+ <p class="hint" style="margin:0">Với giả sử cá nhân đó không có quan hệ với các cá nhân khác. Trả lời <b>Không</b> cả 4 câu → kết luận dừng truy. Có câu trả lời <b>Có</b> → tiếp tục kê khai chủ sở hữu của ${esc(p.n)}.</p>
+ <table class="sqt"><thead><tr><th>Câu hỏi</th><th class="c">Có</th><th class="c">Không</th></tr></thead><tbody>${SQ.map(([qk,qf],i)=>`<tr><td>${i+1}. ${qf('<b>'+esc(p.n)+'</b>',esc(parOf(p.n)),'<b>'+esc(othOf(p.n))+'</b>','<b>'+esc(othOf(p.n,1))+'</b>')}</td>${['y','n'].map(x=>`<td class="c"><input type="radio" name="sqm-${ke}-${qk}" value="${x}" data-stop="${ke}" data-f="${qk}" aria-label="Câu ${i+1}: ${x==='y'?'Có':'Không'}" ${q[qk]===x?'checked':''}></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ $('sqm').hidden=false;$('sqx').onclick=closeSQ;$('sqmc').querySelector('input')?.focus()}
+function closeSQ(){$('sqm').hidden=true;SQK=''}
+function goKe(n){const Lm=layers(),o=Lm.get(key(n)),l=o?o.l:2;let i=S.r.d2.findIndex(r=>key(r.owned)===key(n)&&!nm(r.owner)&&num(r.pct)==null);
+ if(i<0){S.r.d2.push({owned:o?o.n:n,type:'Cá nhân',lv:l});i=S.r.d2.length-1}tbl('d2');run();
+ const el=document.querySelector(`[data-t="d2"][data-i="${i}"][data-c="owner"]`);if(el){el.scrollIntoView({block:'center'});el.focus()}}
+function sqAfter(t){if(!t.closest('#sqm')||!SQK)return;const p=PEND[SQK],n=p?p.n:t.dataset.stop,qs=qSt(n);
+ if(qs==='yes'){closeSQ();goKe(n);showMsg('Tiếp tục kê khai – '+n,'Có câu trả lời "Có" ở câu hỏi dừng truy → không dừng truy. Kê tiếp chủ sở hữu của <b>'+esc(n)+'</b> tại D2.')}
+ else if(qs==='no'){closeSQ();const pp=PEND[key(n)];showMsg('Kết luận dừng truy – '+n,(pp?esc(whyT(pp))+'.':'')+'')}}
+function showMsg(t,h){HELP.__m={t,h};HCUR='';showHelp('__m');$('hmt').textContent=t}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sq]'),z=e.target.closest('[data-sqreset]');
+ if(b&&!b.disabled){openSQ(b.dataset.sq);return}
+ if(z){const o=(S.v.stops||{})[z.dataset.sqreset];if(o){o.q={};o.ok=false}$('stopbox').dataset.sig='';run();openSQ(z.dataset.sqreset)}
+ if(e.target.id==='sqm')closeSQ()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sqm').hidden)closeSQ()});
 all();
 }
 </script>
